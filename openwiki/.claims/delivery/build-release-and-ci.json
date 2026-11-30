@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e34bf7f1703520b4be34db9def84066eb114edc3b4a7c09a94e6fb1c51f179fe",
+  "claims": [
+    {
+      "id": "claim_d760d1f2976c47aa84ade23421eda092",
+      "statement": "The fork publishes nothing: no release.yml or mcp-registry.yml workflow exists, no workflow text runs npm publish, bun publish, mcp-publisher, a GitHub release action or gh release, and package.json is private so npm and bun refuse to publish it.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L5-L5",
+          "version": "repo-lines-v1:sha256:00fa6b7c7adc11ce098a4a9cf752ebd85dd3e58ac0f8e804d9329caf9b4abfe5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmYTZiN2M3YWRjMTFjZTA5OGE0YTljZjc1MmViZDg1ZGQzZTU4YWMwZjhlODA0ZDkzMjljYWY5YjRhYmZlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmYTZiN2M3YWRjMTFjZTA5OGE0YTljZjc1MmViZDg1ZGQzZTU4YWMwZjhlODA0ZDkzMjljYWY5YjRhYmZlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFmMDVkODk3NDJkMjcyMjVmYTZjZjJhMzUxMWFlNWZmMDQ5YjUyNzY5NTM4NDAxYzA4NmNhYzJiZjU2YWUzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYwMTZjZmQwMmYyZGNkOTlkMWU4NjQwZTQ4OTljNzMxMzhiNTY5ZDFjZDgzZmY4ZjI1M2RhNmQ4OWY5YjVjNSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L117-L140",
+          "version": "repo-lines-v1:sha256:5cf641d897c255fc744d03605ea4da0a21b83fbc878def29f2845c54720fd200:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YTMzOWU3NGJlZGRmOTMwZTY4YmMyNTFkOTc2ZGUyNjEyYzYxYTMxNWJjYTEwNjlmMmNmMmVhM2UyMTc1YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMTc1ZGVhYTUxNTlkZGY3ZjM5YmYyYTE4ZDMyODFiZTViMzdkOTNiMTBiNDkyMGEzZmNiZmQ4YTcwOTI5MTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cdf1153eb9041a5ab7f64d776c96ac6",
+      "statement": "server.json is inert identity metadata for the fork: it names io.github.psd401/action1-mcp with the fork repository URL, its version must equal package.json, and it lists no installable packages; package.json mcpName must equal the same server name.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L3-L3",
+          "version": "repo-lines-v1:sha256:d2685a69836fb9e052e599a22576ad05f9759330da6d7029c93b8cd78efe86a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI2ODVhNjk4MzZmYjllMDUyZTU5OWEyMjU3NmFkMDVmOTc1OTMzMGRhNmQ3MDI5YzkzYjhjZDc4ZWZlODZhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI2ODVhNjk4MzZmYjllMDUyZTU5OWEyMjU3NmFkMDVmOTc1OTMzMGRhNmQ3MDI5YzkzYjhjZDc4ZWZlODZhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRjMGU0ZWRjNmNiZDBhM2Y5NDQ2YTBiZmY5YTAwMGQ1NTE0ZjczZTEyZTc2M2QxNzFmZTc5YzM0YTI2NmQzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQxZDNmNzNkZTM3MmY4OTliOWRkMDM0ZWI3YzY4MTMxOTVmOTFiOGU0N2Y0ZWE0MDg4Nzk2MWZjZTlhMDU5YiJ9"
+        },
+        {
+          "resource": "repo://server.json",
+          "version": "repo-file-v1:sha256:e61c349a2ed273bfa2ae18fc9b9909b00f917b013ee42fd9313b48ff364d2082"
+        },
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L142-L168",
+          "version": "repo-lines-v1:sha256:4ef61efbcb46e73a769f4c6ac2a622678adc1cbb0372fc6da3bad66ea4bcd466:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGJiYmEwZTA5ZDk2NTFhZjc4MmVkOGZhNGRmMjJjOTA1MWUxYzBjZjhjZGM0OGE0MWEzMjVmZDc5ZGY0MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4ODBmNTQ1YjZiZGVhNDMyMjk1NmI2OGE0NjYwMzJjMGVlMzczMzc2MDEyNGNiZmQ0M2RhZjJjMWQ2MDIwMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_76d048809343445690a804099c2fe9bd",
+      "statement": "glama.json is kept as upstream metadata that names mguttmann as the sole maintainer under Glama's server schema; it is not used to publish anything in this fork.",
+      "evidence": [
+        {
+          "resource": "repo://glama.json",
+          "version": "repo-file-v1:sha256:749f7f200519505a10940d30ac298b1406b728b68bce837a6a4462d69f888cec"
+        },
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L272-L278",
+          "version": "repo-lines-v1:sha256:1b612d355fb1e14f6a48aefff4db212c9bce4a52602df22cb2dfd950f7c80dba:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRiY2M0ZWQ5NzUwOTkwYmY4MjVmMDY1MGUwYjBmZTBlNjMwMmNjMTM2ZDJkNzQwYzc0YzI0ZjU0NmM4NjE2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc3OWQxMThkNmUzY2JmNDUwNTM5NzQ4ZGVlN2E0MzA3YWNiZTY0NDZjYmEyOTdmMjc2MGZhNWQwYmJhMWJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_49966b034ced4263a9b22d782185fc8d",
+      "statement": "Documentation tells users to build and install from a checkout and forbids npx, bunx, npm install or bun add of the npm package in any Markdown file except CHANGELOG.md and docs/adr; the mcpb README states that the fork publishes no bundle, GitHub release or SHA256SUMS file.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L63-L65",
+          "version": "repo-lines-v1:sha256:44288c62bbdefa8c4266e560d6980db2e2825462a23ed8c4474d92d0bcf5eae6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBhMGU0Mjc4MmYxOTNlMTVjZmJlYmQ4MDE3YzRhNmFlYWJkOTgxY2FjMzJjMDE1ZWFiYTJjMmRhODRhNWFmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVkZTI3Y2NjMDkyZWFkMDg5Y2Y1MzVkMmI2NmEwZmNmM2EyOTNjZmQ2MzNlNDEwYTJhMzQyZjZkNWU4YzlmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQ3NTJiMTFiZDgxYzMzZmRhNjFiNjI5NWIwNGYyY2MzNzgxMmJmYWFlYTgzMzJlODFlNzBjN2FlYTRlNzA3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
+        },
+        {
+          "resource": "repo://mcpb/README.md#L56-L63",
+          "version": "repo-lines-v1:sha256:b05e63c01904526e75b0a9448ae284844667829dde4a971d918d7407178a1433:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRlYTMwZmY1MjQ5ZGI0ZTE4MDI3ZTJiNGE2MTkzMzA2M2MxMzA2ZWZjZGI1NjUxNzFhYmRkMGRjNTYzOTY0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMzOWE4Yjc3OWQ3Zjg2MDA5M2EzODgyNTZiMmJhMjg0NzZhYWYyZDZlMDllZTc4N2YyZmI3MTE3YzNkNDE3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFiMjAxMGFmNzBmNWQwY2IzYjQ2NDY5YWJlZWQ4N2FmYjBjMmNkNWVkNDc3MmMzMDc1Zjc3NmZjODkwNDc3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdhZGVhNmFmOTkwYzlhY2E1N2I4ODJmODRiOGVkNjA5Njc0YTU4NzFjYzYyNDM3MTdmMDQ1NzhlOGFmMWJlMyJ9"
+        },
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L250-L270",
+          "version": "repo-lines-v1:sha256:2e512c62efd6019d5820fb5bd1529babd33ee7f739e571277a4ff569eb1a4f6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNmUyZjFmZTNjOWMzM2QyYjc1NmU2NjdjNzljN2QxYTBmYWQ5YzYxZTk4YjgyNjBiODVhYWNjZTYxYzc1ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0MDhmNWQ1NTk1MjU4ZTZkYTQ1MzliMjJmNDhiNDJhNWQyMDRjZTg4YjRhMzY5ZmJjNDVkMDU2OWYyYTViOWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bad3400a840645c7a428bbb9a4b7f96b",
+      "statement": "bun run build compiles src/ with tsc into dist/ (rootDir src, outDir dist, tests excluded), and the published file list excludes dist/codegen, dist/**/*.mcpb and dist/**/*.cdx.json.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L18-L31",
+          "version": "repo-lines-v1:sha256:7d6c48fab3a344f95a99bba5c435d484ee31f155aab5e0d66af2bbe4f8db311e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YzE0NzU3YjhlMWU5ZDZhN2RlZTk5MDJlOTA0MDdhZDhjZjY3M2IzZThkNzYzZTI3OTUwZDE5ZDA2NzhkNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YmQ2ZTY0NGUxZGY5ODM2NjI2ZThmOGYzZGYyN2QwYWJkMmE2MjBjYTVjMjk5MzY3MjJiNjAxNTQ0ZTA1Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0MWFhYmFkZjkyOTI4NjYzNzA1NDM1MzVlMWFiZDcyYjUzOGI2NmI0ZTgyOTU3MzVkYjkxY2MyMzQ2NDc1NmIifQ"
+        },
+        {
+          "resource": "repo://package.json#L33-L33",
+          "version": "repo-lines-v1:sha256:e3bc315fabd71ff0aee1a2be674dad14a9ef5ce112da65f7ca540bd638bdb9c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNiYzMxNWZhYmQ3MWZmMGFlZTFhMmJlNjc0ZGFkMTRhOWVmNWNlMTEyZGE2NWY3Y2E1NDBiZDYzOGJkYjljMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNiYzMxNWZhYmQ3MWZmMGFlZTFhMmJlNjc0ZGFkMTRhOWVmNWNlMTEyZGE2NWY3Y2E1NDBiZDYzOGJkYjljMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RhNzJmNDcxNjViNTY2Y2UyYTgyNWE4NTNjYTVhODZkNzJlY2FlZWVjZmY3ZjhkNjI1N2UwMzMwZGZlOWE4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ5NGY3ZWQzNDlkNmE4ZWUwZjg3OWNiNWJiYTk1YzE5YzM0NGJmOTk2NjZmNGExYmQzN2U4YTVlNDRjZWNmMiJ9"
+        },
+        {
+          "resource": "repo://tsconfig.json#L23-L24",
+          "version": "repo-lines-v1:sha256:141efdf255ac8542948ea2ecb3403b440c9d56ba25d008321f7acc1a6dece320:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA0MmRkYzIyMDkxMTMwMzQxMGZjNDVjNzg2NmQyYzg3MmI0MGExZGY5Yzc2NjJkMTRkODNmYjk4ZDllY2I5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk5NzI1ODRlZTVjMDRhYjU3NWFkZDYwOTE2NjgxYmM1NGUwMTliZTU0ZWJkODA1YjdkNDQ4NTllYTMwYzA2OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZiODgzYWM1ZGM3OWFkZWUxMjhlNWZkZjQxODZkOGUxMTM3ODRlNzdkOTY0ODU4NWM5N2I4ZGQyYTEzY2EzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://tsconfig.json#L7-L8",
+          "version": "repo-lines-v1:sha256:a5d787f711ae22392bc90701e8d2b5d149b44488f1aed115d04e862d294150cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM1MDUyYTRkMjc3NWNmYWVhNDMwYTQ0OGI0ZWMzNmUxNTA5MzQ5MjBiZGRmNjI1ZDdiMDA2YjgyYzJhYjMzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY5OTA0YzNmZmU2NjVmOTc5YzcyMTFkMThjNDBjNDY5NGRiYzBhMzIzYzlhYThkZWEzMDgwNjI1OTkyODdkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg0MzJhNWVlODM1ZmFkNjk1MTgxMmRmZTBmZDRkY2EzMjFiYmQxYmUxNGVjNTFmMzcyZjdjNmJjNzkxYjkxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTAyM2E1ZjRiODE3NGQ1NWQ2NWVmNmJhNDhlOWJmNzBlNGVhY2Q3MDAxY2E0ZmJhMjFlMzAzY2Y1YTNlNmFiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdd2d42879714245a68a59915b98ae55",
+      "statement": "bun run build:mcpb (scripts/build-mcpb.sh) always starts clean: it deletes dist/ and build/mcpb, recompiles with tsc, and stages only compiled non-codegen JavaScript, manifest, README, LICENSE and NOTICE when present.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-mcpb.sh#L49-L63",
+          "version": "repo-lines-v1:sha256:9b0fa9758575456fac9dd43c0eeb477f6fb9f63a44eb7619f00e6f66c837c706:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZGYyZTU1N2YzMDI5MTViNWQ0NmNmZDE0YTNlN2I0YmM3ZWZiNzBmMTUyYmQ2NjE4MDNhNzE1MTRhNjdjZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMTdmYTAwNmJhOTIwODUwMGIyOTMwY2U2OWNiZGU0MzZjNjQ3YWZhOTE3Y2I3Mzk2YTliYzkxMTFhNDZkZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxY2UxYWExMTY5NWQ5YjUxNTcwZGExNWYyMzlkNzBkMmY1Y2FkNThhNzg1MGQyYThkYTljZWQ1ODYxZDQ4MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4OGMzZWM1YjU3M2UwYmE4NWM4ODhiZmI3NTcwMzE3ZTYzYmRjMzk1MzkyNDg4YmM3NjMwODcwZmUzZTg2NzcifQ"
+        },
+        {
+          "resource": "repo://scripts/build-mcpb.sh#L53-L56",
+          "version": "repo-lines-v1:sha256:d01ee628e57a7e3ede5e448d01dfe316bb721b73b8d42a5da76d6acfafbad5ac:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjE2ZDQ3NDlmYWI3YWI5ZmY0NDFkNDVmYzAzZDAyN2RmOGY0YjMxYWU3YzcyZTNmMjRkZGJlY2Q0M2ZhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU5NmE2ZmUzNjRmMGVhNGFhZWJiNzNmYzNkMWVhNmMzY2ViOGFmODZiNzVkMDExNmIzNWFkNGNiOTI3NDFhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQ0ODE5NzgwZGM5ZTMyYjVjMmU5ZTJlZGEwMmU4YjdlYWQ2YTNjMjAxNTRiZjIwNDY4YjU1Mjk3Y2E1NDQ4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYwOTkzMzAzYjliM2Q4N2U1ZDkyYzY1OTZmODFlMDFjOGY3NTI5NzQyZDAzNTQ2OTE4M2EzMjE1NjdlMDE0OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f09891220f34b3799578b7660c35cbe",
+      "statement": "The bundle's runtime dependencies are installed inside the staging directory with bun install --frozen-lockfile --production --ignore-scripts from a copied bun.lock, and the staged package.json loses its scripts and devDependencies and the lockfile is removed, so the bundle carries exactly the locked runtime tree and no dev dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-mcpb.sh#L65-L87",
+          "version": "repo-lines-v1:sha256:db5bfefd0ab3adea2ade484c60c52048768898392ca50d400138f0539844a0bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmU3MzQyYzcwNWE0OTZlMTc5MTU2YWIxOWZmNzFjNzM4ODJkMmM4NTBmZDQwNTRjNWUwNzZjOGI2OWZiZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1N2U0NDdlNzdhYTJiYzIzMmRlODQzMTA5NmFkNjYwOGNiYWVkODI2M2M5ZWNhZmZiODZmMmY1MmExOWIyYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3Y2EwYTJiM2E0ZjZjMmQzYTVmMTc1OTE5MTlhYjUxOGFkMWMxZmU5YTUzMGE0YmFmMTYzY2YwNTY5Nzg5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwM2FjMmJiZjMyN2YwNzBiZTE5MGJkYTlhM2VkZjk3Mjk1MDRmOTMwNWZmOTBlOTRmYzE1OTM1YmJkNWMwM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e55463f4b89340959715919de22da28e",
+      "statement": "The build packs the bundle only after mcpb validate succeeds, using the pinned @anthropic-ai/mcpb devDependency, and then rewrites the archive with scripts/reproducible-zip.mjs.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L86-L86",
+          "version": "repo-lines-v1:sha256:42496de483e95434c4a4653d9295b34799387701e350f5d83678c028c4839ae8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI0OTZkZTQ4M2U5NTQzNGM0YTQ2NTNkOTI5NWIzNDc5OTM4NzcwMWUzNTBmNWQ4MzY3OGMwMjhjNDgzOWFlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI0OTZkZTQ4M2U5NTQzNGM0YTQ2NTNkOTI5NWIzNDc5OTM4NzcwMWUzNTBmNWQ4MzY3OGMwMjhjNDgzOWFlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ZhMWVmM2JiZTQ2NDNlNDM0NmMwZjZlNTRjYzVlM2Q3NzQ1YWQ5N2E2ZjMzYTRjOWQ1NWQ0MjM5N2RiZjkzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTkzM2UyMDQzMTMxNDNjODg2MzUxZTc2MTZiOTk1ODY3ZmRlMjhlZjQ0YzAzODYzM2E3Yzk4ZmUyMTc4ZTE5YSJ9"
+        },
+        {
+          "resource": "repo://scripts/build-mcpb.sh#L93-L97",
+          "version": "repo-lines-v1:sha256:3a63537d4bebd31604166f415d136b82a4d3ed7a434e57f5914e2e03b9d4b9ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI5M2E4ZTE1MmU3YTc1ZTAxZGVlODdmMjY0NzE1M2NlMzgwZWVlMTU2OGQ2NDEzNzcxZjdkOTc1OWY4ZGM5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQzMjNkODYyZGRhNTBhYjA2ZDhhMmZmZGRmNGI0NmJlZDkwODlmZDI4NDU5MDE5ZDQwYTM5ZDNmMTZiOTc3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI4Zjc2MDIxZTAwYWE3NmVlODMyMzcxOGZiNjc2M2YwYjY1NDliZWEyNTBkNWRjOTViZDk1MGZjMWQ2MTEyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDVkOTg0ZmI3Yzk1N2UyYWQxNzM5N2E2ZWM0MGM3NDUzMTAzNDU1YzUwOGRhYTE3OTRkZmU5ZTUwNzE0M2NhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0a80ba9a1b64fe190b689945a24f331",
+      "statement": "SOURCE_DATE_EPOCH defaults to the HEAD commit time, and the build fails outside a git checkout when SOURCE_DATE_EPOCH is not set, so two builds of the same commit share one timestamp.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-mcpb.sh#L19-L22",
+          "version": "repo-lines-v1:sha256:218e2c7014d572e34e06358ce2fa3fa67492a7484ebd6ead6d72e0237411e523:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFjMmVjYWNhM2M2ZDVhNmE4MDhkN2JhZTFjNjQyNTFjMzE3YTk4ZTljOTc2MTM5MDJiNWQ1MjFkZTBlOWVkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY5NGZmZGU5YTkyZTMzNWNiYTliNTUwN2ZkZGEwYThhYmY4MjFlNTUwYWU2ZDdhNWJkYmY5NWVkMTZhYmRmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIyNGJiOTQ0YzFmOGQ5YWVkNDQ4MGEyZTA2OTFhYjBmODY4NzFjOTMxZDVkMmU5MTQyZTg2OTBlYzI1ZTIwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM3MmZhZDI1ZWQ5YTUxOTc3NDMzNTgzNGQwMzYyODRlMDdlOTY1ZWM5ZGRlMzczNjA5NDQ3ZTgyMGNmMGVmYSJ9"
+        },
+        {
+          "resource": "repo://scripts/build-mcpb.sh#L35-L42",
+          "version": "repo-lines-v1:sha256:a6e399ebe836decd9d6024d6a59ec34ee9f33d2fbfe313b76fdf152115be10fd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzOTI1YWFjZTlmMjVkOTYzZWUwNTM2ZWVmMzFjYjkzZDllNTk0MGFmNTRkYjJiOTA5ZDY2ZDYxOGE0MjYwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE4YWNlMWVmMGVhZWM1NzNlMWNhZjY4NDcwZjQyNTgyNWVlYjM4NGU5ZGE5NmNkNjg2N2IxMjQ3OWU5OGQ3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGYwZGI5YTk3MTM3ZGE0OTE1MDI4NmNiMDdjZDgyNWY3NzdkZGQ2MWMxMmE5NWY5MWE1OWMwM2MzODEwZjNkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAwYTcwZTkzZTE5YTJhNjdiZGJmMWY4NjNhM2VlYTQwN2FjOGRiNGI3YWE5MTY2NWNhODkzYTFiOTk1MTRhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a69083ef2633460e9586387a518f7620",
+      "statement": "scripts/reproducible-zip.mjs makes the archive deterministic: entries sorted by name, one UTC timestamp from SOURCE_DATE_EPOCH for every entry, modes 0755 or 0644 from the staged source, deflate level 9, and it refuses a SOURCE_DATE_EPOCH before 1980 or an integer-like entry name.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/reproducible-zip.mjs#L1-L45",
+          "version": "repo-lines-v1:sha256:98058aeb7223b80e2b12346b834588f503c3a012c038f4663168a2e51ded6f2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYjRlNzE4ZjE5NWJiZmI3ZjIzYmUyNmRiNzE1NTc4M2UwNDMxZDRiYjc3Y2EwODI4MTdjNTRmMzg4ODljNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1776fcae5944793a086d1d46fcec80e",
+      "statement": "tests/unit/reproducibleZip.test.ts stages identical content in two file orders, modes, mtimes and time zones and requires byte-identical archives, correct sorted entries and modes, and a failure when SOURCE_DATE_EPOCH is missing.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/reproducibleZip.test.ts#L88-L128",
+          "version": "repo-lines-v1:sha256:60d497700b1bcce5a127a431d3f3d5f2189c7291d03e54e8157319f08dab11b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MWY5MjUwYjM2MTU3YmY0YWY1ODAzZGNmN2E0ZjdkOTBhYWY5YzEwZjQ5YzNlODY4NDZmZGMzZjJiMDFmZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c68957a47d8d4e948299adf214056450",
+      "statement": "scripts/third-party-notices.mjs writes THIRD_PARTY_NOTICES.md for every installed package and exits non-zero when any package license is outside its fixed allowlist of permissive SPDX identifiers, so the bundle build fails on a disallowed license.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-mcpb.sh#L89-L91",
+          "version": "repo-lines-v1:sha256:0ad427d16b3347d8e306952a138b5ffc6abebde65f2d9e851badd1f19dcdcd00:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdmZjQ0ZjkxYjBjZjRmOGNjYWVjODQ3OWI4MjRlYWY2NmRmMTQ1NmRjNTc1YjVhY2IwNzJiZGYwMDAzNjVhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUzYWRiYjVjNDE0MjlhZDM5OWQ2MGIwMjRjNTc2ZmM2NmZlZjc5NTVlNWQwOTFjZDQ4Y2RmMjQ4MDE1NjlkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmUzMzQyNDhkZjM4OTExNDE2M2NlNzhkZjIxZjI3OTNiMTU4YjI0MjRhMmYyZWMwNjk4ZjJjNmQ4MjFjOWJlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGViZWEyNTM5ZmVmMjQ0YzdmNWM5YzY5YTU5NGZmOWM5OWVhMmJlMTc1OGNiNGUxYzk2NDNhY2M2OTgwZmU4ZiJ9"
+        },
+        {
+          "resource": "repo://scripts/third-party-notices.mjs#L11-L23",
+          "version": "repo-lines-v1:sha256:730cfe6d6e6bcf3df7d9db9e2d08c10ad90b2ed74a74fc05a7c1251e7ad99652:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YTBhMmM0NDQyMGYyNGU5MTY0YjM1NjNjZmVlZTY4OGVkOWY5NjA5NWE5NWI5MDdiOTJiMTQ5ZjBiYzc5NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMjk1N2Q0MjUyMThkYzUwMTU2ZTAwNGE5NGM4NTkxNTA1N2IwNGIzNDQ5MDg2NjAzNGRhMDM3NmUzMjllNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNThjMjE0YWY4ODBjYTFmYjgxNzNjZTU4ZjNmNTRjMDAwYmVjMWI0MWUwNTgzYzI3NjQ3NjQyYjRmYTM5YzAifQ"
+        },
+        {
+          "resource": "repo://scripts/third-party-notices.mjs#L81-L89",
+          "version": "repo-lines-v1:sha256:a3664099bc3a14e1570452998c9b6b6fb4adcb5ce6157a9babb40300842ecb55:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNmNTlhOTViYjM2ZDk0NTRlODBmMzc5YTA5MGVmMDZhNGJhYzc1MjQ4YTc2NTIzZmRjZjEyYzgzMDU5N2ZjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTVkYTM4NDFjMjg2NThkY2YyZGJkZDdiZDNhNDU1YTAxOGMzYjVjNjU0MjMwN2YyZTA3MDFiNDBkYzNiOWE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU1M2U3ZDZmNDc0NWIzNGExYTE1ZGQ0MzU2NzEwNzIzMTc4YjFhOWMwMjEzMGVmMjZhMzUyNTM0ZjhkODYxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9541aaf09f8c4017bf7aec0a841e5ccd",
+      "statement": "mcpb/manifest.json maps five user_config wizard fields to the server environment: the Action1 base URL, default org ID, client ID and client secret (both sensitive), and allow_destructive (a boolean defaulting to false), and starts the bundled server as node on server/index.js.",
+      "evidence": [
+        {
+          "resource": "repo://mcpb/manifest.json#L27-L84",
+          "version": "repo-lines-v1:sha256:2420a274b5529dfe00045f96c3f457d7dc27a84614da7e1e89872f4164b7131b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MTAyZDBmNTA2NjlhZjk5NzEzYjQxMGU5MzUzY2IzYmVlMzUxZmY1NzY5NWNmZDg2MWQxN2Y2OWY1MGIwNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlOGU5NGFlMGMxMjk1NTY1MTVkMzI0NjdhMzEzYzRjMWRiMWQzZDk0ZjZkMDZlMWM0MmE1ZThlMmY0Yjc1ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MDUxZjM3ZTA3ZDRjYjE4Y2FjZTcwN2UwM2ZlMTA0OTYxYzcxYWFlNTYwZWQ5MWRjMWMxZmFkZTEzYzg4NDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_70f18ad580b44d189de796a0d0774a67",
+      "statement": "tests/unit/mcpbManifest.test.ts enforces the manifest contract: every mcp_config env key is a known ENV_VARS key, every required env var is mapped, each value is exactly one user_config reference and every user_config field is used, flag switches are booleans, and compatibility node equals package.json engines.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/mcpbManifest.test.ts#L27-L66",
+          "version": "repo-lines-v1:sha256:1a051e9168fcba749befc47ee76e26f91cc4f864d3a89c148aafc2d07e5269ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMmI2NmFiNjdlMGM5YWI5ZjUxZTRmMDgxYWMwZTBjYTI5MTU5ODlhNjE3NmU1YTY5NjZmZmYwOGMzYjQzYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNDYzYWJjNGQ3ZDZiMzYzMGEwNjgwOTQ2MmUwZWYxYjEyMDFjYzBmOTg4NzFiZWJkOTE4YTUyNGE2MmI5NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4Y2M4NTVjYjYxODczMTIyOTEwNTZlMDNmNDIxZDkxZDA1YjY2NDI4ZWM1MzVmODE1MDY0ODQwY2MwNTlhYmIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/mcpbManifest.test.ts#L68-L87",
+          "version": "repo-lines-v1:sha256:17fee08b8d71444d000df4a142d05b465cf924a21bc702130ab07093aa5b1df4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODM2ZmRlNmRlNDNhNDZlZmZkZjljZjJjNjM2NmQwMjk5YjBlZDA3MTE2NTY4Yjc0ZDE2MGYwNjE2ODFmNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNTgyMTQxNmU5YmJjZDAwZGJlNTRlNzcyOTQxYzZmMGNlOWU2ZjYxNjM0YmU4MWMzNTg0ZWI0OTYzODkzZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6fa7f00dc6843f8a6500a94fe750029",
+      "statement": "tests/unit/mcpbManifest.test.ts also requires the README configuration table to list exactly the env vars of ENV_VARS, and mcpb/README.md to name every non-HTTP setting the bundle does not expose, so the bundle keeps account and enterprise operations refused.",
+      "evidence": [
+        {
+          "resource": "repo://mcpb/README.md#L81-L91",
+          "version": "repo-lines-v1:sha256:043c7fd4b94dfb39c0b2de01469830c74619a9d5674627a8bc7a8e94e480434e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OTA0N2JhMWM2MjVlY2M1NjFjZmI1ZGQyODYyMjgxZDNlZWJkMDdhYzk3MTkxZGUyNjBiNDA3MmQ2ODQ0MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2M5MjFiZTIxMmI5NjdjOWMxYWQzNjhjOTBmM2JkNWM0NGJkNGU5ZTgxZjVlYTJiZjFjODhlNzYzNDE5YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZmRhMjc5NDJkMmVlNDMwNjQ0MTk1MzFmZDZiZDA5OGFlODk2ZmY3OTY3Y2FiZGM5YTE1NmRkMjU0ZTg1YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlYzlkODliODYyYWFmOGNiYmY0NGI4ZWM1ZDFjZDA0NGZlOTg5NmE3NjYxMDU4ZDFjMjk2YmFmNzQ0ZTc1NDAifQ"
+        },
+        {
+          "resource": "repo://tests/unit/mcpbManifest.test.ts#L89-L106",
+          "version": "repo-lines-v1:sha256:35683872fb4f98eaa3f7f5c2a7c0c532d5014da06c33826b7fba08e6c0b60465:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwOWVhMGNiZDcxNjJkZjIyN2Q4ZTg2Yzg4OTAyNDljZTMwZjMyMjU1ZGY5MWZkNmQzNTIyYWM3NWVkZDcyNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c21f420292974fa69ef7293295c3918e",
+      "statement": "ci.yml runs on pushes to main, on every pull request, weekly on Monday 05:23 UTC and on manual dispatch, with contents read permission and a concurrency group that cancels superseded runs of the same ref.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:0dd393fc8d4fb4f09a9cf54096945654a8212b82accc0337df0911f6ae52890c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0YTc5NmEwMWY4NDU4Yzg5OWQ1YjIyODkwZTVkZjQ0ODAzY2E0ZDgwMTdjMzg3OGQ3Zjg3OTQ0NDkxMjBjOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxNzFjNmYxMGI4MDZjZmRhYmZiZWVkOTU4OTFmZjM3Y2E1Y2M2MWQ0MzBmOGQyYzM0ODIyZGY1ZDA3ZjNmYWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_492b94a303c4433ab6f1c5cf1fd6b156",
+      "statement": "The ci.yml test job runs lint, typecheck, typecheck:tests, test and build on Node 22, 24 and 26, while the node-floor job runs build and test on exactly Node 22.12.x and then checks that the built server lists the baseline tools; node-floor skips lint because ESLint 10 needs Node 22.13.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L21-L69",
+          "version": "repo-lines-v1:sha256:5cb71486df74aa0edeb8ec3a349d6d19bc89d78af15ac752569c941b4f881557:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMDA1Nzc3NzZjNjY4YjcwMWQ3MTY1YTk3MmNiYWJiNmVkZWQxMjhiYjg1ZmE3MGMzMjYwYjU4ZTBlOWIwNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNDEyN2NjMGZkNzg1YzcwYWMxMDA2ODJjYjc5MDhmZjFlOWY3ZTBmYzBmNDNkYjBiZmIwMzk4ZWRmYTYzOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YzFiNDdlNTc0MmE4Y2MwNjEwZmVlY2JlZjkwYzFmNjBiN2YzYmM4NzQ4YWZiMzNkNjI0ODlkNDEzYzI4ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOTAyMjY1NDc2ZjlmNDRmMTM0ZGZiOTk1NjJlOWY0MjQ4MTUyYWIzNTk1OGY2OWNiZTlmZjkwNWFjY2FkNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9d2a3f56ad443fe892f7ce9149673a3",
+      "statement": "The ci.yml format job runs format:check on Node 24, and the coverage job runs test:coverage, which fails when global or per-file thresholds in vitest.config.ts are not met for the destructive guard, org scope, raw, http, pii and retry modules.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L71-L102",
+          "version": "repo-lines-v1:sha256:8e41e2792030c54509f756c6712daa3f9171620031530cfe079eab9d771612a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNWM2NmMwMTRjZDQ0NmVkNGNkNmZlZmMzNzAzMjRmNDY1NDRjMmIwZmNiNGMzZWQ5YWM2NmFjYmEwZDFkMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZDI5MTdhNzBiOGE2OGE3NzA2M2EzNjFiNzQ1ZmFhZjNmY2RjMmVmZmIwZDkwNjU5OGQyZmQyYjdiNzVhZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNTQyNGVlY2VmOTBmZjZiY2I4YWM2ZDczNDkxZTY4MGI0ZmFjNTU1MDVhYzIxMzUzMDJhZjE5NGE3NTIzYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZWNhNzMyNGZlNzQ1YzkwYzZjNGRiODBjNDcyMzE2NmJmNTIyYzE4ODk3MmM1YjNkNGJhZmQ5N2JkYzRiMTYifQ"
+        },
+        {
+          "resource": "repo://vitest.config.ts#L23-L48",
+          "version": "repo-lines-v1:sha256:81e5439e62550fc88e27be806818bdf488f11a91b7fb11f96a1b58a08824b493:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MDgwMjY3ZDQzZWYwZGI3ODhmYWE3NDFiMDg2Mjc1MWU3ZjVjMzM3MGZmYTQ3ODQ2MzFlM2IzOTc0NTViZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMjY3MjUzNzMyMTY5NjcwYjlkM2FjY2ZiOGNiYmJhZTJmYzU2YjcyNDdhODczZTI3ZTg1OTFlNTlhZmY4ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzNjBjMWVkZTkxNzhlNThhM2YxZjA1NGM1OWE5MjM2ZjA4M2ExYjRlY2EzMWI3YjVlNjU4MGEyNGRiYzE5MTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1b66667f39544dc9f8ecacec1bdb59a",
+      "statement": "The audit job runs bun audit --audit-level=high over bun.lock, including dev dependencies, so a high or critical advisory in any locked package fails CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L104-L120",
+          "version": "repo-lines-v1:sha256:9c579e4dc29b5a8bc14a3c9130eb958a13550dd378ad4241c02134dc0e090f2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMjkxMDNhOWJmOWIwNGE1ZmE2MTlkZTI1MjQ5YTI3M2Y0MDJjODZjMmZjMTIyMzBkMWZhY2JiZjgzZGNhNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZjdhNzllZTI0NTI5NGY2MzQ5YjJhOGE4MGU2YWFkNDE1NzNiMzg0ODI0YTMyMWNiOTRmMTAwYTdmMWU3ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NTk2YzEwMzVjMWNlYjRiODM1ZTBiNTkzYzZjNWM4NGMxZTljNDFlNmJhZDcyMDA5MGM3MDBjOTkzMGI3NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMWM2NjhkZWE1MzRhMjI1YzhkMTkzOGFjZWJjODE1NWEwM2U2NDNmMDBhNzlmZGEwN2ZlMTJhZmQ1NzYzNjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5799b7f728c540fb88813bef6da145b7",
+      "statement": "The deploy-path job builds the project, deletes node_modules, reinstalls with --production --ignore-scripts, fails if any devDependency is still installed, and then starts the server and checks the baseline tools, mirroring the production install.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L122-L159",
+          "version": "repo-lines-v1:sha256:78114697b098922ed82c6e1153fa22ae22c7382b16d1f408d6f1b0a3890dda4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNzM2MWQyYzZjNzM5NzY1NmZkOWU3MzhlY2Y0NmNhYmU2MjQwNmRlNDE0NjAwYmU4NzMwMmZjMTM3NDg3YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNDEyN2NjMGZkNzg1YzcwYWMxMDA2ODJjYjc5MDhmZjFlOWY3ZTBmYzBmNDNkYjBiZmIwMzk4ZWRmYTYzOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhMDMyNmM5ODIxNmViNmM0ZGE3ODI2NzFmZDQ5NmVmYzU2MzZhMjYyMWQxMWE4ODFkZWM4NzMxNzI5YzFhMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MmEyY2E1OTMwY2Q3YWI2YjBiM2Y4ZDMyODczYTE1MjhjNzVjOGVhNTViNDg1ZTRmMjcxOTIzZTdkYjE4OTIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L70-L103",
+          "version": "repo-lines-v1:sha256:b3c16440cf9fb06047cd506ad09586590e72a53f060f4854b0d9ea5ae2c7c0ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZTBjMzdmZDk5MTkyNDQyMzBlZTRkOWU2YmMwNWZlOWY0MzBiZDY3YzJhOTYzZDlkODA3MjhhOWEyZDE4YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZTdmNDMxMGRiN2QzNDIxNGE2MjI0ZTE0YzAyN2RkOTc0M2U4ZjQ3NTU2ZWJjMmRlOGVlYjc5M2FiNWM3MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MDY0ZGExNmUzYzdjY2ZlZjEyNDdmOGMyZjFhOTE5YWVkZWYzNmQ3ZWU2ZjljOWQ5OTI0YWU5ODlhMGJlOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6964942ec47443a08b15ac736fce7ee4",
+      "statement": "The mcpb-reproducible job builds the bundle in two separate checkouts with different umasks and fails when the SHA-256 of the two .mcpb files differs, printing a zip listing diff.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L161-L196",
+          "version": "repo-lines-v1:sha256:b6aff8171f11314943aa4b8185e4dcc42c544b627d12ddbb444903f9698db2f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NzdjZDVhYjFhNDNmZmE5YWZhYzlhNjU2ZTBjOGRiMWJkNDQxNGQ1OTJlYTliYTEwOTA0MTllN2EwNDcxMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNTQyNGVlY2VmOTBmZjZiY2I4YWM2ZDczNDkxZTY4MGI0ZmFjNTU1MDVhYzIxMzUzMDJhZjE5NGE3NTIzYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhYzVlZTVlNjNhYzZjZjZmYzExODgxMjAyNzg0YTY2YWUzNTNmNTA3NWE5MmMxYzYzMmYxZWMzMTI3MjliZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39da2f57cbaa41c1a8a7d70c3a907fa6",
+      "statement": "The codegen-roundtrip job runs bun run codegen and fails if git status reports any change, including untracked files, under src/tools/generated, src/codegen/spec or src/spec.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L198-L223",
+          "version": "repo-lines-v1:sha256:1377e059c445a34e8967f9c4d73a179028f42cd1cbc82c58dcfda4037dfd8404:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwN2FjMDBhYjYwMTY5ZWFhYzJmMjhiMzM4NmNlODU5YmFhNWQ5NWRiYjYyNGNhODdkOTQ4NDc2N2I1YTkxNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZGQ2MDMwOTYxYzY2ZWRhNmQ0NjE5MzJiOGFmNjEyNTZhZTI4M2ViNDNlZjZiOTkyZDQ1YWY4NDc5MmEwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMDI3ZmNhYmY0MjEwZjA5YmFhYjcyNTY4MGQyNWRkNDZiYTY0ZmQ1MjhjODY5YzFiMTVjYjJjNWE1MjEzODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb55e102562048c3b2e0b3c92dc44549",
+      "statement": "The e2e job runs bun run test:e2e on Node 22 and 24. The artifacts test first plants a stale dist/ and bundle, runs the real build-mcpb.sh, and checks that stale files are removed, that no codegen or nested bundle ships, and that the installed runtime tree matches bun.lock exactly.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L225-L248",
+          "version": "repo-lines-v1:sha256:fd67c6cd1468e0d7b74166cb1082ac97dda3b7e61a8ab5c4d967338e1d24b4b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYzlhNmVmODIxNDI2Y2I3N2M4MDA4MjdmOTFmN2M5MDFjNzQzZGZkOGM3M2U5YTM5MWI3ZDNiYjg4NmZmMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NjlhYjhlYTFiZTNkZWZmY2Q2NGQzYjQ5NmE0YzA1N2VkZDI3OWRiNWY0NTY1MDc4ZmU0YTU1OGZmNGE1M2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZGQ2MDMwOTYxYzY2ZWRhNmQ0NjE5MzJiOGFmNjEyNTZhZTI4M2ViNDNlZjZiOTkyZDQ1YWY4NDc5MmEwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYjIwMjA5ZmJkYjg3OTM4MmJlNjM1ZTJjZGE2OTlkOGMyYjc5MDQwNjRmZmQ3NDJlMTE1OWI1NDEyODkwZWQifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/artifacts.test.ts#L151-L196",
+          "version": "repo-lines-v1:sha256:1be52d6551c51443d903e08fd7895a249410b14a0632b7fefe047692baac59cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNTc2ZjRlZDc3YTY0OGUxZDBkMDc5MzMxZGM5NzI2NjE2NjhlY2Q1ZTYyMWM0Mzg4MDdjOGRkODgyNjRlZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMzU0Zjk3Njg1MzY4OWEwZTJkOTY3OTBlZGQ3YjFhMmUxZTQxZjQwY2E1NDg2MzM4YjY2ODQzOGUwZjhhNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZTgwMTU2ZmFiMDFjYTc5YjM1YmM2NmYwYjhkOWRjOTVmOWUwNjdlMzE2Yzk4ODgwMzVlYTRkYzNkODJmMjYifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/artifacts.test.ts#L211-L222",
+          "version": "repo-lines-v1:sha256:f91d19b07fdc47dc2027fa49b278ebc5a1b54b35d330343c495e2bd5d25702f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZGJlM2EwYzUxNTZhNzlhOTU5NGVlMGZiYzZmYzRjNWY5ZGE2ZDJhYzZlYTE4ZmU1NDlmY2RhY2NiMDFlYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NWNlMDQxMTgxYWQ1NWVmNzcyM2YzYTRkMWFhM2RjZDE4NDcwMjQyZThlM2Y2MzFkNGU1YzBlMzEwMmMwOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjM2EyYjlmZjI4ZDI0YjQ2ODI4ODY5NDM1M2Q3ODRjOTFjODIwMTBiZTYwMmE0YzZhZGYwMTZhOTUwZjY5MGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee8dedc7e3f54722ab48cc1bea78e959",
+      "statement": "The e2e suite starts dist/index.js and the unpacked bundle over stdio with dummy credentials, calls action1_list_organizations against a local HTTPS stub with one token request and a bearer header, checks that --http refuses to start without MCP_HTTP_TOKEN and answers 401 without a valid bearer token, and requires a second clean build to give the same SHA-256.",
+      "evidence": [
+        {
+          "resource": "repo://tests/e2e/artifacts.test.ts#L444-L457",
+          "version": "repo-lines-v1:sha256:e0f045243953835a68ffec3fe7a8f9f5859fa8b0dcc5cb1cf7d5821c77f86977:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MmVjYTE5NTJiZjlhZDRlNzhiNzM4OTNlNjUzMGM0MjY1NGIwYzBiNThlMmFkYTM2MGU5MjFlY2IyYTExMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NDlmMzljMTI3YzBiYjFkMjRmNzFmNGQ0YzlmYjA5NzMxMzc4ODY0NmE0ZmVjMzJmZDdhYmM3Zjc5OTNkMWEifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/artifacts.test.ts#L470-L562",
+          "version": "repo-lines-v1:sha256:e53896a5ff4fa10409b809ffe2115857f504e4d74d505fe888ccffccaab31396:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNjQ2MDliYmE1NGMzNjdiYzQ0YWE3MDk4ZTQ5OWM1ZTVkMWUzNWQyNWRkOTk5NGQwYzRjYzVhZTFmY2Q0NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZDFkZDllZGY2OTM1MTkzNTI1N2YyYjdkYzFmMDJiYTdiNDNmZDU0ZjliNWVjNmIyMDJmMTIxZTZkNTJkMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ZmY1MDM4NjMwNjIzNmQ1YjM0YzE1N2FlNDAzOGNlMDQ5MzBhNWY0NDUyYmJiN2Y0OTczYmQ0MjM4MDQ3ZGEifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/artifacts.test.ts#L564-L648",
+          "version": "repo-lines-v1:sha256:e126c9ebfa17e13db1973e1e34fe3ecf398fe928b9963529d7d7b832275216ab:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMWIzMjM5YjMxMjI1MDA2M2JiMWIyYjJiMDU5M2Y4ZTRjMDMyNDU2N2Q1YjYzZmY1NjhmZDI1ZDJjOTVlZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiOTYxMWEwZjY4NDQ5MTEwNmQxZTNjZTY5YTE3MjYyMzgwOWUyNjVlZmUyZGU4ZDNmMTRjMjI4NjczMzFlNmQifQ"
+        },
+        {
+          "resource": "repo://tests/e2e/artifacts.test.ts#L651-L660",
+          "version": "repo-lines-v1:sha256:e5bac1f6222627748a8e7e5513d5f376141d56b8265c7ed4106d037f63576f97:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYWU1MGE5NTY5OWJmYjQ5NjFiYTQwZWIyOWY2N2RlNjQyMTg4ZjcxNmViOGZmZGZjOGM5M2E0MDcyODBkYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZWY1MzZiMGM5ODBiN2E0OWFhNThjMTE5OGYwOTdjODY4ZWJjNTUwYWYyOGRmZTI2ZmM5MGI0NTQyYTk4ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9cfd2b5d6034bf3ba75dbe65be14373",
+      "statement": "The cross-os job runs build:mcpb in bash on windows-latest and macos-latest, then starts the compiled server and the unpacked bundle and checks that both list the baseline tools.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L250-L284",
+          "version": "repo-lines-v1:sha256:27b8500be9306328c1f98f39b41bf277766dda783777f438cb012cbc4154f621:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzN2Q5ODc3MmQ1YWI1NWM1YTg3MDYxZTJlYTc2NzU2MzkzNzE5MjlhNmMzNTRkMGE0ZjgzZGEwZTNiMTgyYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYmQyMjM5YTQ3YWNiNGRiMDMyN2Q5MmFmMmVhYzk2NjI1NzkzODM4MTZiOGQzYWY0OWYwZDFkMTUxMmMwMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYTAzOWI1NTRhNDliYTkwZDJmZGRiNmQzY2QzZTBiZjU1N2FhNDE1OTg0ZDU3ZjU1MWFmNTg4ZTRmZWQwYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2MmRlN2QzZTBjMmM2MWFiNzhmNjA4Nzg3MmQ3NjY5MTdlMmI0MDQxZTFjYzNiZWIxMTM1NTBkM2I4YTE1YjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b98f868d988e4128ba25b7afb8710e84",
+      "statement": "The gitleaks job installs a pinned gitleaks 8.30.1, verifies its SHA-256 before use, and scans the full git history with the repository's .gitleaks.toml.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L286-L306",
+          "version": "repo-lines-v1:sha256:37996703ec2eb1b2802bec31b458e7509e0d7bd6ff0324ee4c059f568ac41bdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZTk1N2U5YjRhZDc4MDM0OTg5YzU2N2E5NjY4NzIwNzMwZTM2ZjE2MzkwYWMyYzkzMGQ3MTA4ZjhiM2Y4NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZTFhMGI2MjFlOWRjY2Q5MDdlM2JhZjJkNWY3ZWM4ZTYwMDg0MjZkNjAyNzg3YmI4YTdhYmUyYThmMjljYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzZDI1YjE1OGRhOGMzM2M3M2VlOTBjMTMwNDY2NjU5M2VjNGU4ODcxZDg3NDkyMTIwMjcyYzQzYzE4MzcwZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0072b0b9f57747d78b94d77694318756",
+      "statement": "Every action reference in every workflow is pinned to a 40-character commit SHA, and every job that runs steps sets timeout-minutes; a job that only calls a reusable workflow is exempt because it cannot set one.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L184-L206",
+          "version": "repo-lines-v1:sha256:9a32fa393189e58dc8d34474fdc6f7e14042b202ce6009e4a92e7ce25c3e1f42:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZjk0MzNjNGVhMGU5MjViMWRjMjUwZDE1MGQ3MjdjMGJhZjY0NzEzN2Y1MTNkM2ZjY2FiMWEzMTM4YTlmZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZGJmMmE1NDcxNDIzNWI1N2ViNjg2YjI4NDhjYTk0MjU0YjhmZmE1ZjhkZDIzMjUwZTcyYzIxOTc0ZjE3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhOWVjYzYyNzMyNzk3NjgzNmMxYmFiNGVlYjVkNGUyNjM5ZDgxNTdmNTljMDQyMWVjY2Y2MmI4YjJiNzZhOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c43f9a20fecc4108aae6abb138fc8096",
+      "statement": "The fork is bun-only: no package.json script, workflow command or scripts/ file runs or names npm or npx outside comments, every workflow bun install uses --frozen-lockfile, bun.lock is tracked and package-lock.json is not.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/psdFork.test.ts#L32-L80",
+          "version": "repo-lines-v1:sha256:b142a9255c414c78eda473e2882db22147b3dd10618f68601c3441a6a5200b11:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhYzgwMmQzZTgxOTU3Y2Y2MWNkZjg4MzU2ZDNhMjk2OTY0ODQ3YTU2NzdlNTMzYmRjZGQ1MmIwNTA5NTBmMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmNmN2RjZGRiNmI0YjRlYzY5NTZiYjJiZjlkNDMwODI4MjZmNzNkYTU0N2RmYTIxN2ZiYWI1NjViZDc0NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjNTNiODMzNDI5NmFjMmZiZWQzYzIzMDk1YWZkN2NiZDg0MDI3ODM5YTI0YjA2MWQwNmQ1ZTQyNGVkMzkwYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4ef6cd4a5174603bae5b9673bdfbd47",
+      "statement": "id-token write permission appears only in jobs that call a PSD401 reusable workflow, no workflow sets it at workflow level, no workflow passes secrets: inherit, and psd-ci, license-check and security-scan limit their token to contents read.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L10-L22",
+          "version": "repo-lines-v1:sha256:ac864db3d05e4ec74263b46d9e369d0a2158afe6feae42d1c49bd8796d7fdf07:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1Nzg0NWE5OWVkNWFlMGRmZWI5YTJkNDZlYmYzZGE5MzczYmE0NTViMTQzMTUyOGE2NTEzYzI4ZTdjYzM1M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZWI5NzZjZWI0ZDNmMTQwYmU5MTYyNTFjOTllNzIxMGJiOTc1ZjJmYTE5YWE4M2FjNDNlYzIxNGQxMjMxYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0OGE1MTNkYjFlYWNiMGRlMzAwZGY4MzFlZWYzZDAwY2VmNmRhOGRmMzEzMDM1NmU1YWFhMTE2ZWZlNmJkZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/psdFork.test.ts#L82-L143",
+          "version": "repo-lines-v1:sha256:16b55404be8cdcfbda9406c47ac7808b10305f0ff5485465f7693c13a6085983:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3OGJiMGQyMWEyYTUxODI5YzM0MmMxNDlkNTdlMmQxMzE3YWVkNzNjZGMxZDMxNTcyOGNlNzUyZjNlMmU3NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MDY2MDJjNmM1OGU3NGNhZjc2MDRmODdiNzlhYWU3NmExYjI2ZjJiYTQxMWYwNTlmM2QwNGEzZTkwZmMwMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_35315d059213417183f96201c01f38dd",
+      "statement": "The psd-ci, security-scan, license-check and claude-review workflows call PSD401/.github reusable workflows through the same commit SHA (tag v1.21.0), and openwiki-update calls reusable-openwiki the same way.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L20-L20",
+          "version": "repo-lines-v1:sha256:c51340e65d139a3396ed03bd981142b85794be6334291e7059ba2b0881b16bdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMzQwZTY1ZDEzOWEzMzk2ZWQwM2JkOTgxMTQyYjg1Nzk0YmU2MzM0MjkxZTcwNTliYTJiMDg4MWIxNmJkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUxMzQwZTY1ZDEzOWEzMzk2ZWQwM2JkOTgxMTQyYjg1Nzk0YmU2MzM0MjkxZTcwNTliYTJiMDg4MWIxNmJkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQyNjMxMTNhM2NiNmQwOWUzNDdmYTU1YjI5M2U1ZWFmYzgyNjA1MjFmMmYxY2ZiOTM2ODA0NzA2ZGZlNzE3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjBjYzU0ZTVkNmFkZmMyOTVmODk1MTM2OGExMDYzNmZjNmM3MmNhYzdjZWEyYmY1ZjdhMWVhNmZkN2EzMjUyNCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/license-check.yml#L12-L13",
+          "version": "repo-lines-v1:sha256:7f4286270743726a88895d8e1e0cedc9fbe4e448ff7911e6ad6698c07c2a1272:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM5NzA2ZTliNTFkNzFjNGJjODRlYzg5ZWY4ODcyOGU4NzA5NDBiYzIzNGVhNjMxMzFiZjgzMTBlODljNWEzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JhNDdlNTY5MWU5Y2UxYmMwMDA3Y2YzOTA0ZDExMjMxYTAwNmMxNjQ5NzkxYTBmMjlkZmFhNmNmM2Y3Y2JlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNkZGFlNGU3YTYzNmMyMGY1NTBhY2I2YTU0ZjI3MDlhZTJjYjRjZGE0MTVkM2E3ZTUyNDFlMzcxODU2ODkyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L17-L17",
+          "version": "repo-lines-v1:sha256:8a9b56e11e2fa622bd991e489060c6fbef4260f38c8f5544d454fcb522700dfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE5YjU2ZTExZTJmYTYyMmJkOTkxZTQ4OTA2MGM2ZmJlZjQyNjBmMzhjOGY1NTQ0ZDQ1NGZjYjUyMjcwMGRmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE5YjU2ZTExZTJmYTYyMmJkOTkxZTQ4OTA2MGM2ZmJlZjQyNjBmMzhjOGY1NTQ0ZDQ1NGZjYjUyMjcwMGRmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIzZWFiZjEyMzk2Y2YwMTFjM2RlZjc2YzI0MGNkZDllNTVhNmZlNjdjOGRhNzg5OTgwMzg2OWRmYjAzYjFjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFiMTY4MjJlYmMyMWUxYmE5ZWFhZDQyYjcwZmQyNmZmMDMyZjU0NDJmODE5ZDFiOGZiMjk1YWUzYjIzMTQwYSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L14-L15",
+          "version": "repo-lines-v1:sha256:b024d5758a7a4a766ddf22a8625ea6524f1043466a41a2790c6c6043ed535cf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2MDMxZWJkZjI3MmUzYzI4NmQ5YTJkYzA5YzIxODdlMTRmZjUzNGFhOGUzNTQ3N2NhODY4ZjFiZTI3NjMzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U3NTc3MDY2OTg0NjBjNzdmMjFkYjRjZjFkYzI4YmMwMTE5ZDBhZjZmZTk1MGYyOWQzNDdkZWVhOGZlNjlhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNkZGFlNGU3YTYzNmMyMGY1NTBhY2I2YTU0ZjI3MDlhZTJjYjRjZGE0MTVkM2E3ZTUyNDFlMzcxODU2ODkyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L17-L20",
+          "version": "repo-lines-v1:sha256:81a5506fae3c715bcdc8bda168ce881d8984df8d7fa6ea722807e52e8e5df1b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhlNzNiZDQxNGJmMTljYjdlMjkzYTE5Mzg5YWM2ZDFhMGIxMzBmMDI2ODkzNmFjZTRhNmQ2MjY1MTNhNDBhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNmYzU5MjVlNjNkYTI1MzVjY2I5OWRkYzc4MDJmMTYyOWU4NTNmYTRkMjJjMDI2NDdjMWI0OGM1MGQzNTRlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNkZGFlNGU3YTYzNmMyMGY1NTBhY2I2YTU0ZjI3MDlhZTJjYjRjZGE0MTVkM2E3ZTUyNDFlMzcxODU2ODkyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fec5f93634f04df88b3549897bf90e4e",
+      "statement": "The claude-review job grants id-token write for the reusable Claude review's OIDC exchange and is skipped for dependabot[bot] actors, because Dependabot runs cannot grant that permission.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L3-L19",
+          "version": "repo-lines-v1:sha256:2cfbc13a136374b583d5ff29030ba4994fe8b9146ed6c7f53ffae54461ce1983:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MjhhNmNhNTYyNjU3Yzk3ZDVkNzZhMmIzZTRiZDRmOGUwNmYzMDczZTM5NGZlZmIxZThmNmE0NzI2ZDY0MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNWIxOWU3YjhiY2UzOGI5NTIwNzNiOWI5NDI2ZjdjMjkyOGIyMmRjMzY5YTNlMTg5NzY2YWIxMTNiYWFlN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYTFiZmQ0OGE5NjZmMmQ2ZDQ2YWU2ZDNlMjA4YjY0OTFjZjk2YTQxMDI4MjJkYjk1ZTRhN2I5MTlmNmVkZmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2a7b707270044cc987daff09af3877c",
+      "statement": "dependabot-auto-merge.yml calls PSD401 reusable-dependabot-auto-merge pinned to v1.23.0 with squash merges for Dependabot pull requests; the reusable only enables auto-merge for patch updates of development dependencies and patch or minor bumps of the shared PSD401 workflows, and every other Dependabot pull request waits for a person.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36702e14b6af49fab3a9cfd3912400a6",
+      "statement": "The spec-drift workflow runs node scripts/fetch-spec.mjs --check weekly on Monday 06:17 UTC on Node 24 with read-only permissions; a failure means Action1's live Swagger UI no longer ships the pinned spec hash in src/codegen/spec/openapi.sha256.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/spec-drift.yml#L1-L27",
+          "version": "repo-lines-v1:sha256:91f5d90a7282793a494b9469fa0b3f4aeaa1b3e63a9446a5aaa5920f7e9f96f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYmQ1OWJmMDk2YmI1YTNiYzdiMzA3OTVhZjkxOTZlMDRiZmIxMDE1OWI0NDQ2NzE2Y2JlNzU4OWUwOTk0OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNDAxNDgwNmRlY2Y0NGUzYmEzMTVmN2Y2MWMzNDg3MGE2YmViY2ViZjRiNzIyMDNkYjg2NDA5NTIyZGU1NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json#L38-L38",
+          "version": "repo-lines-v1:sha256:eb520a2ac2b6684ae1ef48f99bbfe75432c54a63ebc89a4281879b730c687069:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1MjBhMmFjMmI2Njg0YWUxZWY0OGY5OWJiZmU3NTQzMmM1NGE2M2ViYzg5YTQyODE4NzliNzMwYzY4NzA2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1MjBhMmFjMmI2Njg0YWUxZWY0OGY5OWJiZmU3NTQzMmM1NGE2M2ViYzg5YTQyODE4NzliNzMwYzY4NzA2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmJjMWQwYWQ2MTdmMTYyMGMwYzYwOWZkMTUxODNjZDA1NzcyYzkxMTFjMTEyMTQwMWNkOWUwZTdiNjA0M2I3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGY4ZDYxZmMxNTA4ZjE3NjI0ZThhZTUxODgxMzBiNWE1YWU0OWU3Mjc4ZjI4MmI5NzI5MjM5Mjk0NWRjMjNkZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b4fa009026a41ae92f9c70ded7ec44a",
+      "statement": "The openwiki-update workflow runs on manual dispatch, on pushes to main except those touching only openwiki/**, and weekly on Monday 08:00 UTC; it calls the PSD401 reusable OpenWiki workflow with base_branch main and the Bedrock and psd-automation App secrets, and the caller token has only read permissions.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L22",
+          "version": "repo-lines-v1:sha256:ba80ad2aaaa93a9ab548ef2da07d81c6b710c24b65560a18b592470d3907b632:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b25ba23d94a4201bfecf97254f6fc7d",
+      "statement": "security-scan runs on pull requests, pushes to main, weekly on Monday 09:00 UTC and on manual dispatch, and psd-ci runs on pull requests and pushes to main through PSD401 reusable workflows.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L15",
+          "version": "repo-lines-v1:sha256:c1175d465db0d71ac0286bd28a127a5fd6dd18f2aaca094541233446b4dd4b90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYWE4OGFiZjJmMWQ2NjFmYWY5N2U5NjFjMjc0ZjQwMWQ3NzY2ZWEyNTUwZDViN2ZlOTRlNTFhZDM1N2NiODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNzU3NzA2Njk4NDYwYzc3ZjIxZGI0Y2YxZGMyOGJjMDExOWQwYWY2ZmU5NTBmMjlkMzQ3ZGVlYThmZTY5YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L20",
+          "version": "repo-lines-v1:sha256:c867062bc5728d32fd9c33c9aef28cad9dc2bd0e63417faf256674b45f932b9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYzFiMGZhOTVjMGVjNWYwNWFhMWJjNjFhOTRiMmNhZWFjMDQ4Mjk4NmNjYzUwMzIyOGQxMDBmMzA1NjNjOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZmM1OTI1ZTYzZGEyNTM1Y2NiOTlkZGM3ODAyZjE2MjllODUzZmE0ZDIyYzAyNjQ3YzFiNDhjNTBkMzU0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_955d299150914eccb88579cf6b7d7122",
+      "statement": "docs/maintainers/repo-settings.md lists every ci.yml job and the four PSD callers as required checks for the main ruleset, and tests/unit/releaseChain.test.ts fails when a ci.yml job id is not named in that document, so a new job requires updating the settings in the same change.",
+      "evidence": [
+        {
+          "resource": "repo://docs/maintainers/repo-settings.md#L16-L80",
+          "version": "repo-lines-v1:sha256:4544e3bcc37ff36c95f7b545f0f0594555780fca0754476b48dbf713cde9e6ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYTEwZTI4OGJlZDBmM2ZjOWRjNzkxOTg3NGIwMDBmZjNkYzM1OGIyMmI1MjgzZWVmYjczMWRmODY2MGFhMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNDNhMDkyODE3MThkMmQ3ZGJmODAxODExNzI4NGZlODYzNjI3NjExNWU5ZGEyNjM5Y2Y4M2FkZjE2MDBkY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNDYwOGU4MjUyZmNmNGRhMmI2YjNiNWRlMzg0N2EyNzkxMDU1MzA3Y2Y4ZDQxMjZmOTlkNThhNjE1YzI5NzIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L213-L218",
+          "version": "repo-lines-v1:sha256:6cc16c38f02d5890873ea47c7269d2ef0173754c1c01f720be3f7c24bbb67363:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFlYjUyNDVkM2FiMjcxOWY2YmJhYjYzYTg2NDg0ZDQyMzk2NDJkMTUyY2Y0NWYwZTk0MTM1ZDQwMzBhN2NlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc3OWQxMThkNmUzY2JmNDUwNTM5NzQ4ZGVlN2E0MzA3YWNiZTY0NDZjYmEyOTdmMjc2MGZhNWQwYmJhMWJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI4ZjkwN2M1MDdkMWJjOWNkMDlhMTRmNjU1MmI2Zjg0YmI1YjA4NjkzZTNjMzI0MzFiMmQ0NDIyMjE0NDE0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9336b256026f436aa6c8e288b3e12850",
+      "statement": "The inspector script in package.json pins @modelcontextprotocol/inspector@2.12.0 with ACTION1_KEYCHAIN=true, and tests fail when any tracked file runs bunx or npx for the inspector without a version pin.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L55-L55",
+          "version": "repo-lines-v1:sha256:89277e0a0e08a3e637f107139cfe2f61b183dede5b58aa6420a7413d43dbefcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyNzdlMGEwZTA4YTNlNjM3ZjEwNzEzOWNmZTJmNjFiMTgzZGVkZTViNThhYTY0MjBhNzQxM2Q0M2RiZWZjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyNzdlMGEwZTA4YTNlNjM3ZjEwNzEzOWNmZTJmNjFiMTgzZGVkZTViNThhYTY0MjBhNzQxM2Q0M2RiZWZjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUzYTI2YjhkNTVhOTM4MjBlMzgyOWYyMjkxMjk2MTM3OWVkODVmYzgyZGFjNmJjNTVlOGYzNGE1YTE4YzU0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQ4NGNmNmQ0Y2NjMDZkY2E4MzAwYWY2YmRjMjAxZTU5NDNhZTdmMzhjY2ZkYjFlMWYzODRjMGU1YTIwOThhZCJ9"
+        },
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L225-L248",
+          "version": "repo-lines-v1:sha256:1886a228213d4ac0db90eca73e11b671068062edb7c7654700d98f52adc52053:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMzg3YWUxYzY1ZTdlYTdhYTk3YTRkMzVjNTYzZjZkZWQ1Mzg2YmVhYmVlZTU3ZjVkZWViMGU4M2FjOTE5NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjYjVhYTZlNjkzN2Q3MmY1MDM4N2RmZmQ2MWRhZmZkZWRmMGFhMDAyYjI2ZmUzMjczYWI4ZWUzNWI2Zjc0OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNTJlNmZlYWNjZjdmNDNjOWQ2Y2EzY2VlN2ZmMDk3ODY4ZTU0MDFlNThlNDNlMGRmMjdjNTcyMDdjZjRkZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7119fa5cf0724d2a9f9d8e0950883c1d",
+      "statement": "The version must match in package.json, mcpb/manifest.json and server.json, and tests check it: releaseChain for server.json, serverContract for the manifest and the server version output, and the e2e artifacts test for the bundle's manifest and server package.json.",
+      "evidence": [
+        {
+          "resource": "repo://tests/e2e/artifacts.test.ts#L199-L209",
+          "version": "repo-lines-v1:sha256:a2f17078c6947d843343272f4230f3595fa903a62f64393e30f2e0dc7799607a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYTNmZWExMGY1Y2EwNDc1NzkwOWVlMjg2ZDA0ZGU0NDZmNTQzM2I3Nzg0MzliOGRjYjUwZWExOWVkOGUyMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YTQzZGNmNDk2NjM5YTczNDJmN2ViYTc1Yzg4MmZhY2UyZWY3ZmZlNjQzM2UxN2QyNmMxNmY4NWYwOGY2MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNWE0MWNlOTMzNWU5ZjcxOWI1NDJjZjhlM2UzMTJkYTAyYWJkYTc3YjM4MzJjZDMwOWQwMDhiMjU1MjcwMjcifQ"
+        },
+        {
+          "resource": "repo://tests/unit/releaseChain.test.ts#L151-L163",
+          "version": "repo-lines-v1:sha256:649b9fe469bfa4d25515f55c9046e9c176228f32ce9d3b85c98a032dda45549d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NGYxMmU1ODE5ODIyM2ZlY2VmYTM5N2M2Y2I4M2UwY2U5ZTEzNTY0Mzg4ODMxMjI2OTA0NDU1N2Y2NTgzODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZWM5NWRjNmU2Mzg0NWQ3ZjUzMTFlODk1NDVjOWFjYzFkMTUxOTIyMWQ1ZGQ5YjYzYTAwNWY1ZDVlNTNkMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZDM0ZDcyZjU2MjZmOWM0NjNiYWEwNGI4ODExZjM4Y2VhNWJkMTg0MGU5ZTc1ZGU4ZDExNDliZWVhNjQ3YWEifQ"
+        },
+        {
+          "resource": "repo://tests/unit/serverContract.test.ts#L158-L167",
+          "version": "repo-lines-v1:sha256:0b61327eea2c04a32e5e4a3f15d5da4253710aa88f4ff9620b94bab95d89665f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MTBiODFhMDUyNzlmODdjNTE2NjdkNDhkMjNiNjQ2MTZmMDQ5NDk2ODdiYzRmNDcyYWU2NjMzMTNkNzE5OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNjI5ZWQyYTU0YjY4M2I2YmNkMzMwY2IzYTU2NmFlYmE5ZGNkNDUzZDUyNWIxZmEzNGE3ZWU4MzQxNWYxMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMGZjOWU2N2RiMDdlZDIzOWJiM2FkMjMxMmVhYWI5YTcwZTFmNmZiYTAxMjg4YjBiYTZlNjFkN2Y4ZWU3ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1NjU1ZTIwNDFlOGJmMTBhZjYwZDI3ODk1NWExMTY5OWZjNTkxYTE5M2EzYWYzOTNiMGIwN2Y5Yjc0NzgwN2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b4f3affe012424eb0bda1c6a76524db",
+      "statement": "bun run check is the pre-PR gate: it runs lint, typecheck, typecheck:tests, format:check and test in sequence.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L59-L59",
+          "version": "repo-lines-v1:sha256:5fef5791eb296b554c1c5c654882f9948e0d3005a4ce21597a0afff4f0792650:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZlZjU3OTFlYjI5NmI1NTRjMWM1YzY1NDg4MmY5OTQ4ZTBkMzAwNWE0Y2UyMTU5N2EwYWZmZjRmMDc5MjY1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZlZjU3OTFlYjI5NmI1NTRjMWM1YzY1NDg4MmY5OTQ4ZTBkMzAwNWE0Y2UyMTU5N2EwYWZmZjRmMDc5MjY1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ4NGNmNmQ0Y2NjMDZkY2E4MzAwYWY2YmRjMjAxZTU5NDNhZTdmMzhjY2ZkYjFlMWYzODRjMGU1YTIwOThhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmVkZGE0NmE2Mjk3Mjc5MTI3ZDEyNzNiNjIxMDkyYzVhZjQzN2Q0MjRhNDFjNWE5YjFlODgxMTA2ZDAyMTkxNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c7e2139f244438aa13f50a523ccea83",
+      "statement": "package.json dependency overrides pin tmp, node-forge and zod, and the backlog records them as patches for advisories in the MCPB CLI's dependency tree, which is not shipped because the production install drops node_modules.",
+      "evidence": [
+        {
+          "resource": "repo://BACKLOG.md#L84-L84",
+          "version": "repo-lines-v1:sha256:7f5b0a36f4de62b7c3dda80c407b890116059d7e27192f0219827b250cd84bef:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y1YjBhMzZmNGRlNjJiN2MzZGRhODBjNDA3Yjg5MDExNjA1OWQ3ZTI3MTkyZjAyMTk4MjdiMjUwY2Q4NGJlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y1YjBhMzZmNGRlNjJiN2MzZGRhODBjNDA3Yjg5MDExNjA1OWQ3ZTI3MTkyZjAyMTk4MjdiMjUwY2Q4NGJlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE1ZjEwZWRkMDdjNDIyZjhlNzAxNzE4MmRkNTM1YzgxNjg5ZTY5NjMyYTc1ZWJjNzcxYmZmZDkxNTY3MDVjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNhODJmYTBmNWY3MzIwYzJjNGFjNjk4Nzc0NjA5NzgyODFlMDlhYTU2M2Y3ZDMyMGRmODcyYzI1ZTU5OTRlMCJ9"
+        },
+        {
+          "resource": "repo://package.json#L100-L104",
+          "version": "repo-lines-v1:sha256:1bb4a4ca55d5a918e5d793cfd96341a8535c3603e3847e8112771d3fe2fc0469:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTY4MzJiMjFmNjFiYzNjYTBiZTQxNTE2OTgzZjI4ZTJlMWIwNGNiOWE3NTEyNjk4MGIyZGJlNTA3YzA5NzY4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk2MmZiMmJhZjI2NGJhZDMzZDg0ZWI3N2E5MWEyNDk1OTdjZmExMTIwNWQ1YzI5ZGJjYjAyY2Q5Y2QzMGMxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf156ebaa104487d84f2d2c2c7c8c424",
+      "statement": "CLAUDE.md is the agent setup flow: it checks Node 22.12 or newer, bun 1.3 or newer and git, runs bun install --frozen-lockfile and bun run build:mcpb to produce dist/action1-mcp-<version>.mcpb, has the user install that bundle through Claude Desktop with credentials typed only into the wizard, and verifies with a read-only action1_list_organizations call.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L124-L160",
+          "version": "repo-lines-v1:sha256:f457ced0a3d97cb5e6d5e5abe7aaa0ae5b7007b01177e9e6fe990e35a390d677:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0OTcwMmRkNTIxYjA1OGRiYzZiZDE2NmNmMzA2MGFiZjRlN2NhNTY4N2Y4OTYzMmI3ODY2YWUwY2Q4ZjU1NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljOWE1NjUyZDVjNGQxN2YzYTBlZWFjNTcwMjRkZGMxNTdjMDdiMjMyMmQ4NmQ0MmMwY2Q3MDMzZmY0OWZkNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMmZmMGE1NjZlMDNhOTc2MjYxNTUzMjQ4NGYyNTRmYjIyODNjNjUwZTM5NjBjOWI1NzVmMmVmNWQxZmU1OWIifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L42-L88",
+          "version": "repo-lines-v1:sha256:3e374cee97b80fd2a98434f92009dd63f4a5bf070d83c4c5900a21664c564e7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NmEyMzBjZjMzN2UwODJlNjk3Y2U2YTRmM2I2MjZkYTFmMjMwNmFjMGFlNzIzOWE1MGRkYTZhMjNkZTFlODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYTJiODRlODcxMzUzZTVkOGQ2MGI1YTc3NjIyZWE1ODZhMjM0MDYwNWJkZjU5MWUyZjgwODU4MGM3NDM1MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:07:29.008Z"
+  }
+}
