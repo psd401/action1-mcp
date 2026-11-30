@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1da9301366c33925314229f27ecd47700c1f082731a9a03f591a92b26a520d30",
+  "claims": [
+    {
+      "id": "claim_2d46c91caa474d54b6fdb2aef604bdb3",
+      "statement": "buildServer creates a fresh McpServer per call, sets the server instructions, applies the tool policy and call instrumentation before any registration, and then registers the curated families, the generated tools, the wrappers, the group and raw tools, then resources and prompts.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts#L96-L125",
+          "version": "repo-lines-v1:sha256:44e52fb001039ce5f74a951fcd817b02018fc711d8a618f5ba305f7eec533854:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NWEwZTA2NDUwYTc1NGE0OThlMDZiMzhhZmYyMTg2NTllMTA2Mjk4NDFmOTcyYjBhYmY4ZjRmYzAxMWQxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NWVjZTYxZjQwZjg3ZWY5YTMwMjMyOWM5OWUzOTYyZjNlMmY0OTcwYWIxZjAxODE5N2QxZDEzMDIyZjBjZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMzg1YTI0NDQyOGMxZjQxNmIwNjk1YjIwNDFlNWU1OTk1NjQwYzQ4YTE5NzI4MTZmOTIxNjk4ZjY0ZmRjMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYmM2NzdmZDY0ZDljNzFlOWM2OGJhZjE5OWFkMDc2YzY1NDQ4ZGU2ZmFiNDE3ZjU4MzYxNDhjYWJiMmI4MzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39ef214af2814e87924d07458ff1fdd0",
+      "statement": "applyToolPolicy and instrumentToolCalls must run before the first registerTool call: applyToolPolicy patches server.registerTool so every later registration passes through toolset selection and strict schema wrapping.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts#L109-L111",
+          "version": "repo-lines-v1:sha256:2791b3cf84da816689c986bf4201c41b41e8d9bb226370be9bec2c0763188d24:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI4NzEwYTA5ZmE3M2NhYmVhNzU2ZmQ5N2JkZWFlNmI5ZWNmOTRlMzcxODk4MmUwY2U4NDYyN2NjMjk4ZmI4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA1YjU4ODAwZGI3MzE2YTA2NjZhZTQxNWVmOWM5ZGJjMThmYzk1ZDFiNmNkNzBhYzg3OWU2Yjk5YTM3ZWE0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTAzZDYyM2NkNzk2OWIxODFmM2RjMDcxNmQ5MDU0MGI3OGYxNTllZTMxZTQ5ODBkYjI0NTQzYjk0MzA1MDZhOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzlmMmU5ZTFkYTA0ZTc0NDRhZTdiYzNhN2ZjZWIzNmEwZWNkNmI5NGE4NmE5ZTEzYTdkMjY4Mzg2OTQ4NDQzYiJ9"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts#L47-L64",
+          "version": "repo-lines-v1:sha256:31bf14d185124cd6846a1ea5db6257f5ca1aa6a8ef87ed31e5a038c8a07a0497:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZDk0ODEyYzIwNzQzNTA5OWJiNjFkYThmYjc2ZjIzNDczYWJiMjcyZDNiYjQ5MzQ1MzliOWU5ZmI3YTcwZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNzE2MWNmZDg4MjJhNGZhYmZjYjFhY2Y2ZWFjZWIxNTcxYjU1NzE4NmNiMTUwM2EyMTY1OWQ3ZjNjZWJmNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZGQ2MWEyNzk4MzNmMDYyODcyYzdmNzE1ZTZlYWEyZGI5YzQ0YTc4MzA0OTg3MzNkNTZiN2UxNzQzNDhiYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMDE5MmNjMjcwMjYwZjg5NjhhMDM5ZWM5NTFkMWI3YTdkMGE1OWRhMDFjODgzYTRhY2M3YjRiNTE3NWZhYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_82c079968421412b8447f0e151b0c739",
+      "statement": "ACTION1_TOOLSETS is applied at registration: the read toolset keeps only tools whose annotations set readOnlyHint true, the curated toolset drops tools whose names appear in GENERATED_TOOL_MANIFEST, and several values combine as an intersection.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L102-L109",
+          "version": "repo-lines-v1:sha256:3eadc593f53b2d821bb2f607c9e1241cd6d85b57bf46858bbbe912af22201afd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmY0MzA4NzUzNmY4ZWEwY2M2ZGVlNGY0MWZmYjNmYTIzMGI1ZWM3YmEwNzc5NGYyOTc4NTg1YzFjNGI0N2U2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYzNDdkZGI0MDlhNjMzMGQzNTQyYmZiZDRiOGQ3YTM2MGM2ZDMyMGUzMGNlNTQ2NTg5ZDJhMGFhNWQxNDVjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVhYWViOTZjNzFkYjMwOWNmN2U5NmYxZmU0NDQ3NmQyZmNlYzdhNzNjZDNiMWExNzlmNzA5MzhkMDUxNDkyMyJ9"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts#L29-L41",
+          "version": "repo-lines-v1:sha256:1b5a0c4795cb6b452a293ae2af83c6d5c2daf6be7b41cd6650fd1416a920f951:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkNGMwODYzMjk2YThhNGJjOTU2OWFiNTkyYWZkMTJhYzAyZjZiOTI1NmQ3ZjFkOTZmZTUxOTU3NDRhZTUzNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkOGIwOThmNTkzYTFhZmYxMWEyYTE5MDc0ZmE4ZmU5MWI3NWE5MzQwM2U5YzU3YWIzZTFjYTQ3YzczYTIyY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_172ca3a4449b4067aca16fc1bd3e9a17",
+      "statement": "Destructive tools are not removed by toolset selection; they stay registered without ACTION1_ALLOW_DESTRUCTIVE so previews work, and execution is refused at call time by the destructive guard.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L120-L138",
+          "version": "repo-lines-v1:sha256:2a0df24e04566b2bb3ce112f2181b7e697c26393305dd83bc2cdd4c637defc74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MWYzMDY0NjE0NjUxYWU1NjlmMGQzMDhiOTczYjc5NGQ5ZDYwMTlmMjlmMDM5MzZlMzg4YjU0OTFiNDk0NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYmNjZTg2Yjc4ZmJmNDA0YzYwYWQ3YmQ0NTg4YWMyNGNiYjJjMjQxODMxNGRlZTM1OTNkNmVlN2QwZTdkNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZTRiZTUyMzA4OWM1MzUxMDkzMGQ4MDI5NTFmYzAxMzdlNGMyNTNiOWM2MjZmOWEyZWYxMjBjMTYwYjNkYmYifQ"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts#L35-L41",
+          "version": "repo-lines-v1:sha256:fb7ba019801efc208c4f4a4b5302a4a15f18448d0e3110c9a3dff6ed999d4100:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODlkZmRiODZiNzQwNWZkNjFiZGMxNTBmNTE2NzI2YTllZTBiNDNlZTRjNzVhNDU5ODA0MjdmYzQ0NjRlOTljOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzJlOWMzZmJmYzNjOTJmYjg3NDg1NmQwMWRiZDNjZjI3NzI1NGE3MTk2NTY1Yjk2NjgwNGYyZGZiNTA2YjJiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ4YjA5OGY1OTNhMWFmZjExYTJhMTkwNzRmYThmZTkxYjc1YTkzNDAzZTljNTdhYjNlMWNhNDdjNzNhMjJjYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_066248701aae4a60b9a849c116d03e12",
+      "statement": "Every registered tool whose input schema is a Zod object is made strict by applyToolPolicy, so unknown or misspelled arguments fail validation instead of being silently dropped.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/registry.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:0952167ee5688105004d29c8de429d1ca5d2b7a1625d3eecd007fa10ddfb215c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNDUyODY0YjBkOTZlZmU4NjkxNmZmNzQ1YTBmNzdhYzcwYjMyNjU4NWMwZWFmNWMzNGY5ZTRhNGY2ZmJmNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYjRmMGVmYzI5YWU2OWY5NThmYmQzYzhmZDA3OGFmZDg5Njc5YWQ0N2UzMmEyZmJlZDdhZjg3YmUxMDdkYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmMzcyOWU5ZTdkMzFlNzYxZDM4Y2FjMjE2ZjAyOWFlMmNlMWE1MWQ4NWY5MjI4MWI1MDFhNDRkMGU1ZTczMjEifQ"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts#L53-L64",
+          "version": "repo-lines-v1:sha256:b68f7667258c13b518e82a5d87214105ae4e75658916320f82a7bcaa15128194:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYzZiZWU2MjA1NWFhM2VkNDUwMjQ0ZDQ2ODljMjRjMzUwOGFkYThlYjRkOGQ2ZjU1NGUwYmI1NGY3OWM4ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNzE2MWNmZDg4MjJhNGZhYmZjYjFhY2Y2ZWFjZWIxNTcxYjU1NzE4NmNiMTUwM2EyMTY1OWQ3ZjNjZWJmNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzYjA1NzJkMzVlMmUyN2QxM2NhNjBjYzgyNWVhMGM2YWMxMDY1ZTBjZGZkZmRiMjZjYmU4ZDg4MWQ1NmRkZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMDE5MmNjMjcwMjYwZjg5NjhhMDM5ZWM5NTFkMWI3YTdkMGE1OWRhMDFjODgzYTRhY2M3YjRiNTE3NWZhYjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_43dd5875f89845d39e7823d6e70ebbd0",
+      "statement": "Tool output schemas are permissive passthrough objects (listOutputShape, cursorListOutputShape, singleObjectOutputShape, okStatusOutputShape, objectOutputShape), so extra upstream keys never fail host validation.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L20-L40",
+          "version": "repo-lines-v1:sha256:260e8bb0b86783ef6a4b5828439e82f974d3370e95ff1281f3b219324f37e550:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxN2EwNTA1ODhiOGI0NGMxYTY0ZWZiNTNiOWZhMjRmM2Y1ODNiMjA0MmQwYjJjNTFkZDdkMmQyOTVmYTEyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYjFmNjA0OGM4OGM2NjllYWFiYzc5NTFjZDdhOGRlZWUzNWI5Y2MzMmFmZGJhNTFhNTA3ZGFjNjBiZDgwNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmNWU3NmE0NTJlNjZiZmI5MDE0NDA2YzViYWY3NzU4Yzg5MzY1ZjM0YWM0NTI0OWI5YTQ5YjFlYmUwNjEwMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyNjYxMzhiNjdjNjllNmQwODQ0YTY0NjRlNjg3YzI5OTk1OGNkODQ5NDk0MjdhMTI5ZGZjYzdhNTYwNWFiODgifQ"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts#L79-L103",
+          "version": "repo-lines-v1:sha256:88d9e167d161c602d6d4af7821bf32ba54d6e0042dc3e46cb6b17b1174ec24bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZjMwNDYyNDA0Y2FjYjcyNGZiZjViNjJjNTY2M2Y0ZmYyMmExMGY3NWRlZmQyNDQ0MmE4NzBkNmU3YjcxYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NjBkNjRhYWJkM2E1NTZkYzgxYTIzZThjNDI1MjE1MzIxNDkyYjJkZjQ1YmJmY2UzNDc4ODU2MGQwY2U4NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5NWJmNjliNWUzNjZlYmU4YzU1ZDFlMDUwOGMwYjg3Njg2MTA3N2JiM2M0ZTkzMzI3MTQzY2QxNDE4N2VkYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmYTIxY2RlODI2NzE5NDhhMWM1NGU5MzY4MjJiMWMzNjFkNDlmNWY4YWExNWE2NDYwNGIxMTZhYTYxYTU5MjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad1d55523e28459c8d60ea40c1272a24",
+      "statement": "Generated tools are one per emitted spec operation, listed in GENERATED_TOOL_MANIFEST, and registered by registerGeneratedTools; spec operations whose derived name a curated tool already registers are not emitted and are recorded in GENERATED_SKIPPED_OPERATIONS, so curated tools win name collisions.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/generated/index.ts#L1-L3",
+          "version": "repo-lines-v1:sha256:892e311a7d0d054b427001284a14a35c19e305d1479d8c34687638f3890bede5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAyMmQ5ZDc3YjY2OWRkZGFhN2M2MGJmN2E1OTFjZmYyODg5YWViMTEzZGY5M2RmZDE3NGM2NmIxNTE5NWFiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg2ZTVlZDM3Y2UwYWM4YzhkZDgyZmI5ZmEwOWEzZWFhNjIzYmM3ZjNiMjg2MTQ0MDg1MWUyNmRmODZjZjNkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQwYjg1YWE3MTQ1NjA5OTY5OTFjMDRjYjhlYmVlNDBjNzBjOTczNzM4YjI0ZmU5NjExNDdkMWUzNjYxN2ZjNiJ9"
+        },
+        {
+          "resource": "repo://src/tools/generated/index.ts#L1098-L1104",
+          "version": "repo-lines-v1:sha256:2bb4f44a0c1ce472e08b0b81d013eb9cf77384fe3f707035328d3a4ba101b363:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDRkYjRjYjBjZDZjNmY0NWViYmJkN2Q0OWMzMmI4MDgxYThiMjZjMzdhMGQ1YWFiOTljMTRjODQ4OGY5NGM4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU0MTA0ZTA2NWI4MGEyNWFjYTY4ZWU1YzY5YTlkNDQ4Yzc5NDI1N2Q5MGNmOTIzYmU1ODE3MzkyZTI5OTkyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThhOTE3NTk3MmZlMTVlMmE5NjQxYWIxMzFmNTcxZTZjN2NhYmNhMDY4Mzc2MmViYTVmMjM1M2U0ODNjM2Q1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmEyMTJjODBlYTM0NmEwYjJjYzVjYTIwNTc2NDRiNzhlNWVkMDA5MWY4MTg3NTdlMzNlZDhmYjIzNGM1NmFmZSJ9"
+        },
+        {
+          "resource": "repo://src/tools/generated/index.ts#L12467-L12470",
+          "version": "repo-lines-v1:sha256:f73e9a3c8df307787d86e2983aa162c4b5075648659ecfdb2138510bd7c5f90f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MxMDBhYWE4M2QzZjk0NGRhMjU3YjM0MjRkMmJkODE2OWFjMGFlZTE3NDk1OGI3NGRhOGE0M2ZiOGYyZDk5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ2NjE2YjBhZjUwYTk0NTMxMjZkMWVhZjRlNTliYzk5NjkxYTUwNDRiMDJkMmRjNjIxNGMyZGQ2ZTRmOWU1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU3ODU4YWQyY2Y4YmZiYWFjMjU2NWNkODA5YjBmN2RhZWZlMjQ0NWE4ODdkZGE0ZmJlZWJjZTBhMzU5NjNkNyJ9"
+        },
+        {
+          "resource": "repo://src/tools/generated/index.ts#L23-L31",
+          "version": "repo-lines-v1:sha256:07530c9c8965e1087a2f3d97fcb65dc6bceb59a35236fedea609d1587c05c43c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk1NWZiNDI1OTc2NTAxZWE2MzA0OWExMTUyZjQyNjI1OGYyNGJhNDMwNDA4MDBmMjU4YWZjZjIyZGI4ZjY1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDJiZmYzNTI1MjM0MWFiYzM5MTE1MmFhYWY4OTY0NjgzNzdkMDhkYTY4ODkxMWZkZTM5MjQ4M2Y0MGM4NjYyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmRhNDQ5MTVlNTk2YTlkOGMzODE1YzkwOWNmNWEyYTAyOGNjMTExNWRiMDVlMzM0YmJmODkxYzU0YjNjNzM5MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_09dd2cdb040b4846b0d1fb3f98ca5f5d",
+      "statement": "The generated index.ts is written by the codegen and must not be edited by hand; the shared runtime generated/runtime.ts is hand-written and is never overwritten by codegen.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/generated/index.ts#L1-L3",
+          "version": "repo-lines-v1:sha256:892e311a7d0d054b427001284a14a35c19e305d1479d8c34687638f3890bede5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAyMmQ5ZDc3YjY2OWRkZGFhN2M2MGJmN2E1OTFjZmYyODg5YWViMTEzZGY5M2RmZDE3NGM2NmIxNTE5NWFiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg2ZTVlZDM3Y2UwYWM4YzhkZDgyZmI5ZmEwOWEzZWFhNjIzYmM3ZjNiMjg2MTQ0MDg1MWUyNmRmODZjZjNkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQwYjg1YWE3MTQ1NjA5OTY5OTFjMDRjYjhlYmVlNDBjNzBjOTczNzM4YjI0ZmU5NjExNDdkMWUzNjYxN2ZjNiJ9"
+        },
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L1-L3",
+          "version": "repo-lines-v1:sha256:76f67f0f514788270e5a61729d9b8ece3c3ddad9e97bc48bbd13159041dd3b92:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNiYWEwZDRmN2I5MmMwNzMwNWM5ZTU2NGQzZTQxYmZkZmQwMTM3ZDgwZGY4OTQyZTU5MzQ0MTQ5NDQ3ZmJmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM3NzUyM2QxNDg0ZWJlZmMyNTg2NTJiNzE4ZDVmMzhhZDU1MWJkYjczNjFmNzBkMWQ5MmY0ZTZmN2YwNDVjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIzNWM5ZTA4Yjc5ZTkyOTUzOWY4OWZjMDIxNTUxNmZhMTE0YTRmMDAxYjllODI1ZGYxNDQ3M2U0YjU3YTIyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfdefc468e8f4a0f86332625a3daf7ce",
+      "statement": "runGenerated validates the API path, checks organization scope on the body and action parameters before the destructive guard, then either walks upstream pages for cursor or auto_paginate calls, returns one capped page with has_more and next_cursor for paginated operations, or returns a capped single response; destructive operations go through runDestructive.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L103-L131",
+          "version": "repo-lines-v1:sha256:601fe3b9a1392ce9bce8e4ae100b79a8be31946b985f7ea6253c76ee6ad71ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNzk2YzlmZDJlMzE4Yjk1NGI1ZDI0OTgxYTE3ZjdkOWJlYTk2NjhjM2NkMThmNDEzN2RkZDgzNzI4MjA0YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzNTIwZDVhYzhhMGRmNjYwYTdiYmI3NzQ5MTQyMzAxOGU1NWViYjZkNmE3NGY5YmQwNWQ4MWM4MTg5MWE0ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNzE3NTFmOTY0NWEwOWYyOTQxMGRmYjdhMDA2OTI3MDExOTRhYjNiMjIyZDYwOTczMjJhYzI5NzEyMjhjOGEifQ"
+        },
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L161-L178",
+          "version": "repo-lines-v1:sha256:e1f8ec8061af9642a2ae2be49eee57673c40314559cab91a25c957c32466eda9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MGI5NDk5Y2I4ZGU3YTk4MWFlYzYwZjI5NjFkY2Q1ODc4Y2NlNDNkMzA1NTUzMmJhNjA2NDZhOGUwMjFlZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxOTFmODc2MWJkNmEzMTAyMjUxZjhkODk3OTE5MDkyZjY0Yjc4NWUyNmZkMWZlNjYxNzI3ZDExODU4MjdhYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxNTIzNTczZDc3ZDE0ODQwMDAwMGJkYmVlMDYxOGZmYTVjZDgyZjU5ZDQyZjk5M2Y1N2Q1MTEzN2RkN2JmNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5YzhiYTY0MTc3M2RmMzg2OGUyZjI3YTVjZjEwNWM3YWViMDI5MzIyODc5NzUxNjRmMzYwMzViYzUwZWRlYzQifQ"
+        },
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L240-L241",
+          "version": "repo-lines-v1:sha256:b2472fb8d8e0031b2167eaa13a43a7ab960024cc99651958939ab70b7d4af28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg3YTAzMTU1MjE3MDcxZDhlOTQ0ODlhNDIyZDk5N2YyN2I3NDM0MWRhNjM2YzlkZmY0MDkyODVmNDlmNWYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUyYjcwMTNhYzI5ZmY3MjVhMmNiZjVkODY4Mjc3ZTlmNDZjNWIyODQwYWNhNzRiMWMzOTc4NGYzMTc3YjFiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjRhZGM1MTI2ZjlkNTVhZjYzNGE5NTc4YjJmZWVjMTMwODFiNjUwMGVmMjY4ZmY4ZjFhNDVlMzliYTc2NzdmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGViZTI4NjA5M2VkOWE0YzZiN2RjOGY3MTQ1MTkxYTgzYWIyZDgwMzRjNzI4YTJhODA0MGQ0NTU2ZjYzNWUyZiJ9"
+        },
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L66-L88",
+          "version": "repo-lines-v1:sha256:3e66ab01d417bb3ff6dd211781cfec29e8c061f701c852811322ce7b416f4507:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiYzE3ZDA5YmUyZWNjMzM2ZjU2ODkxZjk4MGFjZTFhYWUwZDYwYzEwNzJiY2I4ZDZjZjk0YWM3MTkwMTE5MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNDY4NjQ5YTM5NDhjZjBjNDcxNDczOTQ1MjkwYzY4MjA4ZDY5OTlkN2UwZjJlZjEwMmVlNDlmOGE3YzcxZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmZWVhNzYwOGQ0MzVmNDA0MzgwYWVmMjUzOGY1OTI3ZTk2MTdhOTRlNmIyYzQ5YWY1NGVjZWE0NzJjZmY2YjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7a66643fd044c38af5e70da8c5d646e",
+      "statement": "The codegen decides which spec operations to skip by scanning every .ts file under src/tools/ except generated/, so a newly added or renamed curated module is discovered without a hand-maintained file list.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts#L71-L92",
+          "version": "repo-lines-v1:sha256:e786b9a871b569de5d50c647b746e4bfd8f6d3b713f428785c6eae4b7b18f0b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNTEwYzA4ODI5MGY4NzhlOTFmYjgwMWE4NWYzMTE5YWQ0NzlmMThlNTUyYzllZThhMmY3YTNlNzU5N2EwYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzOWYxNTAzYmUzMDZhMThmZDdhOWMwMDVlYWVmZTJjYmJhMzNjMDg1MmRmMzU2YmI0MzAwMjQ5OGNiMDBjMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhYmViMDM4N2U2NzhlZWQ0NzQxZWIzMzA0MWQ2MTZiMTI5ODljOTI5N2NkNGUwNDkyMjcyYmQ1MzQxOWQxMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a010b84d6fe46f0900c775a1c28bdac",
+      "statement": "extractCuratedToolNames recognises curated tool names only in two literal forms: server.registerTool(\"name\" and a name: \"action1_...\" property inside a spec object (the form registerTemplateTool uses), so every curated tool name must be a string literal at its registration site.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts#L74-L77",
+          "version": "repo-lines-v1:sha256:691d1240ed19c875998c6f0ea0936f18e2ec34707f92ad1ea63399120179169d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM1MmUxOWY3YzE0YjE5NzgzNGM2NjczOWRjNGMxYTJkOThkMGQ2NjY0OGNiODk1OGIzMDQ2ZGQ1ZGQ1NjhhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY4N2QxODVhNmI1OGZkZTM0MWE2YWE4ODhiMjgwZjliMjQ5MmJjZTRiNmJkNGIyMzcwYzI0MWRhZjMxZjIxYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRlZTFmYTM1YzFlNzQ3MGVlZTc5NmZlNzdkNDg3NjhkODIzZTU3MDg1ZTg3ZDYzYWExZDMwNzRmYTZlMTFjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Q5NjYwYzczMWQxMzg3NTkwYjMwMzY3NmRkMTIyMWY2YjRmMTM0MTg2MjJkOWY3NzI2NzQ5MDY4NmJkMmE1OSJ9"
+        },
+        {
+          "resource": "repo://src/codegen/naming.ts#L511-L524",
+          "version": "repo-lines-v1:sha256:f0a3d32c0dd68a669d6d50156c9c75ab72a878265b4932a8a573d35e98436253:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZGVjMDUyNGNiZjNkYWRmZDBmYWY0ZDZkMzg2ZWNhMmNmMTJlNmExZGE2YjgzNGNjNWM2MzBhNTVlMTZiNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYWYwZGZhZDBmNDg3OWU2ZjBhNTNkM2EzYjJlMzVmNDgyOTYwYzVjZTIwYjY2OThlYWI0MDUyOWFjZmVjYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5dc4d63066ac443b83d81deeae3f3a8d",
+      "statement": "The raw escape hatch action1_raw_request sends any documented API path; GET and HEAD run without the guard, while every POST, PUT, PATCH or DELETE through it goes through the destructive guard and is always treated as an account operation.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L86-L101",
+          "version": "repo-lines-v1:sha256:f84147176c01ff8d58d28a6c7e0b99364650cb5c6a84b78ec12ef793c3a4f9c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZjdkYzEyNjg1YjMzMWVjNmI1YjZmY2VjZjc3NTgzZWZjYjI2YzQwZmNiODIxMWRmNzEyNGE4MjhmZTAwYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNTg1M2Q3MzhmZDU5NTY0MGYxNzI5N2Y1MGYyMTg5NDIyYjViMzY3YjQ0ODdiZGUwNjZlNjZiZjk5ZTUyNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMmE3ODhiZGQ0ODJhODJmNjg1ZmI3OWE3Mzg5Mzc2NThiMmVlMjc4NjUyNGQzMzcwNmVhYzNkZjUwYThiYzAifQ"
+        },
+        {
+          "resource": "repo://src/tools/raw.ts#L28-L34",
+          "version": "repo-lines-v1:sha256:d47affff3dab5f50c95d3b4c1309e9de56d27a7cf8a15201f43ac21f38c8a9db:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQzMWRhYmFkNmZlZTRmMjBjNzIxYWQ2ODI2ODY1NWQ1NDhmM2ZhNTYxN2E0NjMwYTU4YTFjYTE5NWE3MTFiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U1MjgyY2YwYjk4YWMyZWQ4NzkwOGMxYTY0YzkzYjE1YzAzNjE2NzIyYzYxOGRmYzI0YmQ0MjJkMzhmODIxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI3OWI2ODA1MjBlZDUyNmRjYzRjOGFhMzczNTI3NTkwZTI4MTk1ZTQwZmJlNjEwN2UxZTViNDk1YTQ1NzczNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjMwMDhhMjA0Yzk1N2I0YWI2ZWU1MDU1OGMwNjdlYzAwYzE2N2YyZTFhM2JlMjg3MjY1NjRlYWQxYzk2YTJkNyJ9"
+        },
+        {
+          "resource": "repo://src/tools/raw.ts#L96-L110",
+          "version": "repo-lines-v1:sha256:b977c15dec0ff5e3d1f2a2972e84f0d4f8b053d50b13a6756466c634e736ca64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNjdiMjIwYzBjMGZiYzY3YzUyZjZjNGE2ZDJjODM1NDJlM2NhNDRjMDUzZDY1Zjg2NjA4ZjhhMWEyMTE3YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzVjNzBkOTQ2MzYyNWUxMDc5ZmQ4ZmM4ZWU2MmFkMmU5MmM0MmJlYWFiZmQ4NWI3OGQ4ZTBhNDk3OWI5NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZDBmNmE3ODA3ODg1NTY0NWFiMWRkZTExMDNiODkyNTZhMmU0YjQ5ZjE0NmY0ZGQ0MTFiMTEwNzExNTZjODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZjU1MDgxZjg4Yzc1NmU3ZTBjYmI4ZDdkYTgwZGMyOGFiYmE0MjE0OTdjOWQ4NGY3YWE1MzdkNGVlZmFhOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_18945d76f6e04e728dd41ae8dbba13ac",
+      "statement": "Destructive tools default to a dry-run preview: dry_run defaults to true, execution needs dry_run false together with confirm YES unless auto-confirm is on, and the preview decision does not depend on server flags.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L120-L138",
+          "version": "repo-lines-v1:sha256:2a0df24e04566b2bb3ce112f2181b7e697c26393305dd83bc2cdd4c637defc74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MWYzMDY0NjE0NjUxYWU1NjlmMGQzMDhiOTczYjc5NGQ5ZDYwMTlmMjlmMDM5MzZlMzg4YjU0OTFiNDk0NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYmNjZTg2Yjc4ZmJmNDA0YzYwYWQ3YmQ0NTg4YWMyNGNiYjJjMjQxODMxNGRlZTM1OTNkNmVlN2QwZTdkNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmZTRiZTUyMzA4OWM1MzUxMDkzMGQ4MDI5NTFmYzAxMzdlNGMyNTNiOWM2MjZmOWEyZWYxMjBjMTYwYjNkYmYifQ"
+        },
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L23-L30",
+          "version": "repo-lines-v1:sha256:7b035d22f11eed955182b98dce3c2c698761c994c84c01e1db3b8fd2882d72b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FjMjg3YjFkOWEzMzNmZjMzYzk4NjVjYzNkODFjMGM1ZWQ2OWY0MDA3ZDFmNmU0ODI2N2RlMDM4ZmVkOWM3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODhlMmMxYzQwMWIzYmZhZjU2OTY0MDkyNzE2MjJlMzZhYWE4ZmM2Yzg4MWQ0Mzc2MzNmNGRjMTIwZjNlZTExOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY2MDdkYmExN2I0ZjFlNjdmMzMxODMyNTg4YzMxYTE0MWQ3ZGFiNjJmYTIwM2Y1ZDYxZTVlNTk4NmU1MDhiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_292a5e40e80142bd8379697d729caba8",
+      "statement": "The composed wrapper tools (audit_log_search, cve_remediation_plan, endpoint_groups_resolve, recurring_schedules, report_export, software_inventory_for_endpoint) are read-only workflows annotated with readOnlyHint true.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/wrappers/index.ts#L41-L46",
+          "version": "repo-lines-v1:sha256:923f3033cc97e297fd91b2e23b87a9ea076f0903d55c0c519b29bcd23a915bfc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JkODFhOWY3ODE0NWFjNWI5ZGNmYWIxYzY2MGE5OWMyZDY2ZjUyM2QxNDg3Y2Y5MzA0NDc1OGZjNDM1ZWMzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc0ZWU4YThkMWFhODQ1MzkxYmM2NzllYjcwY2U3ZjQ2YTNjZDZmYjJkMTZmY2NhNjdmYTE3OGY0ZjhjMWUwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZjZjI1MDI3MmJjY2E4MTM2NTYwOTBhZGE4ZjBmMDM1MTM5ZmU4MDMzMzUyOWQ5YzU5ZjYxYTliNWE1ZGYwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE2YTJkY2VmNWJkZDUwOGZkOGQwZjRkY2NhZDVlMjQ5MzYyYzgwMWNkOTE1YjIxNzA1YmRmOGJjMmMyOWU2YSJ9"
+        },
+        {
+          "resource": "repo://src/tools/wrappers/index.ts#L66-L73",
+          "version": "repo-lines-v1:sha256:c5909e48bb98a71be3a60ef3f4e912f095f16e41cc04b79d9604257d9c86eba6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY0MmFlNGIzNzQ5NDM5ZjNjMDc4MzU5ZTYxNmViOGVmOWYxOTdlZjJlYzIxZWJkZmRhNTE5MDVmZmRlZDgyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFhZTEzMzg1MjBjODRkM2MyNDMwYmQ2YzY0NWFjNmU3ZTI2MDdhNTk1OTJmNDJiNzU3N2Q3ZjhmN2NmOTgxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZlYjEwYmZhZGY0Njk5NjQ3MjU0MDY2NDVjNDcwZmYwODcwY2ViODczZDM4YmE0MGQ5M2Y1YTE3MTc1YjA3NiJ9"
+        },
+        {
+          "resource": "repo://src/tools/wrappers/index.ts#L75-L92",
+          "version": "repo-lines-v1:sha256:ae1860be27868c0ad74f695a0f88a39654fba1f8342ba6b051dfbef9d9092829:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNTc3YWMxMzlmNjc2ZTBmZGIxNzAxOTI3YTk4YjFmNzVmY2UzNTVkNDYxNTYxZmJhNTliOGE0Yzk1MDYyMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MWU1MDNlOTY2OTBiNjk2OGRhZjdhYWZjOWJhNDQ4NTFkMWMxYzNiMTc3MTcwNzUxZGRkZTg5OGVhOWY2YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmYTRmNjUwOTlkYjE5ZDMxYWQyMWVlMmFiMGNkYzg2NTU5MDhiMTlkNmM4Mjc4NGIzNzMzOTY4M2RkN2EwMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiYmEwZjBhMjk2NGU4MzBkMTc2YjQ5NzQ1YTU1OWU2MmQ0ZjkxMmExMjVlZGI1YmM2NmJkMDcyY2EwOTdkNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fea96945a3f4e948006f2d61af89287",
+      "statement": "Endpoint group membership tools action1_add_endpoint_to_group and action1_remove_endpoint_from_group are curated destructive tools that POST the spec array body to the group contents path, replacing generated tools that cannot send that body.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/groups.ts#L16-L21",
+          "version": "repo-lines-v1:sha256:4adb253e9764e8d32af17ac02db1c3b9e67f810ed0b3f095a9f199ce50f967f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ0ZmJkNDVlOWY1MmUyMmYwODk1YjhjMGIxOGZjZDUwMmEyNDcxOTkzNjZhNzQzMzViZTNhZDdiOTc3ZjcwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc0ZWU4YThkMWFhODQ1MzkxYmM2NzllYjcwY2U3ZjQ2YTNjZDZmYjJkMTZmY2NhNjdmYTE3OGY0ZjhjMWUwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWEzMjU2YzU0YmQ3MGQ1ZjFlNzJmMmQ3Nzg4NGRmMzNmZWYxZTdhMzViZDA2NDQxZDMxNmU2OTA5OGNhMzVkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTkzNDhhYjQ3OGU4ZmYxZDYzNTA5ZDRlNGJkZTZjMmM3ZDViYjFkMGMxN2I5ODA3YWI3MGRmYWNiZmZmODMyMSJ9"
+        },
+        {
+          "resource": "repo://src/tools/groups.ts#L32-L58",
+          "version": "repo-lines-v1:sha256:64b3b2260678b5e4a74087e9a4247d2a6d26be7ed845e9e37b0165e7b93211a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNDQzNmRhMTE5NWQwMDEyZDQ5NWI4MmRlZTQwMTdiZDM4ZTcyNzcwYjRlOTBmZDQ3YTU0YjE5ODU5MjcwYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ODFhZmZmOWY1NDRhZTU4YTQxMjRhOWU0MzMzNDFkZTYwZWM3MTkyMTdkYjcyNTVjZDZkOGMyZmViZTkwZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NTVlM2U4OTE1YThjOTA3YjQ3MjcwY2ZiMzdlNDRhZmVhZTczNmJhZjNmNGU2YmJmZmE5MjJjNmM0NWE0ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiOGZmODUyMDEyZTQxZWNkMGQyMzU4YTQxOWQ0ODE0ZjViNTI2MjZkN2IyMmI2NTMwYWRlZTQzZTViY2RhMzAifQ"
+        },
+        {
+          "resource": "repo://src/tools/groups.ts#L78-L102",
+          "version": "repo-lines-v1:sha256:4d9d530c6da049f7cdd1a2107991941ee852662ab7b813c8dc17f51938a0a89e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4OTRmOTIyMTEyMzNlMjExOGQ5OGJmMmNlMWFiY2IzMTI1YmQ1MTAwM2UzOGIxMjRjOGQ2YTcxZDZiZWI1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NDcwMGRkZmVlN2RjZmQxMDdlZjdlYjgxMWI4ZDY1NzExYWY5NDgzNTBlODFiZjIyMzZjMzMzYWFkODY5ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YWRmYWJhNDgyMzEwMWRkNzY1ZDcxNmIyNDEzMGJkMmNkZDM3ZGI1NTVhMmI1YzFjMDRiZWRmMWU4M2EwMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkN2ZiYWZkZWZjYWQ3ODQ2M2E3YzBlMDA4NjA4ZjJhYWM3M2UyZTBjNWNlYjZmMDFjZTc2YmE1N2UzNGY1ZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_135d32cb15984a638c028de3b708e69c",
+      "statement": "Template tools (deploy_update, deploy_package, uninstall_program, run_data_collection) are built by registerTemplateTool, which builds a policy payload and sends it through the destructive-guarded startAction path with destructive annotations.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/execution.ts#L320-L358",
+          "version": "repo-lines-v1:sha256:86cf246c020169ddc232937b291fff73312c756b76c1b1dfe453c9f575b302c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MGUzZWJhZmI4MTkwNzNkZGIyZTM4MjVlOWU2NjZjNTg3YjAyY2NiMTVlOGE3NTM5NjI1ZjBhYzc2NTk3NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmZWZlNGQ1MGRlYjBkNTk1NzU3NDNjYWUyY2M3NGFmYjY1ZGM3N2MxZTBjYzVhODQ3NjNjNjRmY2EwM2JmM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/tools/execution.ts#L50-L58",
+          "version": "repo-lines-v1:sha256:e288630033e5166dd6f195af2490ec63a6e446517a146d2774091ad49b62d015:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ1MzI4OTkxYmQxODExYTJkZjM5YWU4Mjg3NzAxYzQwODc2ZmE0MTgyOGM5MmRiYjhlNmY2NmNkMzNhMjYyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUzZDI1ZTE0NjI3OTkyM2UwMzg1YTdiNDJiOTMwZjJhNGY1YjE5MjQ0NTcwZTQ3MmI5NGM1ZjlhNWYxOTEzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjVhMjEwMTFjY2MzYjNjNTAxMDNhNDBmN2UxYTMyNzlkYmUwYzg0ZjI5MWYxM2I3ZmU0OTJlZTkyYmFjMGM3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTdkNzA4MjEyNmNjZGUxZDI3NDdkNDA2NjUxYWRhYmI3MjNiZjhhOGJmNGU0YzI1MTdkMTcwMmY1OTA0Y2E1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_52789940da8149b19cefece42bc0cb1d",
+      "statement": "Script tools share runScript: action1_run_powershell and action1_run_bash_macos use a fixed platform, while action1_run_script resolves the platform itself (explicit os for endpoint groups, detection for a single endpoint).",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/execution.ts#L136-L180",
+          "version": "repo-lines-v1:sha256:5fd0b03fe7c07e1b3a489150f8180b97f1584b4cb5b419a786cff7888822308f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0Y2Y0ZWY1MjMwZDFkOWUyMjRhYmYwYThjYzBjNzUxZmZiYzQ5NTNmNTRhYmQwMjM4ZjcxZDBlY2MxZTEwMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzNTA3OTI5ZTJhM2U1MWNhYmVhMmIyZTY4ZGUxMDQ0MmRlMDM1Njg5N2FiZmJiZTA3ZmMyNWYyMjNiYjc5YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0M2RkNWE3OWQzYjEwYzk3OTQzYWI2OGU1MDI4ZTA5NDBmZTRhOTBjMmVkMDFmMTlmYmYwYjZlZjI4MzcyODcifQ"
+        },
+        {
+          "resource": "repo://src/tools/execution.ts#L182-L241",
+          "version": "repo-lines-v1:sha256:3aed5cb138f9dfe9023c011792855fd718a8cf2ef4f6261f9deaee6fe3a51c07:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMTM1YTA3OTE0NzA0OWVlNGJmNWE0OGI1MGQyOWZlNDE4ODU0MTM0YzgwZDY0MGQ0NTljNDVlZTFmNzQ4NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmYzBhYTYwNDBjNzhiMGExOWEyNDc1M2M1MTdlMDBhYWM3N2EyZjdhNjQzZmM1ZmI2NWI5MjIxNWIyODQwMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_42a956bbd06043dc809b4711606b52d1",
+      "statement": "action1_reboot_endpoint probes a single target endpoint for connectivity before sending the reboot, unless skip_connectivity_check is set or the target is a group, and the probe runs after the guard so dry-run previews make no upstream call.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/execution.ts#L243-L298",
+          "version": "repo-lines-v1:sha256:3178797859f9bf3d744be4f49018d9917d2742e6f6430e11ad693b07206af284:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkOWZhNzI2ZWNjY2FlN2IxYmI2YTkzNDIzODc1MDBkMTVjNGQ4ZDU0OGY3ZDFjMmI5ZmMxOGNlN2RjZmJjNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwZjVmYmQwYjNhMWM5NjlkOTQ3OTU1M2M4MTM1OWZmNDI3ZmEyYzZlMzYxYWEwZWM3ZmM3ZTNmMjE3NGNkM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c66c9a736c9443aa8e57dab28727926",
+      "statement": "Summary tools (action1_endpoints_summary, action1_automations_summary) return server-side counts; the automations summary walks at most max_scan instances and reports has_more true when it stopped early, so callers must not paginate just to count.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts#L62-L72",
+          "version": "repo-lines-v1:sha256:65e46dd94b1e61a0015f058535d5edcc224317f26bfafe641da18ee8b5d6300d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMWY1Y2Q5Yzk3NTY4OWJjODMwMWNkZTM5NjlmNzE0MWQ5Y2RiMzZkY2ZlNzExOTUyYTRiNDlmZmIzZTQ4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMTEwYWU0NWVhYTkwYTIxMWE5NjJmMjk3NmU4NjE4MDIwNjc1MDc4MjE4ZmNhNjY4OWU3ZWRjYmJhZGE5YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkNDk5YTIxYThkYzUwNjU1NTY5NDM1MTNjMGNjZTQ0NmM1YWJjOTA0NTk3YmRjMzdjODFiMzQ1ZDU0ZGMyZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhMTNmMmIzODJkMjZlYTQ1ZGYyNTdiNGEyMDY0ZjFkMmVkYTI4ZjJjNGZjMGVlYzE4MmYyODRkMTAzNmZkOTQifQ"
+        },
+        {
+          "resource": "repo://src/tools/automations.ts#L57-L66",
+          "version": "repo-lines-v1:sha256:a744477807e6d9742cc9a363f99ec8cd8f29730017fb65686b44c558f47ae60e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4OTRmOTIyMTEyMzNlMjExOGQ5OGJmMmNlMWFiY2IzMTI1YmQ1MTAwM2UzOGIxMjRjOGQ2YTcxZDZiZWI1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkODg3NTQwODVmZTcwYmJiNGI5ZjAxYmM5NTA5OTk1NWFkY2E3N2QzNGFkM2Y4MGZhNjFkMTBiNTBkYmY4NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YWRmYWJhNDgyMzEwMWRkNzY1ZDcxNmIyNDEzMGJkMmNkZDM3ZGI1NTVhMmI1YzFjMDRiZWRmMWU4M2EwMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MjI0YjZiYjgxNmI1YmVlZDQ1NDQ5ZjI1MjYyYWNiNWQ4NmE5YjQ2NDkzNmI4NGRjNjM1OGY0MWQxZGY3MjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c806d1e44d74e8e8b39708a38939a2c",
+      "statement": "Resources are JSON reads: action1://me, action1://orgs, action1://templates, action1://reports and the templates action1://endpoints/{orgId}, action1://vulnerabilities/{orgId} and action1://groups/{orgId}; every handler routes failures through safeResourceRead, which maps an upstream 404 to ResourceNotFoundError and any other failure to an InternalError.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/index.ts#L56-L76",
+          "version": "repo-lines-v1:sha256:4881d36f5571ef15889bbcd98604faee99f085b06152f007f19a400a8c0e6867:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZjU2ZjZlNTk0NWE3MTc2N2Q5YjI5ZTM2ODVlYjBiMWI2NGNmMGNmMzhjNTZiN2NhNGM4Y2ZjNDJmMGIxODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlYjBjZjdlYzk4MjVhODEzMGFlMzc4NTFmN2ZjN2EzNTI0YzAwM2Y2NmE1MmY2YTMyZmFjMjNmOTBkYzMyNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExN2YxYTU1MDRjMzRiYzkzODg5Nzc0YzI0MWE0MWY1YjBhYTg1MTVhOTU4YzNiMjFlOTQ2N2NjZDMwN2ViY2QifQ"
+        },
+        {
+          "resource": "repo://src/resources/index.ts#L78-L147",
+          "version": "repo-lines-v1:sha256:dc39beedf8744cba58420f6ee95342a2d43d44f206713370e4411b25a4ab4b92:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNzhjNzRkZjQwNTAyZGIyY2E5NmQ3MWIwZjM4NWU4MjY1Mzk3ODAzZjNjMDhkZjYzODNiOThmMzI5ZTE5OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkZDQ2MDU5NDgyZGVjYWUyMDFhNGY5MzQ5ODFlYjlkODExMDBlMmNlMDcxZjNjZjQzNzYzOTY0ODQzMzNiZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4YTAwMWRlZmE0Y2UxYzE3Yjg1MjhkZjM0Yzk1ZTY1OTlhYTVkMjQwNWEwYTZlYzUyZGE5OGFkNThlNzliMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72ae5856e1d44b1a84f8217e8f9955b3",
+      "statement": "Resource payloads fetch full upstream lists before capping them to the host size limit, and a truncated payload carries a note pointing to the equivalent paginated tool.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/index.ts#L139-L146",
+          "version": "repo-lines-v1:sha256:74ebe9bb0d7792f5cba030ea7480edd21ea2064311728fd62e3dfcce0d0fe475:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNiMDhlZjY4ZWQzYmExNmQxYmQ1MzAyNGEwZDE0ZDJjMjQ4YTIzZThiYTk1ZWE1ZGIxYTJhZmVkNDUxOThiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY3N2QyZjAzMWU5OGI1ZTkxMWM1YWQ0ZmI5YjIxODZhOTMyNTIyZThmNDZlZTQwYmFiZmFlM2RhMDBmYzEyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNlYTY4NjkwNzZhZmU0ZWJlOTc1M2Q1NWFkNjg1ZWQ3NTk2YzA4Yjc1MmRjODU0ZDU5NTEwMDM0ZTFjYzYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWVkODY2OGYzOWExMjRkMGQwODVhY2ExMDdiNjU1NzJmZTRhNmIyOWI5MDJjNWZhZGRlODNiNzVjYWMzZTMwOSJ9"
+        },
+        {
+          "resource": "repo://src/resources/index.ts#L29-L47",
+          "version": "repo-lines-v1:sha256:791259bdc957c013ed1eb036e6e439e076e5df7aa79ea8b79aedada95fa97439:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMTE4MTJjNzg1MjcxNGVkMzkzODAwMGRkMjYzNzVlZDZkOWM1NGE0M2M3ZGNkOTFhNzkxZTNjOWM5NzkxMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZmM3MWVmZGI1ZWYwYzA5N2Q4YTFiOTdlYmQ5Y2IxNjc1YTY3MmY5NmE2NmI2MTBlYjQ3YWUwYTJjYTNkMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhN2M4MGI3NzMyODc1YjhmZWFmYzgyZDQ2YTZhZjczYmY5ZDc5NTQzNjYyODM0ZjY5ZDA3YjMxMjZhZGJhODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_624e1608780f45e2a4037a126626bf80",
+      "statement": "The six slash prompts (patch-windows-fleet, audit-vulnerabilities, triage-offline-endpoints, run-script-fleetwide, software-inventory-sweep, check-my-permissions) take string arguments that are length-capped, have backtick fences and the input delimiter neutralised, and are placed in a delimited USER INPUT block after the workflow steps; destructive steps are instructed to use dry_run true and wait for explicit confirmation.",
+      "evidence": [
+        {
+          "resource": "repo://src/prompts/index.ts#L10-L33",
+          "version": "repo-lines-v1:sha256:c25bfe46e34d55605b362734b553efdbe63a45af5252e240e91ee1b6e774f01c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmEyYjU5OTY3MzJlNzEzOTBkM2UwY2M1YjliZmRmZTU4YWUzZDZkMzgzY2VhYTMyNzRiMzc1OTY1NWRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwZDRmOTQ1OGJjNmYwMjYxODQ0Yjc5NzdiOGQxZDUyYjkyOTA3MzJkMmIxOGQ0MDhiOGNmNzk4Y2JhNjA3NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NTc4MWVjZDJhZGE3NTQ3NTQxNTNiNzYwNGVlYjY2MTRjYWIxZWQyNWYwYTkxOGI2OGVjNDE1Y2QwNzgyNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0ODljNGE5N2Y1OTcyZDM4MTc3NDAyNzczYjExYTUyZjQ2MzNlMjYzMmU0ZDQ5YWZiM2U3YjAzZDAxMGYxZWYifQ"
+        },
+        {
+          "resource": "repo://src/prompts/index.ts#L185-L216",
+          "version": "repo-lines-v1:sha256:323f6da2f675367a0e4cac24d6cf0239c0acbe5ce959fe2c6c9bd4496bf63464:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNTYxYTEwMjA2NDNkZDQ0NjYzZmE3NTI4NTJkZmUwY2U3YzRlZWE3ZDMxOTcxNzdlYTdhZDAyMDUxMzdjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzMGM1OGE5MTcwNWFhODYzZTdmZDIzOTJkZGE0ZGNhYzM0YjQwODQ0ZjQ2NzgxZGNjOWI2M2VlYTM3ZmRjMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyOGNhN2Q1MDExOTc2M2NkODFhMWFkZThmZTYyZmZkMTYxMDgyMDk2NTQwMDYxMzE2ZGMyNTExNjZkNThjZGIifQ"
+        },
+        {
+          "resource": "repo://src/prompts/index.ts#L82-L127",
+          "version": "repo-lines-v1:sha256:f3f4a2bff0caecb106a3be918c923b9b8d96a0c42514eae97ab399d1e734e789:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ODZmYTRhZDA4NDIxZDRiMzVmNzMxN2I0OTY2NTZmYjcwNDE0NDZlZjU2YzkyZDAzOTE3YTI1M2I4NGJmYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjdiYTA3ZWNmZjJhNmU1YmMzMDY2N2NhZmU3MDRlNTdiN2U1NDI0ZTk2MDE0NmUxOTQ2NjMwZDBmZmVhY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYWVmNTEwYmJlNTU2YjA0N2EzYTQxMzUyZGRmZWYzZDgwZDQwN2EzYWViNWM2NTE4OGFmZGI2NzljM2ExNTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1dbf4dfb1014fa995df7f0d0a616b80",
+      "statement": "Every tools/call runs in its own request context and writes exactly one tool_call log event, including unknown tools and input-validation failures, because instrumentToolCalls wraps the SDK request handler; resources/read gets a request context too, without the tool_call event.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/registry.ts#L126-L159",
+          "version": "repo-lines-v1:sha256:9e3c7ba9f4e1a53f440841c363dbea56bd643ce5e2ba90ded455059f2e3de3eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiOTY5MTk4ODY4ZGUwMTM1NzAwMjgwODk3ZWUwNzdmNWMxNzUzMzE5NWU0NmNmZGU4OGQ0ZDE2MjY4NThhMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5ZGIwYWM0Njc2ZGQzMzQ5NzkyNWZmZWUyNjIxMWEyNmUzMmMzMDU3NjJkYjM1YjE5NjA1NjdlMzI2OWQ2NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts#L87-L122",
+          "version": "repo-lines-v1:sha256:1e51648392c3150bb41044ffec4cfdd421ca1dbc07a94a489429a2d53aa2a375:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNGZkNzNkNGMwOGQzNTBmNGZjM2I2OGQyZDg0MTMyYTg5Y2NlYWE3MjY4MmJkMDcyYWMxOGY1NmM5Nzk1N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNjU3YTA1ZGI0YjJjYWRhYTQ0MzQ4YmQwODk4ODUwNDFlZWI3OTAyNjRjMmRjNWY3NmYzYzgyYjU2OGQ1ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5ZGIwYWM0Njc2ZGQzMzQ5NzkyNWZmZWUyNjIxMWEyNmUzMmMzMDU3NjJkYjM1YjE5NjA1NjdlMzI2OWQ2NWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a323d367d39e4663ab0af9740fa71232",
+      "statement": "The MCP initialize instructions are rendered from the active configuration, including the destructive-guard policy and the ACTION1_ALLOWED_ORG_IDS section, so the instructions describe what the server enforces.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts#L59-L86",
+          "version": "repo-lines-v1:sha256:b3dce40a47bc8edd969a93e5a3be32f45f9af3ed6c40eca600cfd05602b3256b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YzQwMDZlNzg1OWQzOTIxN2Y0NDFkNDM3MTBkM2I2OGRlZGU4MWYwNDViNzNjMzgxMTVhNzNlM2EwMzNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMDIxZjU3ZmVkZTgwZjk3MzRiOGY5NjVkNzBjOTI0NDA2NzkwYWZjNDMyN2UxOWNmZjU1Njc0MDM1YTI2OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNzQyZjc4MzYxNDc3YTVhNTIxYjA0YTVmMDdjMzkzNGVkZTUxMzU4MDEwYmVmYzQ2ZjQzMjVlZWE4OThjMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f9e889eacb840498be3b1eb757c3c05",
+      "statement": "Input payload size is bounded at tools/call: buildServer sets maxToolInputElements to MAX_TOOL_INPUT_ELEMENTS (100,000) because the SDK enforces that cap only when configured.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts#L102-L108",
+          "version": "repo-lines-v1:sha256:1ed957d4ec1aa2c3b9c7505822bb7c66117d0551c49b91b916f120c88301265f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYwMGFlMWZkMThjNGYwM2EzN2MwMzAxMDY5YTlkYjYxZjZjZWJjNzBkNjhjMjA0OTcxMzE3NThhZWUzOTViNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTczYTBiNGQ2N2JlNWEwYjI4Y2Q5Mzc3MzExYmI5MGFkNTcwYmRlMzdjZjUzMjRiZDRlYzQwNWFlNTM2OWNiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc5MWIzY2Y4NGRhODE2Njg5Yzk4NmJmNDIwMWM0MWI0MWU4ZDliYjIyNjM3MGJlOWJlYzJjMDc2MzE4OGQyNCJ9"
+        },
+        {
+          "resource": "repo://src/server.ts#L23-L30",
+          "version": "repo-lines-v1:sha256:a8c4ffa544556329ba162abeddafde945ad701e72126f61e1047d51a031e3762:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjliNWQ4Mzc0MTJhMWM4MzMyZTcxZWQ1MjFkYThlOTgzZDRlZGJiNGNmNTEyNTc0MWJjY2JkOGZjMTBjZTMwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmU0NWViODFkNzQzMmI1N2FlYjUyNjBmYjY4OWU1NTdhNjNiZmFjYTc4OWVjMTM0YWYxODEyODZhNGMzOGQ5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTc5OWQ3ZjNjZTZiNTRhM2Y0YTBjN2FmNDQxMTBhNjc2Yjk2MmQ2MzNlMjE3YTc4OWNjZmNiNzY4ODcxZTA3MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf45f2fd540e4824bf266832c0a72d9d",
+      "statement": "The v0.5.0 compatibility baseline is enforced by tests/integration/toolsListBaseline.test.ts: it fails when a baseline tool, input property, resource, resource template, prompt, or prompt argument disappears, when a new required input or prompt argument is added, when a baseline annotation changes, or when an output schema is dropped; additions pass, and input types and enums are not compared.",
+      "evidence": [
+        {
+          "resource": "repo://tests/fixtures/tools-list.baseline.json",
+          "version": "repo-file-v1:sha256:f116a707b19f001ef042acda55212c52c9277d3ca4a26ef77d5e1013fa6b0073"
+        },
+        {
+          "resource": "repo://tests/integration/toolsListBaseline.test.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:d55f8431c2a0b559a3873eb71de8133f106948417076d030c8caaa6e528faf9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYzc0OTEyNDRiZjJiMGY5YWMwNjIyNWQ1OTFkODYxMjQ0N2VmZDRhYWI3ZTIyYmRlMzI4OTc2ZmEzYmQ4OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0OGUxYmYyNWQwOTcyYWY2YmNlNWI1NzhlNGM5NmY5ZmQzZTQyNWFlNTJiZDRlOWI1OTEyZDYyMGEyZTE2YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzZTBjYzY2MTQ5YzhjMDk1M2E3OTg1ZGY1YzNmMjFjYWJlNzFiY2RjYTdlYjlmNTA2NTBmYmIzNWM3YjhlZjEifQ"
+        },
+        {
+          "resource": "repo://tests/integration/toolsListBaseline.test.ts#L59-L143",
+          "version": "repo-lines-v1:sha256:c66e6c2f705a5099ad3990f57b0d6ec89588439fa864515bb8b174d39bcad9d5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MTFkODUwY2E5ZjI2MWY0NjJjYzA5Mjk1ZDUxNzBiNzU1NWRkZjEwMjUyMzJlNmRjN2JjYjZlYTVmOWQ2NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0ZTBiNDA3OGQxYmJjNWNiNGMwYjAyMDRkNDE4MTQwMDhjMzg5OTU2ODgwNWIxMDNjZTIzZGU4NWRhNmUzYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8840baae7f7413482ac1030eceaa98b",
+      "statement": "Tool naming is pinned by tests/unit/naming.test.ts: every generated and curated tool name must follow action1_<verb>_<resource> with a verb from the test's allowed set, except the grandfathered legacy names, and a grandfathered name must stay exposed.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/naming.test.ts#L215-L275",
+          "version": "repo-lines-v1:sha256:075ab4b242aa9b7ed389445c3b3b15d190cfd4d2719e3419c75abbc0002683cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMzI0NmI0OGQ3ZTM2NTcwNWEyN2VjODY2ZjRhMmRkYzI1MjJkZGEwMDk1MGNkYTNkYjUwNGNhODg5YTJlNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36b83ee259d044c5969df25b953ec6da",
+      "statement": "Tool counts are not hand-written in docs; docs/USAGE.md is held in sync with the tools by tests/integration/usageDocs.test.ts, and the docs consistency checks guard counts against the repository.",
+      "evidence": [
+        {
+          "resource": "repo://tests/integration/usageDocs.test.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:4bcf7084c61e16710f9f4a5ae0b5f9e79f48b8205fdee0a9ff3185c03c00f239:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTBjNDJjMWJkNmZlYjYwYTMzNzI1OWNhNzBiM2FlYzNiMDk4YmZjNTMyNjJiNGNmMGUwOWRmZTE5ZjM0NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZDlmNjM1OTk4OWNlMGIxYWMzMjVkZjUyNmVhOTA0ZjA4Nzk3YmZhMDBhNWYxZDYwMGU4ODgyNTZmNjFlOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNzEwNTE5YWFhYTljZGUyNzVkYjM3ZTYzN2E2YjdiNTJjYjA2YTdkMDIyZjdmYmE2ZjYzN2E4NDc2MGU5YWQifQ"
+        },
+        {
+          "resource": "repo://tests/unit/docsConsistency.test.ts#L9-L11",
+          "version": "repo-lines-v1:sha256:1d1fdf1e5c83173785aa9e53fc26a622c9040bb08e0522fe470065b39a9bb508:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZjMGJkMmEzOTRhNTQ5N2M2ZmE0ZGRhNTlhODM4YWM0YjFlN2Q2ZjRiNzVmZTVmNTk5MzViZjUyZmQ4NjVlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU4NDg5NTI0MzM2MzJhZDYxOTg1ZGRiMGY3ZmViZjE3YmJhMmFkOTdmNTQ5MTA3NzlkYmFjMWZiYWJiYmVmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFkYWNkMDAxMDNlOTAzZTkwOTg5ZDI4ZjRiYzIzMTJmMThlMWEwYjZlMjYwNTE3M2NjNjg4YWZjNzk3OGM5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRhYTdjMjc1ZDFiMDIyY2UwNjlhZmRlMDZlZTliMjNiYzI3MWE1MjI5ZmZhZTkzYTdiMzZmNTc5ZDRhZTVhMCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:07:29.008Z"
+  }
+}

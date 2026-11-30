@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2956582555cf0f96d9b4112ee38f972045df0d9f5aaf6176eee0678d727f8751",
+  "claims": [
+    {
+      "id": "claim_98e96ae52e05469185f0065a52c8ae8e",
+      "statement": "The output budget constants are CHARACTER_LIMIT 25000 (Markdown table row budget), WIRE_LIMIT_BYTES 400000 (default items-list cap), RESPONSE_BYTE_BUDGET 900000 (whole serialised result), COMPACT_STRING_CEILING 400, MAX_LIST_LIMIT 50000 and DEFAULT_PAGE_SIZE 200.",
+      "evidence": [
+        {
+          "resource": "repo://src/constants.ts#L13-L63",
+          "version": "repo-lines-v1:sha256:9cc4d38919d1835b4689a02d80059d55c9dc58d291253e754353497735cb732a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxY2FlZGNmNTQwZWFlZGFhYjEwNWI5MjU3ZThkNTI5NmFmYjhjNjliMGVkNjhlOTRjY2RlNmI2OTJkMWFiYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YTE1MmJmOGMxODdmNDY1OTcxODgyYTBlM2ZmNDJmZWEwZTBkMDlhZDUyY2NmYWI0OWZlZThmZmViY2EzYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZjI2MDliNWJmZTQ4YzcxMGQzYjc2ZWUwMTYxYWZiNGNmMGUwMWI3M2I0M2QxNDc2NzFlOGFkZTcyM2I4NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f94d3b2da98547d19f728a33dc401c5c",
+      "statement": "jsonResult enforces RESPONSE_BYTE_BUDGET on the serialised result (text plus structuredContent in UTF-8 bytes); when it is exceeded it falls back to shrinkResult, which fits the value to RESPONSE_BYTE_BUDGET minus a 2000-byte reserve for the truncation_note.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L164-L186",
+          "version": "repo-lines-v1:sha256:54f0bd42d9dcb65334a44b3436467b66981f5c3398875abe1c2aa1e5dab52f9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MGQyMjY5ZDY5YzcyZjdhNTMwYjI0MDU0Yjc3M2M1MmU2Yjg1NjkzNjY2NzlhOTJmNWYzMjdhNTg5NzEwMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMTQyOTJmNDMwMmY0ZjVhY2IwYWU1NGFmOGUzMjk5MWU4ZmJjYzdlNTUzMjIxNjk5MmFkOGJiNWZmMmY3YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NmNjNzg2MDgwNzA4ZjExZmIzNWQ2MDI4OWY0MWU5MTYxYTk5ODVhMTFkYTRiZmY4MDkxM2U2NjliMGJmZWIifQ"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts#L200-L242",
+          "version": "repo-lines-v1:sha256:3d682e4e30ec6eee468aaa2df7dd55f9caeaad9dac7278289b52147030c3ba68:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNDJmYzc0ZjBkZTI0ODczYjYwNzQ0ZjI4ZmI5OTlhMjgxMDI0Njg4MzIzNzg2YzI3MmI2ZWJhM2NiZmUyYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNDE5NDJlOTEwMGYxMDY1MTU1ODc2YzIzMzBhODJmZTQyNTNjYzU1ZDRjY2VmMjQ4MTNjNzViY2IxODdkMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjZmUyMzA2OGVjZTk5NzNlMDgwYzdiMzRhMDk0MDZhN2U4ZjMyOWYwOGIzZjYwNWZiMmJiMmI5ZjNkZWZkYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_774dbf2cb98a4fa1b93e4fefb86ad279",
+      "statement": "shrinkResult cuts long strings with a visible chars-truncated marker and shortens arrays through six progressively tighter levels; if nothing fits it returns a minimal result carrying only the truncation_note (with empty items and count 0 for list-shaped structures).",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L224-L235",
+          "version": "repo-lines-v1:sha256:468751e00032b0e9c584663a4235b9b29508aeb7571ea278dbc0a6e3b1fe5137:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0Nzg0MTI4OTI5MmM5NWNmMDJlMTg0NzZmYmE1OGUzZDQ5MjRiMjQyYWUwYzE4MDkzNWM2OWFhNDZkZjZkNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmOTViNjEyODYyMTlkMjExOTAyZDdmZjJhZGZmMTg2MjYwM2M2ZjBkOTQ4ODdmMmZiYzc3NzI1NDI0M2VkODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5MjIwZWQwZDNiNjliMmE1ODhmMWVhOGE5NmMzYWUxYjA0Y2E3ZTk3MjBlNTY1OTMwOWFmN2ZjZWRhZTg4YTYifQ"
+        },
+        {
+          "resource": "repo://src/utils/capOutput.ts#L177-L239",
+          "version": "repo-lines-v1:sha256:123c14ab99e8637b889ad1e8a50547da2b066fd322b3a352509e8eb9d91372e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYWUwYTVlM2NiYTMwYWExYWQwNWY2ZWMwODkyNzMyY2E4OTUwZmZlNzBjY2U0YjZkODkwZTUyMGRlZWNiNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiM2ZjODMwZTkwNzUyYzQ0MzJmZmJlZDllM2ZlMGM2ZTg0NDNlN2I1ZjUyYTNjZjJmMzFmZDFkYmI5NjYxYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiNDg5ZmU3M2U3NzMzMGQwOTJiNWExNWE1ZGM3N2ZhNmUwNjMyM2FmZDE4MDllNWFmNWI5YzA5M2JjNjlhYTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36d9ab9fb9f04a46918ed9cd598ae542",
+      "statement": "Result text is always populated so text-only hosts see the data: jsonResult defaults to a Markdown table for objects with an items array and to unindented JSON otherwise, and pagedListResult defaults to Markdown.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L153-L198",
+          "version": "repo-lines-v1:sha256:f87e8781718cfec43dada0f636a67336ac4c358c942e84b87dd3176d67e7ebcb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ODU0OTc3Y2NiMDc4YzYxNzUzNWY2MzI0MDY0ZjhkMzk1OWY5ODAwMGQ0MWQzNjkwMTQzNzQzYzEwODJjODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmOTU1NTQ2MTAyNjZmN2FmNTJhYWNmNTI2NjAzMjhkMDhmZThlNTA0MTZjMmQxYjg1NzgxOTgyNzE5MDA2NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMTIwNGFhYmFjNDQ5ZTg4ZjEwZTFkZDgyNDFlMTViNTU0NjBkNjZkZjE5NzIzNDJkYTVhNGMzNjYzMzkzYjIifQ"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts#L244-L258",
+          "version": "repo-lines-v1:sha256:39776a49fd7b32c6d25398a666549309175c4ccb1e0293659eb7cbb790cbba81:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZDBhODgxM2I5ZDM2NzZjOWMyNjcwY2U3M2U3ZDBiYzM0MWRiNmVkYmY0N2RjNGU0NTUwODkyODNlMDI4ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NjdlMzdiMTY0MjFhNzgyYWYyOTZjOWY3YzE1ZmIyYmY5YWVlODczYzgxZWVlMDI1OTcyZGUwOWVlZWY2MDQifQ"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts#L477-L477",
+          "version": "repo-lines-v1:sha256:2105308634429f119eada444c7649d35380b5e32cb95652889e5669d7827e9b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEwNTMwODYzNDQyOWYxMTllYWRhNDQ0Yzc2NDlkMzUzODBiNWUzMmNiOTU2NTI4ODllNTY2OWQ3ODI3ZTliMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEwNTMwODYzNDQyOWYxMTllYWRhNDQ0Yzc2NDlkMzUzODBiNWUzMmNiOTU2NTI4ODllNTY2OWQ3ODI3ZTliMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGMyMjI3N2ExZDQ1ZjU2MmY5MzZjZTQzNzYzMzc2NWNhODE4MzUwNjFjZDAyZjUyNzNlYjU3YzA4MTIwMTcxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYzNDZkNzE1MmI1YWM4NTc3MTA3ZWJlOWJlYjQ4NzFjYjBhMjBmZmI5ZmYxNDVjODNiMmE1YjE0YzM1YzVlZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef25bca43e93474b83bb890ca90c4cc3",
+      "statement": "renderMarkdownTable renders rows until the CHARACTER_LIMIT-based row budget is exhausted, always renders at least one row, shows at most 8 columns with id- and name-like keys first, truncates cells at 200 characters, names hidden columns, and states how many rows were omitted.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/markdownTable.ts#L137-L155",
+          "version": "repo-lines-v1:sha256:a8c957eae340daa2b431ddb833e060b2268e62e7ee79ba63715f10d8ff0c5d13:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjY2QzOTcwYmFjYTBkN2UzMzk1MzFjNDFiYmQ2Y2E0MDgwZDQ3OGEyZjk2NjRmN2FkOWM0Mjg2MmY3YzhmNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2Yjg1ZGI4ZTI4YjI4ODZlMzExMmRjZDJhZjgzNzA5NjYzNjEwOWFkNjdkNzQyZDhlZDY5ZDg1MDVmM2JhYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYzEwNDdkZjQyNmM4M2Q3ZjQzNmViOGE0ZmNiZDg0MjBiYWE2OWUxYjc2MGNjYWNkMDExYjUzOWIxNzkwZDkifQ"
+        },
+        {
+          "resource": "repo://src/utils/markdownTable.ts#L17-L101",
+          "version": "repo-lines-v1:sha256:e0eabff0a98314997422abe05465fc0713d126a97140fe675ea02408ce122a00:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOTgyYmQyMDcwOTJiOTE2MzBkZjNhMDk1MTFiZTZhZDI1NzY4YzNmNTZhZWU5ZWJhNTYxOGY5N2ZlMGZjMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZjQ4YjMxNDRjZmM5NGM3MjBiNjJkZDEyMzA1YzhkMWQzMTE5OGQyZmM4NTkzNTc5NjNjODVhNjhmMWIzMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0ZmE5ZTExMzg0NzFmMzcxYTYwYjVjOTRiNjFjY2QyMjY0ODM4YTM5ZWY1M2NiYjI4Y2ViYjhjY2E0YTkyODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34919aea692344e3b2b4fa64e2e855ef",
+      "statement": "The Markdown renderer prints every top-level field other than the item list below the table as key: value lines, with count, total, has_more and next_cursor first, and prints next_cursor in full so a text-only client can keep paginating.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/markdownTable.ts#L103-L123",
+          "version": "repo-lines-v1:sha256:429905ecf3a003d373954f123bb37fe6f71316dfda22e947f5008a91888f3396:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxYzY3NTIzYzcxMjZjNTVkYWJmYzE5ZTViNDE3MDk1ZTdmMTkyM2U3NTg2YWE5ZWI3MWU0ZThiZjdiMGY3M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwZGNmNGJmMDQ2ZDcxYTFhNDk2ZGU0MmRhOTE4NTE3ZjcxM2M4NDdiNzFmYTc3ODhkMTYyM2EyMzU3NGIwZTMifQ"
+        },
+        {
+          "resource": "repo://src/utils/markdownTable.ts#L21-L21",
+          "version": "repo-lines-v1:sha256:384a802f445f25c64e6b34be97b979c994f2b425cd541b6151e3572abb675bfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg0YTgwMmY0NDVmMjVjNjRlNmIzNGJlOTdiOTc5Yzk5NGYyYjQyNWNkNTQxYjYxNTFlMzU3MmFiYjY3NWJmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg0YTgwMmY0NDVmMjVjNjRlNmIzNGJlOTdiOTc5Yzk5NGYyYjQyNWNkNTQxYjYxNTFlMzU3MmFiYjY3NWJmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmNmMzY5MTI3MDBjMmQ1NmZiNDZhYjcyYjEzN2JhOGQ2NDE2MmU0MzE4MTM3ZTNlNjZjYjc0NmJhYjkwZGU0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFjOWRmNzhiOTgwZWM2MTVmNDNlNGQ5NjdkZTZhZmUxN2E0NDIwY2JkOWFiZmMzMzk3OTcwY2VlOTA5NTc2MCJ9"
+        },
+        {
+          "resource": "repo://tests/unit/markdownTable.test.ts#L124-L134",
+          "version": "repo-lines-v1:sha256:976b3b887907fa5e9ab13c4a509c1f26d2d5aefc4f955a12eb48e9277daa6b77:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MmYwNDA5ZTU5ZDE4MGY2NTY4NjJiYTY2NjMyZTg1NTlmN2QxYWI1MGMyNTNhNjE1NjBiZWZmYjc2ZjA3M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MWE3ZTRkZmNiZTVkM2ZjMDM1YTkzODM3Y2VlZWRmYjIyZGJlMmM1NGRjODliM2YyODg5MmQ1NTc5Nzg3NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMzk3NGE2NjgwZjg2ODk2YmJiYmFmOTYxYmU5OGEzOWEzNzY0Y2ZhZmFhNWI3NzdlZjZkNmE1YzQ3Yjc5YzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8607627536e41e6ad4efc7976992c8f",
+      "statement": "Markdown cell values are escaped so attacker-controlled upstream text cannot inject links, images, HTML or table-breaking characters: backslash, ampersand, pipe, backtick, square brackets, asterisk, underscore, tilde, hash, angle brackets are escaped and newlines become spaces.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/markdownTable.ts#L173-L210",
+          "version": "repo-lines-v1:sha256:2de00e3682cfa241256ae504299fd7b80610435c15197e195a3ebe63de123bf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OTllOTRlMDcwODllMDUxMDBiYTgxNTIyYTEwZjE3ZDA4MGU2MjEwMzI0ZjAxZDIwNTFlOWExMjBmMWYyZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMzMyZDlhNmYzYTY3MjE5OTdjYzYyMmU4YzI5MTg3MWEzOWMzNTc0ZTUzMjRjNmU2ZTY2NDhiMWJlNzE2Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/markdownTable.test.ts#L26-L90",
+          "version": "repo-lines-v1:sha256:f565572fcfd8baa48274ce7561215f839cd83f3204650b42aa5faa6623697d50:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYzM2NTBhNTc2YzhlY2MxN2ZmYmJkOGYwZmFiNDYwMmY0YmVhNGM0ZGJjMzY4MjgwYTRjZTMzZjZhNWNlOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYzM3Njk1NzUzNTA0ZjkxYTcyNjE4ZDhlODg0ZmU1ZGE1M2JjNTE4MTQzMTE2ZTA0MjgwOGMwYmRhOTI5NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllOTE1MmRmZjU4OWFlODRlNDBjMTQxMTQ4ZGY4MGQ0MjU5ZGUyNjIxZDZlMDNlNDk4NGUxYjAwOTU0ZTQ4NzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa33ed7ad97c430eb2f9951a24a308d7",
+      "statement": "Timestamp fields in Markdown cells are converted from Action1's YYYY-MM-DD_HH-MM-SS format to 'YYYY-MM-DD HH:MM:SS UTC'; values that do not parse are passed through unchanged, and the conversion applies only to Markdown cells.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/format.ts#L106-L112",
+          "version": "repo-lines-v1:sha256:389c97b732d026f698d9c8a8ab7344913f3c823d786b852a8023cfbbd6cc74d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM2YjM2YzliZDlhZGE4MjMxMDcxYzA4YWIzODdmZDQwNTcwMDg3NjQzZjdhMjg3ZWVkOGQ0MTBjYTcwNjQxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhkOTgzZTg1YzE2MDNjNjA0NGFjNzA2NmVmYzI4ZWJhMGMxNTFiODYxYTgzOTU4MDhjZGIyNjNmN2QzM2U5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/utils/format.ts#L16-L46",
+          "version": "repo-lines-v1:sha256:37ae0b83612c63ed558fac2f1073a09d2181b2f0e34a6966a584141ec7d311aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiN2E3YzU3ZWNlYzFjYzBkZDMzOTIxMTc1ZjY3N2MzYjkwYjQ2ZTg2NTMxOWU2NmQzOTgxZTA1YzIzODg3MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwN2RkZGFkYmFmODY2YjBjN2Q3NjEwZDQ4NTI3NmIzYzlmNjhjMGE4MmI1ZWY2NWNjNjBiMWEzZDk3MDYzZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiOTNiZGJiMWM0OGY1ZDgxNDQ2ODYxYzM3MzQ1NTgzNjA3YjgyZWIxYzBkMTQ4NDYxNmJiYTM0MGRiNmY2YjYifQ"
+        },
+        {
+          "resource": "repo://src/utils/markdownTable.ts#L83-L83",
+          "version": "repo-lines-v1:sha256:c7e38e2a04c8b2c727a1d7936b348a3e7c70d7bd4469f5eb6cb14d676378eae0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdlMzhlMmEwNGM4YjJjNzI3YTFkNzkzNmIzNDhhM2U3YzcwZDdiZDQ0NjlmNWViNmNiMTRkNjc2Mzc4ZWFlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdlMzhlMmEwNGM4YjJjNzI3YTFkNzkzNmIzNDhhM2U3YzcwZDdiZDQ0NjlmNWViNmNiMTRkNjc2Mzc4ZWFlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWYzZjY0ZGRmMGIxNDBkYmE4NTljYmEwMjAyODhmNjYzNmVmNTU4NGIwNjg2NTlkZWY1M2QwNDViY2YwMjA3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZmYjNlMGRhYTI4MzliZjc5OWU4M2E3YzYyNDg5MzQxN2YyNDVhM2UzMjcwMDdiMDg0NWJjYjEwODM4NTY0ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5e0dc0ea52b4017b4abb0ef038a664e",
+      "statement": "pagedListResult shortens a page so that its output fits: in Markdown it repeatedly reduces the item count until the table renders every row of the page, and in JSON it uses fitItemsToWire to keep the full text-plus-structured result within RESPONSE_BYTE_BUDGET; next_cursor then resumes at the first item not returned.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L471-L521",
+          "version": "repo-lines-v1:sha256:2ce55ee74322c9716a95cb4bb8c3ff4ecc7db58fa7c7b6e1f4976a167e67017f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMGY0YWM2N2NlMWIyZDE2Y2VmODc2N2EwODU1NWNkODc2OWRkMjlkNzE3Y2RlZWZiZTAzOTNmMzBkNTEwN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzOTcyOWE0MTdkNTgwYjNiNmIxOTcxYTY5ZWMyODM5MzA4OGIxYjk2NWVkOTRmOTVkN2Q1ZDM2OGRiMzk4ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYmU2MjRlODVhM2JhZDcyMmFiMTQ3NDEyMWEyOTM3MzBhZDYxZTZhNzVhNmI5MzIwY2ExMGNiODllN2YxNTIifQ"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts#L523-L542",
+          "version": "repo-lines-v1:sha256:74204dca3bd11135a86feb119f20f3c799f8895be20171074604a89848453773:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMjgxZThjMThiZDY1NWE5NmQ1NzA5MzIyMTczNmZjODFlMzI0NzYxOWMyOTllNGI0ZmQwMTQxMmNhMjhjOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/pagedListResult.test.ts#L95-L118",
+          "version": "repo-lines-v1:sha256:ff091feac5c34a401dbf98d23257a940a80d93e1f43f9416490584dd1c7e2764:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ODJlZjM5ZmUxY2UwZjFjY2ZkZDgzMWIzZjg4MTdlMDk3ZTAwN2U3ODEzNTUwYzU4YjgwYzViZDJiMDI3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MGY5MDhjNmFhNjhiM2Q4NjA1Nzg1YTcxNWYzN2VkYjFlMDk1OTIyOWM1YjU0NzBlMTM4ZWVhNjdjZjg4NjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f67c857a35954d479b2a3fd081b02686",
+      "statement": "Every paged list page carries a MORE_DATA_NOTE when has_more is true, telling the caller to repeat the call with cursor set to next_cursor until has_more is false; the total is the real walk total only on a terminal page whose cursor chain carried a running count, and total_estimate is used while walking.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L370-L372",
+          "version": "repo-lines-v1:sha256:e644b3beb910e445882cbf480d4b20f7efc641771504d65e0e779a0e1feb22b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBjMDAzZDExYThhYThjNjkwMmJmNjI3NWE4MzBlMTYyNTFjZDlmNzhlY2Y0ZGViMDQzZjZmZGJkYWU0MzVjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA2ODM1NDMxYTViM2JjOTU0N2I5NWFhZTZjOWU5ODkxOGVhODMyZDgyYzUzNWU1MzAwNTY3MmIzZjJhNzI4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU4MzRlMmQwYWMwNGY1OWEyYTA1NDYyNmUzZjk3NzdjYTBiMTRjMDAzYTk1ZjhhZDNhMTdmMThlNDNkOGRmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ1MmNlMmIwNGQ5MWVlMDgyNDg0NzI1YzBjOWVjMzA3OTczODExNjc3ZGZlZGNjZjgyZDRlNjM3MGNmNDVlNCJ9"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts#L479-L497",
+          "version": "repo-lines-v1:sha256:2acb6cf38ef171a5bcfb74210e5458d42519195e0276afd52592817db2456279:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkODg5MzM3NmZkYTgyYjc5YjIxNWUwMzM3NWMxMGVmNzQ1NzIxYmQxNGYxMzE4ODRjNWJkZDc5ZGFkNjY3ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4Y2Y0ZmYyYzdiNWU4MjRiNWExY2YwOGNmNWZlN2I2NmZhYzc5YWE5MTY2N2JiNmJmNGZkNDJkOGY3YzE1MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiYTg2NTY5MDgxOTMwYWQ4OTI4ZWM2ODA1ZjNjOTJmZDM0NjkzM2JiMjQxMmViZGQ4ZDNkNjZmMjhkOWIwY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwMGJiODAxNTRhNTZkOWNjMzA3NGFhMWY1ZDAwNjQ4YzQ2NDRhYjI0YmRjODQ0YjMxOGE4YTE2NWZmNWVkYTEifQ"
+        },
+        {
+          "resource": "repo://tests/unit/pagedListResult.test.ts#L17-L81",
+          "version": "repo-lines-v1:sha256:9d262dc1fc2fb2c6c3b2408a4ba73a2a81ff1254d875a4addb6c9caac1d1fe51:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmYWFhZWQ0NDU4MzMxMGQ3Mzc0ZDkxNTRiY2Q5YTQ2ZjU4NzhiZDIzZjM1YjRkM2NlNjUyZjlmNGQ2OWQyZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMTM1ZjZkN2JiN2M3N2FkM2U0NWJiYWM3ZWZiOTQwMTczNDJkOGM0YWQ1Njk5ZTdmNzg0Njk5MmI1OGY2MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmM2M2NTYwMzQ1NjVlYTE5MWY2OGRiYWQyZjI4YTNkN2E2YTM2NWM1NWY2ZGVjNzEzZjY1NTk2MjMxZTZkMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d687ac48f9a4caebd99e93a7f726aba",
+      "statement": "cappedListResult and cappedListResultFromStream serve complete, non-cursor lists: they cap the items at WIRE_LIMIT_BYTES, always emit total and count, emit truncated when records were dropped, and compact each item with compactItem unless verbose is true.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L379-L435",
+          "version": "repo-lines-v1:sha256:78dff0dff01ea41c1350e2c88cde08f3a52c8dc0ed9dcd988bf1f3e5c48e2539:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZDBmOGRkZWNmOWZmODc4NGE0ZGQwNjE4ZTQ0YzdmY2RhMTkyNTYzZTM2ZjIxYjY1YjhmNTZlMzdkMDJmMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMDFlNjczNWFmYTAxYTc4YzQ3OTM4MTE4OWZjZGI3YWQ1NWU5MWI4OWU5NWY2MjEwMTM2NTFjNmJlNzRiMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MGYyNDMwZTYxNTkzYjM5NzJmNDliMDk4NWFlYjQ0ZGY4MTIzMmE2NDA2YjliMDlmMjM3MWU3ZThmYzFjNTIifQ"
+        },
+        {
+          "resource": "repo://src/utils/capOutput.ts#L99-L175",
+          "version": "repo-lines-v1:sha256:c560359cfa29aa99885f5f3771357b265297bbdfc688f94ee21028e9b0479cc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYzg0Y2U0ZTEzMzM2ZGIyYzkzMzlhNDI5NDU3MWYxZjk4ZmY5YzMzZDM5MWFkY2RkNzUyMmZjOGJkOTYxMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNjUzYWNmYjk3MmRhMzRmZjQyYjViMDFlMmJkZmVkZGEzNTEzOWFkN2E1OTU3NjdkYjEwZDAxYjdmZjIzNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ee7f0210e654ef89df01b0eb67c3f9b",
+      "statement": "capItemList and capItemStream keep the longest prefix of records whose UTF-8 JSON array fits the byte cap, count the remaining records for an exact total, and replace any single record larger than the cap with a __truncated_item placeholder that keeps its id.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/capOutput.ts#L105-L175",
+          "version": "repo-lines-v1:sha256:795193b6c206abd2334236386b948df04b45b15724eccac928bc7e67be99e359:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViZGJlNDc3YWIyMWU1OWZjMTY0OGFjY2IxMGM0NzFmYThiZDA3YjA5ZTU3NTU1NzkzMTE0Yzg4MjU1Nzc2NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExODg0MDY0MmMyYzhlZTRhY2ZiZTFkZDQ2MGUxNThhMTYxMzUzMGEwZmQ3MzZmOWQzYTJhMGQyOGZlZGFjMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNjUzYWNmYjk3MmRhMzRmZjQyYjViMDFlMmJkZmVkZGEzNTEzOWFkN2E1OTU3NjdkYjEwZDAxYjdmZjIzNjcifQ"
+        },
+        {
+          "resource": "repo://src/utils/capOutput.ts#L82-L97",
+          "version": "repo-lines-v1:sha256:e20c561d561ec29f4542c262caf1b4d6f1723333b562983f94125e6b9a776c6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMmEwZWY0ODY1ZTY5NDE0ZDdmNjVmMTcyNWU5ZTQ4MDk0MzQwYmI2N2Q1OWMyMjA0NDYwZWVhNWE2NGQxMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1Yjg2NTgzNDVjZDhlMTM3MTg0ZmRjYjY2ODgwNTk3YTM3N2ViMmJlZjQwNGFmYTVhOWE4NzdlZDdkMWU0MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NTM2NzRhY2I1MTcxMDBjZTI3NmVhMTExODE0NzJkZGEzYWMzZTgyNjQyMDljYjQ2YWM4NzNiMGJiNzkxMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdbcd95aab1e4542aee332069386bbc8",
+      "statement": "compactItem truncates every string longer than COMPACT_STRING_CEILING (400 characters), replaces the structurally heavy fields additional_actions, EULA_text, binary_id, file_name and internal_notes with placeholders, and is idempotent on already-compacted strings.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/capOutput.ts#L15-L39",
+          "version": "repo-lines-v1:sha256:d63585e97184962440061dfaa895e720bd7928acf0172bc4f4231e8f7f90c4ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYjNmMGE4YjkzYjNhYmM5ZjdhM2IwMzlkZjg1YjBmMWY4NmU1MWEyNGZhMDFmMjUyMzVkNDI3MWRiMDRkYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MTgwNmI1ZmZmNzE3NjRlN2U3YWVkYjk2NGRkMWQyMGU5YzViNWM4NmY2YTM5YTY0MzIxZWM3NzRjMjkwMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2MjI5MjQ1MWRmZGJhNGY0OTA4ZDMxZWM5NzNkNDZiOTYxMDg0ZDk1ZmIzZjg1Nzc1Njk5ZTA0NGYxMmRlMTAifQ"
+        },
+        {
+          "resource": "repo://src/utils/capOutput.ts#L266-L318",
+          "version": "repo-lines-v1:sha256:39c05746ed51cde1f7cb6fdeda277b0a2c097299e4efbbc91e663f4c4180add8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOTg0Njg2OTMwMTM0MDNkZmZkZDdkMzRjZDdmOWM4N2MxNzIyMjhiYzUyOTAxOWI0NmFjOWNiNmE0YTY0NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MmNhNTNiMGQwMGQzZTY3OWUxNzc3MjJjZjU4YmVlN2VkNDYyOTdiMWFhNDg5YzE0ODE3YjNjZmU5NTYyMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3OTQxZjg1M2ZjYmRlMWNiNTNlYzM2NzZmZTVmMDZkMDg2Zjk0OWY1YWU1Njc0ODcyZGQ2ZmYyZGYwYmI4MTYifQ"
+        },
+        {
+          "resource": "repo://tests/unit/compactItem.test.ts#L96-L115",
+          "version": "repo-lines-v1:sha256:7c244b818e37d9482bb2ccdf0b06824f5c0ab38eb091b618804d1aedac4b13ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZTRkYzQ4MmFkNTcxNTZiMGQ4ZTRiYTFjYzE3YzYzODg0YjQwYWUxZGZlZTU1YmEzNWM5ZDlhMWE1M2JhODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ODUxOGI4MDY0ZGI0MTk1Nzg0MzU1ZjM3MGYyYjgwMTg2NThmNTEwMDhiODQ1NzBiZWQ5MDg1OWJmNDJkYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZTQ1NDk2MTg3NWQ1OTJhZjJkYzZjOTJkYWRiMGM4MGQ3NmQ1OWQ3YjY3YTIyNmMyNDA5NWEwMDk4NjAxZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMDg3ZTFhMWE0MDcwN2UzNzA2NTFkMGE5NTU1ZjdhNTcxNjU2MTMzOTg4YWVkY2VlMmYzMzkwMWY0YzAxNTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63dc05a22d334c57a0cba1dc98f78955",
+      "statement": "compactionNote adds the compaction hint only when a compaction marker appears in the returned items, and it mentions the verbose parameter only for tools that declare it.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L337-L365",
+          "version": "repo-lines-v1:sha256:3fd5de27e79ae2616a0f449b447350cc172d3564812a982edf988504c42698e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5YjU2NmNlOWVjNGFmOGNkYmMyZmQxZGQ4ODI2YjUwMWJmZTMzMzllZTZkY2FhZDU3NGJhZWNiMzdjNDhlZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5NDE3MDk5NTAxYTZhOTEwZjAzNGExYjcyNDIyNjkwZmIxZDljZGNiYTAxMmZlZmM3NjM4YWY4MzA0NGUzNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_291147b3155648fb962bc4a68dd34dbb",
+      "statement": "A cursor encodes {from, q, n} as base64 JSON: from is the upstream offset to resume at, q the query fingerprint and n the number of items already returned by the walk; parseCursor accepts cursors without q or n and rejects a negative or fractional from.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/cursor.ts#L1-L65",
+          "version": "repo-lines-v1:sha256:05e0ae00d4d9c2abf0faa5e3d82e6d612c5f731c06410acea9042193b734027f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNTE5MDk0Yzc4ZjBiOTczOTc4NTY0M2JmNjVhZDdkMzBmYTVmYzZkYmJiYmVkYTg5ZTQxY2MxOGU4NGY3MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMzE3ODllNGUxYzVhYzA3OTY5ZWFiOWUxMWRjYzNhN2NhNDExMGEyOGU1MGUwMDg0YTkzYWVhODA1MDcyNmIifQ"
+        },
+        {
+          "resource": "repo://tests/integration/listCorrectness.test.ts#L202-L211",
+          "version": "repo-lines-v1:sha256:a97a04a397e256a6ccf2e29c22a2d9d3407e8426f695cf9016437d7550fc8ce8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkOTI1Y2YzOWZjYTRlNjMwYzc0ZDUwMmQ2N2UyNjM3YjVmZWRkMzk4NmYyYTMxMjZmMWVlYTRiMjQxMWFkMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmMjNkZTMxNzViMTYwMjMwZGQzYjQzOTA0MTExZjA5ZWU5OTM2NThmODYyNTFjYWZiMTZiYzBiOWM0YzdlMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzNDI2OTRjNTJmYWVkYzdlOGU5OGNhYTI4Mzg3Mjk4NmJmYmVlMDg3YzI0OTM1NmIyOWNkZjkxZjc5YmM5M2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fc2b9b064f749379ced33a480e4c17d",
+      "statement": "fingerprintQuery hashes the sorted query arguments with undefined values, cursor and limit removed, truncated to 16 hex characters. The tool name is not hashed: a cursor is accepted only when its fingerprint matches the one computed from the same argument set (and, for generated tools, the same upstream path).",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/endpoints.ts#L335-L340",
+          "version": "repo-lines-v1:sha256:6ce8061a6fde337c2578371392064931d56c78594f4dbaea446e961b7f91ba65:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY4ZDcxOTAwN2YxMDMwZWMyMmFlZDBiOGMxODIyMjc4NWY3ZjRlYzE2YjRkYjliY2VkOWMzODMxNTlhN2MwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTljMTM1OTA2NjU2MzIzZDFjNWVhNDE2NTRlZTY2YWZiNTg1YWNkY2ZhZWFjYTEyMWQ1ZTMwYmYxOTNlZWRkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIxZGEwYjZkM2I2YjZhNTIxNDk1NDdiZWNhYTlkMzZiYjdkOTgwMTJhMzBhZmVhMGY3M2I0MWI3Y2E1NDg4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM1ZTJkZjNkNDJlZWRjZmRjMzhiMGRhMmEyNjMxMWQ3YTUwZGNhNTI1MTliYTZmMjgwYmQ2NDI3Mjc3MGVmMyJ9"
+        },
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L101-L102",
+          "version": "repo-lines-v1:sha256:af2d3cc7c6a849f5da08f5769af3904d131bb339af1bb24f4760882594e0d37f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYyYjA2YzhkY2JkNzZmZDQ1ZDM1YTAwMzE5NWY0NjU3MWQxZmQzZjNjNGU0YTkxY2RiMzNhNWQxODk4OTUyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdlOTc2OWExYTYzZmY5ZDgxNGZjZWMyZGExYmRlOTk4M2QyZjI0NTg1MTY3OGEyNWY1M2Q5Mzk1OTk5YjgwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTY3ZDRhOGE2OTAxYmY3MGE1YTQwN2ZlYjM2NjlmYTEwZmNjNWQxMjZmYTJmMzQ1YjU5NGQwMzE0ZDBmMzQ0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JmNTE4MGI3NzllNjhhYzVjOWJkNzM4MmRhODU1MTUzMjVkZjI1ZjNhYWJlMmQ4ODMxMzI5NzQxYmI4ODA2MyJ9"
+        },
+        {
+          "resource": "repo://src/utils/cursor.ts#L89-L101",
+          "version": "repo-lines-v1:sha256:d014b4f4c97b0a2a83ac4e0b5663264b38f6ae4ec563a909a993723de2fb02ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YmNjYzZhOThjZWM2MmRmMThjNTk2NTVjMzQ5YjNiYWVhMGFiMDdlMzdkOGY0MTcxOWEyOTUxZTc5ZjAwYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzOGIyODI3NjlmMzc3ODA0YTM5NGM2MmViODM4NmYzOTk4YTI2ZGJmNmJhOTc0ODFjY2E5MzVmMGJlODgxNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZTI4OWZlMjUyYjRiOTU2MmJkY2U0MjljYzI2ZTI5ZmNmYjBiNTk2NjEyNmFhYWI5MWM2ZDExZDkyMjAyOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f1b176b461543cba5df79135d6c66cf",
+      "statement": "resolveCursor throws CursorError for an unparseable cursor and for a fingerprint mismatch, and pagedFetch never restarts from offset 0 on a bad cursor; the error messages tell the caller to pass the exact next_cursor or omit cursor.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/cursor.ts#L196-L200",
+          "version": "repo-lines-v1:sha256:b6609bb55bf505234a06229fab0d2213a0aeafb0bad182be472889d17042d5d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MzNWE2MzBjYTFiNjg5OTQwZTVhZmFhZWUzOTNkYWI4ZDZlMTRlNTlhNDFiMzA1MDhhY2E4MTE4OWE4M2EzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI0OTMwYjNjMjEyNDQ3MWQ0YjZlMWI1N2Q1OWRjMWFjZmRlNmM0MGQwNDNjN2RmNzQwNDU2YTAxODEzMTNiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGMzOTgwOTJiMWQ5ZGU0OWIwMTk4MTQwZTgyN2NlNGM5YWE4NTM2MWI4ZTUyZWM0ODdiNmViNjkyMjI1ODUxNSJ9"
+        },
+        {
+          "resource": "repo://src/utils/cursor.ts#L27-L32",
+          "version": "repo-lines-v1:sha256:585f2a89dd046fcc79f3c03af465152fcefdb60808c7a3dafadd9e89caf1bd38:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJmNmU4ZDY5NmFlMzUxNzE2NTczOWM3YWM3ZDhmZGZhYmVlMzBhN2MzYWRlMmNmODVmNjc1MmQ0ZDZkYTZlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDk2MWQyYWZjYWEwYjE0MzMyZWI1MGRlMzAzZWZjYjhjMmYzZTMzYWVjNDlhYmU2YmUzYmE3NzNlNzI3YWIyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNmYzM1MTAwM2NkNjAwYTJkMjhmMDNlMDAxOTYyNjQxOTk3OWQwM2YyZWUyNWNmYWYzYThiY2ZkYTg0ZDU5ZiJ9"
+        },
+        {
+          "resource": "repo://src/utils/cursor.ts#L67-L87",
+          "version": "repo-lines-v1:sha256:55bad94029ec63ac4266796cc7dc6f1e82b9ee00181d2e0e2d50000c7fb6d3cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NWJmNGFiZGM1NmY2Nzg5YjJkMThjOTc5ZTc3MTZhODMzN2Q2MDZjYjlmYzRkNDA0ZTRjZDExOWExYWEwZTAifQ"
+        },
+        {
+          "resource": "repo://tests/integration/listCorrectness.test.ts#L159-L183",
+          "version": "repo-lines-v1:sha256:93a91a7bdc06b5a6cf3257772c883484570805067998b69be5bc1e3f1e4d2457:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YWMzNjA1MDAzYmU4MDdlMzFjOGQwMTQwYjZhMDc4MTA3YjljZjc5MzEzZjRjY2I2N2ZjMjc3ODQwMTVmYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3YTRmMDhkM2I1ZDVhMDY5NDY4NmJjY2JhNGUzYmFjZDg5YWQwN2U4MzNiOTQ1OWM2MmU5ZDQwODA2YjZjMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MDdkM2U1ODA1OTMwYzk0ODljYzdiNzVlOTVkOTNhNGIwNjkyMzE5NmM4NjZjZWY3NzJjNDQ1NTRjMDNkODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b3213f9e5fc43b58b767c3caf18ddf1",
+      "statement": "pagedFetch walks upstream pages until the UTF-8 byte cap (default WIRE_LIMIT_BYTES), maxItems, maxPages or exhaustion; next_cursor is null only when the upstream is exhausted, and total is set only for an exhausted walk whose cursor chain carried a count.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/cursor.ts#L182-L287",
+          "version": "repo-lines-v1:sha256:4bacc41e26b65b5b9e66c006a11055d3257f8d49537a4dd688c71f29c587bc34:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxOWYzYmFjZGRmN2EwNWI5NDVhYjAyNTRkZTAxNDkxMDNiN2E3NDVmMjRhZGNkMDMwZDYyMWQ4ZjkyNzk0NjA0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhZjQxMjI4Mjc1MTVkYTI4MzlhYWRiNTk3OTFiMzMwMzhlZjhlYWYwMzVhYjk0ZjEyNWMwNzBhMDk0ZWRiNjY5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_746d8e23987a4850b054c2f6b87a0dae",
+      "statement": "Client-side filters in pagedFetch are applied to raw upstream records and the cursor advances over every scanned record, so filtered walks neither skip nor repeat matches across calls, including across byte-cap and maxItems boundaries.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/cursor.ts#L133-L138",
+          "version": "repo-lines-v1:sha256:070c8d01ebc32cf19ad893c7ee6ef711912b5b3f893b50f07a77a6aeab5704f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYyYTJmOTk2ZjA4ZTY4MGJkMjkyMTM1YTZmYTQ5NzhiZGEyNmU2MDJkODRmMzNjYjFkNTk0Nzc1ZDQzMDRiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgxMDFhOTE5ZTQxMDRjODc2OTI3Yzg0MzUxNDhlNTE2ZTgwZGZiMWQ4NDk2OGU4Mjg1NDI3YzdlZGNiZWQ5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U5MmJlMjUwOGZmZGMwOTI1NGNiMmZhODc1NjdjMjY4ZWZmNmEyNDVkZjM5MGFjMmIxNTM0N2E0NjhkMzFiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJkYzg4YTgwMjY5NDIzYjgyNmJjMWIwNTVjYmU4MzRlZWQ0MDMzOTJhYTYwNDU3MzM0YTYxNmNiMDVlMGFlYiJ9"
+        },
+        {
+          "resource": "repo://src/utils/cursor.ts#L228-L233",
+          "version": "repo-lines-v1:sha256:c538ffdd9b3a8de1702ab63b551ad0d48cc9a3d906388e3840e0e7f72eae8771:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU2MmNiZDIyODBhNzFmYTZjM2E4N2IwZmU5MzhmMmE3NzZkYmM4ZWE5NjkxM2I1YjhmMGUwZjg0ZDExNjAyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFiZDE2YjQwNmY4YTg0OTE3NDEzMWUzZjk0MzNlYjQyZjU3YTM0OTkwZmJkN2JmYmVjOTAxOGRkZDZhMTY2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjNlMDM2MjVmZmQzNjJkMzQyNjczZjRkYTUyNGVmZWRiNjE0ZmJhMGU0MTU2Zjg1MDY1ODk3MjBhMzhlMjg4ZiJ9"
+        },
+        {
+          "resource": "repo://tests/unit/cursor.test.ts#L260-L277",
+          "version": "repo-lines-v1:sha256:d87259a6b8554253d98abf10bc4f00aa99ee18a27e3e231640c33a0b121bb895:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2M2I5NGJkODRkOGM1YTliZWNkOTI5ZTUxOGI3N2RhNDM2NzZhNTcxN2ExNWFjOTExYWVlOTJiNDJjNzc3NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNmI1OWQ2MDFhZWRiMGE5NmZhZTFiYzEzMDRkOThlODgwYTVjMjU5NzE2ODExOGE0MjViYjM0Y2ZiMTkzMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4OTNkZmY2NGFmZDQ0NmM0MWY0Y2Q0ZTkzOGYzZmMwYjExM2I5ZjdjMDlkZDE2NTcxN2M2MDJhZjdhOTA0NTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e2f9573dca941d1b47334af37d0443f",
+      "statement": "Upstream page termination is decided by pageHasMore in a fixed order: an explicit has_more, hasMore, next_page or cursor-like hint first, then total_items or total compared with the offset, then the page-length heuristic; envelopePage applies this rule for every cursor walk.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/pagination.ts#L158-L173",
+          "version": "repo-lines-v1:sha256:6fafd9dd6863111b6635e47e246e1d4b0a1bb799f005dbdc574baa1181a190cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzODdjMmJmYzc4ODVmNTExMWEzMTRkODRmNzQ3MTJmZTkwNjAwNmRmODYyMTFkNGQ5ZWM2ZDgzMTJkMmUxMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZjhlZjU0YmQxZDczM2I1ODI0ZTg3MTVjZjI4YzFiMTM0NzUwYmU0ZThkNmM3OTk5MGM1NTU3YTNmYjU5ZGMifQ"
+        },
+        {
+          "resource": "repo://src/client/pagination.ts#L57-L77",
+          "version": "repo-lines-v1:sha256:be8e4d520c02d062b5d8793f2c405ae81ffc1e435dc7c9de5cf6b8ffbcb18520:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzNGNhYzY4NDY3YjE0OTQyYmM5MDE2YWRhNDg1MGNiZjQxZjI0YTBhYTY0MmNhMmUxNDNiNzRiNzVmNzRmOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3effacb5a24d4da893c756b3fa2a2925",
+      "statement": "runGenerated routes GET list calls with cursor or auto_paginate through pagedFetch with per-item compaction, maps the caller limit to maxItems with page size min(limit, 200), and returns through pagedListResult.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L103-L131",
+          "version": "repo-lines-v1:sha256:601fe3b9a1392ce9bce8e4ae100b79a8be31946b985f7ea6253c76ee6ad71ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNzk2YzlmZDJlMzE4Yjk1NGI1ZDI0OTgxYTE3ZjdkOWJlYTk2NjhjM2NkMThmNDEzN2RkZDgzNzI4MjA0YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzNTIwZDVhYzhhMGRmNjYwYTdiYmI3NzQ5MTQyMzAxOGU1NWViYjZkNmE3NGY5YmQwNWQ4MWM4MTg5MWE0ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNzE3NTFmOTY0NWEwOWYyOTQxMGRmYjdhMDA2OTI3MDExOTRhYjNiMjIyZDYwOTczMjJhYzI5NzEyMjhjOGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75507abbfd4747bf820e7c6e2cb022de",
+      "statement": "For a paginated generated tool called without a cursor, runGenerated returns one upstream page capped by capItemList, sets has_more when the cap, the envelope or the caller limit cut the page, and sets next_cursor to from plus the number of returned rows; this assumes the upstream honours from, which the code does not verify.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L177-L210",
+          "version": "repo-lines-v1:sha256:c19551880cae09ad0940be3625094042535811741804238a9209493e860b02e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YWQ1ZWJkY2FjYzM1OTUzNmI2N2FkZGUyY2NjNTI4MTM1OGQ5ZDAwOTFhNTRhNjVlMzgyMzJiM2YzOTg1MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNzU0MTY5MjcyOWJlZGFjYmU5OGU0NWFkYmMwYjgxOWMyNGJmOGQxNTY1NmZlYTE0NDkwNmE4N2VhMTMzYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YmVmZmRlNzk0NjdiZmI3OTE4YmVjMTU0ZWZhNGQ2ZWZiZmY5NTU1NjNhNjc3MDI4ZDc2YWM3MzAwYzBmMjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_665bf6c3d4fc404fba79b43f0dc72a5c",
+      "statement": "action1_audit_log_search caps one call at AUDIT_SEARCH_MAX_PAGES (10) upstream pages and, when a time window is active, drops and counts records with unparseable timestamps, reporting dropped_unparseable_timestamps on both output channels.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/wrappers/index.ts#L227-L233",
+          "version": "repo-lines-v1:sha256:1c94d7722f8afd1bd3cbbc6099344eefb07478943f6ce14bc000f33f8e97f607:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhjODM5MDY4M2JlYThjM2U3MzI4YTAzYWIwMjkxZjQxNTU5MmZkMmU0OWRhYzlkOGFjNDY1MTExZWE4ZGM5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJkNmZlMDMxYTM3ODg4YjY5ZWRhYzRmZjhjYThjNjc5M2U2ZmZlMjNjYTdlNzZjODg1ZjExM2ZhYzU4OTQ4YyJ9"
+        },
+        {
+          "resource": "repo://src/tools/wrappers/index.ts#L294-L328",
+          "version": "repo-lines-v1:sha256:b68f229e6c54c37da318990bf951315f02b1f1ef2bd56e68bb5eb081ee36e7c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MmQ2ZWY5ZGU0OWU3OTJhNjJjODU2NmVlYjY0M2Q1Y2QxYmJjMzUyODA3MmNiOGQyNmMyMmY5M2VjMDUzNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzVjNzBkOTQ2MzYyNWUxMDc5ZmQ4ZmM4ZWU2MmFkMmU5MmM0MmJlYWFiZmQ4NWI3OGQ4ZTBhNDk3OWI5NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMWE3MDVkYzVkM2IzMTQ1ZDNlZjRkZjNiY2RlOTFjZTMwMjMxMjY2ZmVjNzI1ZjNiMGNjMmQ3OTcwY2YyZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZjU1MDgxZjg4Yzc1NmU3ZTBjYmI4ZDdkYTgwZGMyOGFiYmE0MjE0OTdjOWQ4NGY3YWE1MzdkNGVlZmFhOTgifQ"
+        },
+        {
+          "resource": "repo://tests/integration/listCorrectness.test.ts#L337-L365",
+          "version": "repo-lines-v1:sha256:9ceeadb3d4d2c4fb0aa808ea2d2efec605f5dc87290555e4ad7e399ba142ad8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMWY3NmIwY2E2MTNlYTlhMTAxYjVhMmY0M2JiZDUxYjk0YjVjNTkzMTUyZDc1ZjFkNjRkZTNjOTU5Zjk5MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNTdiZjQzNWQ0NDc3NWE4MmE1OGNlNGQ1OWMxNWU1ODE5NWRjMmMzMWYxODM3Y2EwMmJjNDA1ZjQwMTAzMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhODBkNmY1Y2Q3NzFhNDA5N2NiMTJjODBmNjE1MTIyOTY2OTBlZjJhMDE5OTBmMzMxZDc4MWM3ZDgzM2Y5ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed3f828d1d274af8ab04f5da9f13976e",
+      "statement": "action1_report_export in CSV format passes the export through sanitizeCsvFormulas, which prefixes a single quote to formula-like cells, cuts the text to 400000 characters by string slicing rather than the byte budget, and reports content_bytes as that string length.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/wrappers/index.ts#L397-L428",
+          "version": "repo-lines-v1:sha256:9ae3175d0bf837776fd6cc9df47aee3301e5bd220e3b81bcec40d5ec4e8cae85:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ZThkMDE5YjgyNGM3YTYwZDE4MzQ4MWIyMDIwMzFkNDQ0ZTAxNjQ4ZTFhZmVjMWJhNjY2MmE4MDE5MDY0MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZWQ3MzIyNzAzMDBhYjBjZDFhNzk3ZTgwMWU2YjI4YzczZmI3Zjc5NzIyYmU4MmRlMDAwYTllZmY4NTFjNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0NmViMmI0YTFkNjI3MzFkMjk0NjA4MTU1YTgzNDFiNjFjOTQ0MTMyZDQyYmU2MTE1NzgyMDkzMDY2ZTU4ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1NDAwMWM1Mjk3MjdhZWJlMzBkNjgwMDkyYzY3MTQ4ODBlZTc3NDZmN2QxMGY4MmRhMzUxZWQ4YWNlY2Q5NWQifQ"
+        },
+        {
+          "resource": "repo://src/utils/csv.ts#L3-L66",
+          "version": "repo-lines-v1:sha256:ef9309bbaaa8fbde480fb54a4f19350d48fbd0f4fcf53ec77733b2e11e293050:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiYzY5ZGY4YzZkMGVlOTE1Y2Y4YWZhNjRjNmM2ZDgxNjNlMGE3NGIwZDg3OTFjNmUwOTM2YzJlMGI5YzFiMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMjI4ZTIzYjBmNDQ4ZmRmYjgwYTk5NjNlZTdlYjY5MjkwOWU3YWYxNGRiMTljZjJjZTQ4MjQ1ZmFjZWNlMjkifQ"
+        },
+        {
+          "resource": "repo://tests/security/csvSanitize.test.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:ab9506b21f483dc95df2f2b35f70c0a443b053a7b9649f77467e688a33200404:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI5NTA2YjIxZjQ4M2RjOTVkZjJmMmIzNWY3MGMwYTQ0M2IwNTNhN2I5NjQ5Zjc3NDY3ZTY4OGEzMzIwMDQwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI5NTA2YjIxZjQ4M2RjOTVkZjJmMmIzNWY3MGMwYTQ0M2IwNTNhN2I5NjQ5Zjc3NDY3ZTY4OGEzMzIwMDQwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzM4ODQyZDAyODA0N2QxODllODExZjVjMjcwZTVkOTllYzBkZTIzNjUyNTBjODk2NTc3NjFmNzVlNDU2NzllZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4e6a1f87a364d08ab617e9fa1c192c2",
+      "statement": "filterEndpointResultDetails removes Action1 status-marker lines (Starting, Waiting or Completed followed by a colon or line end) from the automation output, counts them as skippedStatusLines, and keeps every description as rawDescriptions for the include_raw option.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/results.ts#L75-L116",
+          "version": "repo-lines-v1:sha256:0f64ae3355c6acc62aa964efe915c64f71669de1ce75574f7b2f765010a13ded:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4OTRmOTIyMTEyMzNlMjExOGQ5OGJmMmNlMWFiY2IzMTI1YmQ1MTAwM2UzOGIxMjRjOGQ2YTcxZDZiZWI1MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YWRmYWJhNDgyMzEwMWRkNzY1ZDcxNmIyNDEzMGJkMmNkZDM3ZGI1NTVhMmI1YzFjMDRiZWRmMWU4M2EwMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/utils/filterOutput.ts#L6-L52",
+          "version": "repo-lines-v1:sha256:ea2f0b9ea8afead8a64f4ba34cfdc1773ac08dd0fde71cdb9efb95990ee95dd5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZDQ0YTQzZjM0MTcxMDVlNjcxOTVjZmI4NmVlY2JhNTk5ZmY3MjZiMjBjNzU4OGYxNzY4YTVhZGJjMjg1NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNDBhOGYwZTViYzQ3MzE2M2YxOGE1ZmQ1NWQ2ZTc2YjY0NTQ2ZDVlNmRmMzhjNWFkZmQ4OGZlYjc0MDI1YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkODFmODliMTY1ODlkOTMyN2I0NGE1MGM5MjhjOTBlYTIwNzhmMmY0NGY2ZTgzNzU4ZjMwZGZhOTEwMzFkNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbf857dd2dc74b838441aaefee0dbd37",
+      "statement": "runTool maps Action1ApiError, ZodError (with the offending paths) and AbortError to uniform error results, and errorResult sets isError with a text block.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L271-L319",
+          "version": "repo-lines-v1:sha256:56bf84b16c4c93b82f5782210bdbc724b38081b3ff7b291d9c65591551ed88d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZmY4YmNiZGVjMTgyNDNhNDllZWU5NTIyNzNjNTMwZDRjZjRkZDNmMmY0NTAxOGFmNTc1MGUzMTMxZTZkMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNGM1YjYxMTQ3NGY2MzI3ZTBmYzg1NzZiNjZmNjQ2ZGU4ZDQ1YmE0MGVmZTVkYzlmZWIwOGUwZTZmZmQ3ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZDlmZmE2Yjc2M2UwNmQ3ZjRhMjM5MWNhYzhiNWViNThlMmIyOGUwOGVmYzQyOGEwNzVhNjFkOGZkZjdiMDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_94413dada2ba4870819d14fc17483c8c",
+      "statement": "The server instructions tell the model that every list tool with a cursor argument returns count, has_more and next_cursor on every call and must be re-called with cursor set to next_cursor while has_more is true.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts#L66-L70",
+          "version": "repo-lines-v1:sha256:184cebae400fae492cbcc375ad93312946e3e8e6f2b2b9011edc7ea7dcf3b5cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk1M2MwYWQ5M2NkN2JlNGYzNjkxZDg2MTE3MmJiZWM2NjNiOWIyY2VmMDMxMWVjNmQxNTM5YzZlMmQzY2Q2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBlNDJmYzYxODcyYWZmYWMxZmZhZjQxYWVhMTY1YmQyZTBlMWU0ODdlMzI4OTM0Y2M2YTRmZmM0MmFhODgxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ1MzZjZjU0MWY1MGRlZGY3YTUyNmQ0NDRkMTUyOWVkNGNjODQ2ODAzYWVlMmFkNzExODdhZGQyMjU0ZWNhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg1MzgyZWY5NGIzNjdmNDQ5NjU1OTY5YTE5YmZkODIwZTc4ZGRjOWJkNjM2NDZkYTVjM2I2ZjRhZTJkNjI2ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc5ac2340f7f46379b42ef5338f52a39",
+      "statement": "The performance guards for capping and Markdown rendering count serialised characters and cell reads rather than measuring wall-clock time, so they do not flake on slow runners.",
+      "evidence": [
+        {
+          "resource": "repo://tests/performance/cap.test.ts#L5-L10",
+          "version": "repo-lines-v1:sha256:d3eb9a0a5301045dfa3a53b2218ef420a7cca8a6b8e2ce537ce5063ad8c0ff34:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NhODliYzg0MzgzMGI0NmI5NTllNjBlNTI4ZDM4OTE2YWFmOWRlMTYwYjM5Njc3MDM2MzIxZjAwNWVhZDgzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM5OGRiOWYyYzI5ZmY1ODNmYTUzZWFiMmE2YjQxNzQyNjUxMGMxNzRlMTE3ZjAxNjJkZWQwNDVlODJiZDZkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg3NDI2MjZjNzI1N2VkYTlhYTdjZjI1MDdhNzYxMjJiYzI4YmFkYTNlYjA5NWMyM2IwMDlmOTYzMzljZDE2NSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/capOutput.test.ts#L70-L88",
+          "version": "repo-lines-v1:sha256:659d7cc42a3b2605db5d703a3f084ec4e88459a56caeeb796d2222e2988ae115:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NWQzNjRjMWQzZDY3OTEwOTBlZjJjYTk3NDA2ZmEyMTU2NDQxNTJkNzA1MDU5YjY2OGQ5ZWYyODlmNWRjZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5NmU0Mzc4Y2M4NGVjNmRiN2ZmN2IyMDI0ZTAyZTdjZDI5MTJmYzAyY2EwMmVjMWQ4Yjg4YzkyNGNmMjIxNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxNTFhOGIxYTdhZTA1NzE0YjYxZmIyYTc4ZGY2NWNhYjY1YWRjNDVhNTk3NGU4Mzg0NzBmMDNlMjc5ZWE3YjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e85b77763fb4073a107c5eae125695d",
+      "statement": "In the cursor list output schemas, has_more and next_cursor are optional, so a non-cursor call of a generated tool returns a valid envelope without cursor fields; all output schemas are passthrough objects so upstream extra keys are preserved.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts#L29-L59",
+          "version": "repo-lines-v1:sha256:2f84844e207a9b9591ee776e3e93acf0c202f5a00058dbd3e047c3341e6317b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjODZiMTBjOTM5YzQwYmJjZWM3NTQ4ZTU0ZDI5YjA3MGQ2ZTc5OWQ1N2ViMjgzZTQ5ODFmZmVhYTE3ZGQ0ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3OGY4YWVjZTJjNTg5YzFmYzE4YTc0NmQwNTllZGFlNWUyNmU2OWQzMzFjYzhiNGI0NWZmZDhhM2E4MDAzYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhN2I5OTFkZjdhNTVkMjExYmJjMWFjY2Q5YTUxODU1MTA0MTc0YmUxNjYwZTUwYTQxYjMzOTYxOGZmN2ZiNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NDRlZWEzMDc3YjAwZTM2MzM2Njk0ZjZkNTUzOGNhYTMwMzEwZDBjMDUzNTNlZWIzNzFkZDgwMDU5NGVkOGUifQ"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts#L69-L79",
+          "version": "repo-lines-v1:sha256:5e3ff74e3c55187d9a59cd5791b720901248443f7213aebe213376d07d736eb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNzdiMDgyMzkxZTc3YjZkOTYyYTNmYmQyNmQyNTI4OGJmNjZlMmRlZDUyMjhlNTQyMmJhYWM0MGMxMTQyMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZjMwNDYyNDA0Y2FjYjcyNGZiZjViNjJjNTY2M2Y0ZmYyMmExMGY3NWRlZmQyNDQ0MmE4NzBkNmU3YjcxYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NjczZWVjZDc1MWU5MmZhNGQ3ZGQ2MTExMzAzNDVmOWQ2ZTdhNmFiODhkY2Q0OWQyNDFlNzgxZWYyOTZkMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5Yjg1ZmQxNDQzNzg2ZDE4M2U5OWEzMjBlMGFjZWIzZGZhZjBhMTIwZmEwM2ZlNzY5MWQ5MWUxN2MzYmJkODMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:07:29.008Z"
+  }
+}

@@ -1,6 +1,6 @@
 # Files
 
 - [Action1 REST client, auth, retry and errors](action1-client.md) - How Action1Client talks to the Action1 API - OAuth2 token provider, method-aware retry rules, path and URL safety, redirect refusal, timeouts and cancellation, pagination walker, and error-to-hint mapping.
-- [Configuration and credentials](configuration.md) - The single validated environment schema (EnvSchema/loadConfig), the ENV_VARS documentation table that drives --help and .env.example, org resolution, and the optional macOS Keychain credential source.
-- [Architecture overview](overview.md) - How the action1-mcp server is layered, from process entry points and transports through tool registration, the guarded Action1 REST client, and the generated versus curated tool surface.
+- [Configuration and credentials](configuration.md) - The validated environment schema (EnvSchema and loadConfig), the ENV_VARS documentation table that drives --help and .env.example, org resolution, strict flag parsing, the optional macOS Keychain source and the MCPB user_config mapping. Use it to change settings or to trace where credentials come from.
+- [Architecture overview](overview.md) - How the action1-mcp server is layered, from process entry points and transports through tool registration, the guarded Action1 REST client, and the generated versus curated tool surface, with the request lifecycle ordering that matters.
 - [Runtime, transports and request context](runtime-and-transports.md) - How action1-mcp starts (stdio or stateless Streamable HTTP), the HTTP middleware chain and its startup refusals, the registration policy installed by buildServer, and the per-call request context that ties logs, guard decisions and audit events together.

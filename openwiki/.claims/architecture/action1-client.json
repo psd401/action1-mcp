@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4c333275b8f96c19baacc48cf260b286ad438d9f0b195bf35b4d3557cd4df844",
+  "claims": [
+    {
+      "id": "claim_87f872dbe3a64bfd8d135d915dd4d575",
+      "statement": "Action1Client is the only client-side component that sends requests to ACTION1_BASE_URL, and it holds no per-request state; per-call caller signals are read from the request context.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L313-L324",
+          "version": "repo-lines-v1:sha256:0e8145c3043db498f6b8cb726206b0be82338f1682cc82ef7800f4230bb556ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhYmIxMjY0NWY4MzQxYjZiNzQ5YTdlMWEyYzI5NWUzMzVmNWU5MmMzOWYxODQzZmNlNmJlMWZmYWU2ODViZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1NDViM2M3OGNjNGY5NGJkNzQyNzU5NjgzMGFlYjU5NzRlNmM0ZDBmZDU2NDFkNzBlZTVhYzI1MDQ2MWIyMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMzJjY2M4MjAwY2VkYjczNTg5Y2Y4ZTMxYTUyOTFiNWQ5ZjY1NTk3Y2M1ODU1NjUyYmIwOGM2ODJiNzQwODQifQ"
+        },
+        {
+          "resource": "repo://src/client/action1Client.ts#L46-L63",
+          "version": "repo-lines-v1:sha256:8cdbad5ea92666c89c8e5744c8b316e653039eba564fd01b94354ef31ad480ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYWY1MThmNmIwMjU2YjFmYTJhOTc4MjE2MDM5ZmVjMGIxM2ViYWI3ZDMyODMwOTA3NDAyZmFmNzA4Yjc0ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMjcyOWFmZWM3ZWY3ZGQwYmJlZTg3N2YyOTRhOWRkYjU4MjE1NzkxZDUzNmIxM2M5ZWRhNDRkMzMxMWY1ZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c0b19b507694575a931ef6d273d5350",
+      "statement": "Action1Client.request builds the URL through buildUrl, which runs assertSafeApiPath and pins the resolved URL to the configured base origin and base path, rejecting any mismatch before a network call.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L228-L261",
+          "version": "repo-lines-v1:sha256:74e9eb36b8fedc9de4e6e83d601bc2994f68512867be7a8fa194a80b0afdcd0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZmY4ODA1NzNmNzk2NzgwZTYxNWZhM2Y3MmZiNTJkZDYyYmRjNTU2MzdkNzg3Zjk3MTVhNjZlZTdhNjg2YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        },
+        {
+          "resource": "repo://src/client/action1Client.ts#L274-L309",
+          "version": "repo-lines-v1:sha256:53126b2894f0c05de2ef970e47528fb87837db966aa083a24cd48e67d2366163:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyM2NiNzI2MDg1OGI0MmM1OTExMmQxZDlkYWQ2OTEwYTZjM2I3OGQyZmUwYTc0MWQ5Y2M2Yzc5Njc2ZWMxNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZWI4MDFlN2ZjNDFjODNkMDAyNzVjNjNjMzIyZGFiZDQ2ODVmMGNjYjA0NDVkMjg4ZGU4MzY0MjUyM2ViZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1NDViM2M3OGNjNGY5NGJkNzQyNzU5NjgzMGFlYjU5NzRlNmM0ZDBmZDU2NDFkNzBlZTVhYzI1MDQ2MWIyMDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_447b3d6f23494b608071441c88b06749",
+      "statement": "assertSafeApiPath rejects empty segments, dot segments including percent-encoded forms, segments decoding to / or backslash, raw backslashes, control characters and malformed percent-encoding, and it is exercised by tests that assert no network call is made.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L274-L309",
+          "version": "repo-lines-v1:sha256:53126b2894f0c05de2ef970e47528fb87837db966aa083a24cd48e67d2366163:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyM2NiNzI2MDg1OGI0MmM1OTExMmQxZDlkYWQ2OTEwYTZjM2I3OGQyZmUwYTc0MWQ5Y2M2Yzc5Njc2ZWMxNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZWI4MDFlN2ZjNDFjODNkMDAyNzVjNjNjMzIyZGFiZDQ2ODVmMGNjYjA0NDVkMjg4ZGU4MzY0MjUyM2ViZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1NDViM2M3OGNjNGY5NGJkNzQyNzU5NjgzMGFlYjU5NzRlNmM0ZDBmZDU2NDFkNzBlZTVhYzI1MDQ2MWIyMDMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/clientReliability.test.ts#L229-L248",
+          "version": "repo-lines-v1:sha256:12fd1ad01c3a0226df4ea5c5a8ef1bec837aa24ca30650040334a9a6b62e57cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkYTc3YjM4ODBiN2Q3NWUzOThlYzc4YTA5NzkwZmM2MTU3MzQ1MDIyZGU5MWZjOTFlNTg4NWI1YTE1MGYzNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNDAzM2UwNTBjMTA2Y2MzMDg1M2IwZjEzM2E1OTM4MjQwYWY4MzYxNTk0ZjU5YmVjNjU2NmVjMWRhZTI0MmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_623992fdba37456d806e0eea35e744df",
+      "statement": "Path safety is checked before the destructive guard in the tool layer, so dry-run previews never show a path the client would refuse.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L66-L73",
+          "version": "repo-lines-v1:sha256:90fc7adc3519f07f1b129b8aa5cabd56c81a3b9d7e3f0e31fe3fbfa270221818:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJjMTdkMDliZTJlY2MzMzZmNTY4OTFmOTgwYWNlMWFhZTBkNjBjMTA3MmJjYjhkNmNmOTRhYzcxOTAxMTkxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFlYmVhNDAwOGY0YmE1YmYxODA2YmNiNTU4ZmQxMDM3NTRhNTM1OWI4Y2I4NjQ2ZGYzNmZiZmIxNWM4MTJkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M0Njg2NDlhMzk0OGNmMGM0NzE0NzM5NDUyOTBjNjgyMDhkNjk5OWQ3ZTBmMmVmMTAyZWU0OWY4YTdjNzFkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2NhMDZlNWM2MzAyNDM0ZDFhZDU4YTFjYzA5ZDcyZTU3NmNkODk0ZmRhOWE3MzkzMDQ4YjlhNzQzYjA3MmY2OCJ9"
+        },
+        {
+          "resource": "repo://src/tools/raw.ts#L60-L64",
+          "version": "repo-lines-v1:sha256:74591230b73d7e9f0c25d1a216e53c4f04675b07a2388e7cc96e8c9c96cda8b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc2Zjc3NDYyYzM3ZmI3NWM3NDFmOWM0NWJmYjVhZWIzOWY2N2YzNGY2ODYxMDIwZDJmYjU2MTgxYTVlNzRmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ3MDNkZTY3YWFiMjZkNzNlOTRhZDIzNDRlNzIzYzAwMzk2ZGJmNTJlYTA0NDA4Y2ZiZjg4NjE2YWNmYjRmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQzZDJlNGIxMjUyZTkyZWJkNzQyMGI0Zjc4OGZlYzdkNDFlZGY3OGEwZGRiNzZkYmE4MWUzMTRiN2EzNTQ1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBiY2U1MGNlYTU0N2IwYTA4MWJhOGJlNDAzMWE1OTUzYTZjMmY1Mjg4YTYyZTJhMWJkY2VlYzk4MWE4MGYyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9d855de945c4a72b6b44f48b69dd573",
+      "statement": "Retry eligibility is decided by HTTP method: 429 is always retried; 5xx and transient network errors are retried only for GET and HEAD; for other methods only pre-send network errors are retried.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L326-L340",
+          "version": "repo-lines-v1:sha256:c83ebe3e30cb1e7207d70e78693dced4466b5f4215982896a6d13e5378c254f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMTc2MWNiYjg2MmEzYTRkZGUzYTVmMjgzZTBiNmM0MzdmNmMzOTVmMjZmZjJmYWFlZjVmZGY4ZmIyODEwOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzMzkzMGM3YTYwNjBkOTAwMWMxMmI1NDc1ZDc4YTNjZjlmODE1M2Q5NjI0NzI3YTRmNDY5MDE1NjkyNDkzOTIifQ"
+        },
+        {
+          "resource": "repo://src/client/retry.ts#L83-L122",
+          "version": "repo-lines-v1:sha256:87d60631c71c5447b9fa5e98677295c1b71a4304173cea3e65c02a7b295ff179:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZmY5NTg2YTk3YTUxNjcxNWQyN2UzYjAxMWNkZmY1MTQxMzIzMGYzYTcxZDFkZjliMDY0NDMxY2M1Y2FjNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmMTgwOTE0NGVjMGMyNjJkMTAyZDlkY2IwNjBlMjBhNjk1YjNkOGQ4ZWJlYzUxMjdlNTE1MzExY2Q1NDg5Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/clientReliability.test.ts#L75-L159",
+          "version": "repo-lines-v1:sha256:3ef316a720e9cdfefa5afd8cadbf131b4ea037ec54085baef3bca7aae5497b5b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZjA1MmEwMWM5ZjQ1MTA4NmVkZGQ0YzRiZTk3NDMxYzMzYzc1NzFiYWQ3NTBjYmFiZTgxNWUwN2NiOGYzYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYjEwYTllNzdkYWE0ZTY5MDQ2ZWZhMzA4ZjE5MGM0ZGVmYWJiNGU1NmZmZGI1NWY3MWNiMmQ0Y2Q0ODRlOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NDRhZGYzNDE4NTZlYzkwNmYzZTMxZjRmNWQ1NDc3NjU4MDgxZTRiZjQwYzIzMzg0MThjNGU5YjhhNmJkNmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e6a5ddf36784515ab849c47d380e1ae",
+      "statement": "A POST, PUT, PATCH or DELETE that returns a 5xx or a post-send network error is sent exactly once, and its error message states that it was not retried because Action1 may already have processed it.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/errors.ts#L139-L141",
+          "version": "repo-lines-v1:sha256:685b07a67ddc2f6c5c9d47c09105079069deaf20cd62cca699b4b8904030410a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA2NTU2Yzk3ZDJhZGRhMzM2ZTJiOTFiZWIxMjU4YTMyMGEzYzMzNWE5NDc2MjE5NjgyOWU2MDVhOTNhMGQ0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUzNzUxYzRhNWRkOThlZGFmOGIxODhiY2I3MWZmN2MyYmQ1OGM5YmY5ZDJiZTE2NGE1YTU3MTE5NDcyY2NiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGIyM2M0NmQxZDFkNmQ4NWY4YTQ5NzIzZGM4NTc0ZmExZDJkNmU4ZTQ3Y2M5ODE1NDNlYjdmM2Y5NGI0MjViNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTEwMjI0ODY1MjQ1NjJkYjg5YmU2NDhkMzY2YjZiNjY0NGViMzUxZWRmODYzOTJlYzFjOTU3MDEzYTU1N2FhYiJ9"
+        },
+        {
+          "resource": "repo://src/client/retry.ts#L90-L103",
+          "version": "repo-lines-v1:sha256:2bc2d14e94c9dc15e7b0e9a7905be25cf27af71da9a6bfc50b36f0685c5affb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YzQ2MmM3MzExYjhlNjNkY2NmMmZhNTQwZWRiNzk0Mjk0ZTdhYmI2NmE3ZDg3NjJkM2Q2ZjYwN2ZmOTgwNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYTUwZDVhNWRmZmFjYjM1OWJkNGZiNmYzNzQ0Y2UwZmExNmFhY2M0NDBiMTUwNDJlNDNjYzQwMzNhMzMxMjIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/clientReliability.test.ts#L76-L98",
+          "version": "repo-lines-v1:sha256:af29ee193b65f06b9c28362d603afec327866d5d8fafac73a1a2bbd62d2aeb66:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YmRjNmJmZWQzNDY3NjI0NTU0YTFkN2VjN2I0MjQyYzhjZmIzMWM4ODgwMmQzZjA2MTQzMTExY2EwZWMxNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MTFmN2NkMWIyODQwZmQ2MDgyYTdiN2E5ZDI0YzkxNDY2MTgzYjEyMjViYzc1YTZhMTBlMWQ4ODMyNDVhNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjM2Q4OGExYTc2ZGRkY2JiNWRkNjNjNTgzNjU3MDZmZDgwZjUyMzI1ZGYyOWQwYjA0MGFhYzk0NzQzNzg4OTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bada9bf0b92b44d6a227dda6c9093dc2",
+      "statement": "Pre-send network failures (ENOTFOUND, EAI_AGAIN, ECONNREFUSED, UND_ERR_CONNECT_TIMEOUT) are retried even for non-idempotent methods because the request provably never reached Action1.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/retry.ts#L78-L88",
+          "version": "repo-lines-v1:sha256:0a2e2b9a4d6b60be361dba546890d8afb3f26901a72740ca21d15bfda4b36f34:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZTI2Y2Q5MjM2NmY2MGQ4ZWQ5MmQwMjM5ZjA3ZmVmNzRjYWMxNGFhNjlhZGRmOWMyY2MwZDExZWIwMGE0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2Yjg1ZGI4ZTI4YjI4ODZlMzExMmRjZDJhZjgzNzA5NjYzNjEwOWFkNjdkNzQyZDhlZDY5ZDg1MDVmM2JhYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNzUzNmY0MTU3ZjU4NWJjMTAwZGNkNjA4ZTk5MTdmYzNiZDhhMjM0OWJhZjgzOGI0NDQxNTVmYzk4YWIwMTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/clientReliability.test.ts#L100-L113",
+          "version": "repo-lines-v1:sha256:abf2a38c9f61625e4aa042ca7e1a99831a6db63a6570640863e998e8aa49fd47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDdkZTBiN2U5ZTUzMDlmYmRmMWYwNjc3NjY0ZjZjOWEyZjY2Yzk5Zjg4NTU2ZjFjYTA2MmUxYzAzYzEwOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNDE3MzAyZmViOGNlZjhkMTQ4ZDU0NDVmZDUwYjZiODgyZmE5NGEyN2RmN2IyMDQ4ZjQ3NjAyMmY0NzU1ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1MmM1YjI0NjE0N2E1YjkxNjMwZDFlNmRjYzY3NTE0MjljN2Y1OGUzMWRjNGViMWJkMjAzODU5MTAzYjhhNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4bef33ca5d547f6a2f90bcfbdb68607",
+      "statement": "The client's default retry schedule is up to 5 attempts with exponential back-off from 250 ms capped at 4 s and ±25% jitter, while a server Retry-After value is used verbatim and capped at 60 seconds.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/retry.ts#L13-L76",
+          "version": "repo-lines-v1:sha256:9187d6a43d191982a88f72069a1561a9cda47e4157033b12597d85a66361df4b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4Y2UzZTgzYjljNmE5OWNjYzVkMjBjNWQ0MWJjNzE5NjhiY2MwNjczOTQxNmIyZWQzNGZhNmZmNjk4MTIzMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0OTlhOWMxMDNjMTQxMzJhMTdjYWJhYTQzZDhlNzEzZjU5M2VlMTc3ODU1NmE2NjZmNmU0OGM1ZGQ0ZmVlMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MjZkOGE4YjgxODAwZDFhMzQ5NWRmMjc0ODY4MDc2ZGU1YzgxNzhmZGNiZWYyN2I4Y2RmNWQ1N2U4OGNkNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a2765ecd3b84552a91ebe251c6893cd",
+      "statement": "RequestOptions.retry set to false disables retries for a call; mutations such as the group-membership tools and startAction use it so a lost response cannot run the mutation twice.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L172-L173",
+          "version": "repo-lines-v1:sha256:feaad99c6895f4c248842f93695f920c00405afc432dbcd881017f1e98ed1302:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkZjg3YTQ3MzE2YzcwOGM1NTAyMDk4ZTlhZjZjNDQ1MzRlYjgwYmVhZGNmNjA2MzAyOGVmY2E4NTkzN2FiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiZjE2YzFlYTMwNTVhNjZlOGE1NDJlYTVjMzMyNWE4NDYyN2ZjZmRhYzhiMTI0MTBjYTM1YWIzZjM4OTM2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTAyYmM5OGY1Y2RiYjRiYzI0ODQ0NGEzNDAxYTljMWYyMDMxZmU1MDI1YWM5M2RmMmE4NmM1ODhmNzRmODgyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA3NmMxMGQyMTNmYzAzMTlkOTU1Yjk1NmUzNjk5OWY1OTljYTFjZDk1NjQyZTI1ZTg2MjZkZDQ4YTljY2JhNCJ9"
+        },
+        {
+          "resource": "repo://src/tools/groups.ts#L60-L66",
+          "version": "repo-lines-v1:sha256:19a6a4b8826ebc00b9eff4f4c22bd6abaeb04790b5981543f20d85268a847048:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVlNzQwYzEyYzAyMzJhN2ZlYjUzZDg3ZDE4M2RiNmRjZDUxMTgxN2FkNzUwYTdiZDJhZGM2YzgxMWM3ZjM3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmMyNGFjZWJkNDg3ZTU4YzM1MjQ3MzVhMGY0MDdjMjExNzBiMzRjYjA0ZjQ0N2NhYTAwMDdhMzhhNmM5NDNjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJkZDY0NTdlMWRkNTBmODZmZGU3MzMxMzczZDQxMzZlNTAxNmNhYjNjZGJlNTVkNzE4ODNhM2JhODQwZTEzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAyNmVkNmRlYWIyNzgwMWI4N2M0ODRlNzdjZGNjZGE0MTMyZWJlMzFjZjM5MzJjYmY1YjZmMmZlZjRjNGM5NiJ9"
+        },
+        {
+          "resource": "repo://src/tools/startAction.ts#L255-L262",
+          "version": "repo-lines-v1:sha256:ec4d00a098843fe13d331a26442c583746dc58c2a73913768303afb1c562e273:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTljMTM1OTA2NjU2MzIzZDFjNWVhNDE2NTRlZTY2YWZiNTg1YWNkY2ZhZWFjYTEyMWQ1ZTMwYmYxOTNlZWRkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVmMTYzNDFhMzEyOTViYjVkNjA2YTljMWEyYjRiNjJlZTRiOWFlOWYwMzk0YmY4ZTY3MDIwNWE1OGRmZWQ1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmMzYzY1MjIxOTZkZjZjZTFlZjljMzNlMzNlMTcwOWIwYTI0ODYwMjdlMzhmMzE3MjIwYmZmNjU5YzE1YzUwMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_73debccd85fc45939122ca78fb7a3fb3",
+      "statement": "On a 401 response the client invalidates the cached token and re-sends the request exactly once inside doRequest, for every HTTP method and independently of the retry option; a second 401 surfaces as Action1ApiError.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L126-L144",
+          "version": "repo-lines-v1:sha256:134f5364c82a57c28106a5744c3cb427ddf4a98f7033d908284a5c6cf7cce378:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMzRiNDg5MGMyOWY0MmRiN2MxMjcxMmZjN2MzZjJiOGE2ODdmZDJhYzFiMzc1NDhiYmQ1OTFlMjkwMzZiZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZWQwNjAxMzBmNjEwMWEzZDIzYTVlMWZjMjJmZTE1NWQwMDlhN2M0YmE0ZDdjZGZiZjYzOGIxMTU4ZDAwYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNjFhNDcyYjQwZTBkNjc5MDE2YTUxMDhmMzMyNzQzMTRkYjBkYjVjMDIyN2EyNjJkNTZkYjFhMDExNDcyZTMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/action1Client401Retry.test.ts#L72-L107",
+          "version": "repo-lines-v1:sha256:1182889f89019d085203f46578df2e04448f99980be9ee5dc1f5022cd6588e56:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YjcyNmFjYzI0MGU2YTcwNmE1NDRlNTE0MzJmMzAyMDYzMGUyMWFkZTY2ZDU0YTJhOTEyOWNjNTUyMTNkOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1NTk5NWIwYmVhZDU1NzBhODk0OGIzOTRkYmNlMzhhNTRlNmE1MGM1ZDA0ZmIzNmNhNWJkOGJjOTU2ODg5YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9e8f131ce0742efa06cc5446b24e03f",
+      "statement": "Redirects are never followed: every API fetch and every token request uses redirect error, and a refused redirect is reported as an Action1ApiError with status 0 or an Action1AuthError that tells the operator to check ACTION1_BASE_URL.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L105-L124",
+          "version": "repo-lines-v1:sha256:ad25c7b22629510b1cb4d6712c3e238b369b639e0036c4b60bf9ef1369cd277c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkN2ZlMDNiZjllYTNlMjljYTNkMDMyOTg4NGEyZDhkNDljYjkwNjExZmJiN2E5MWQ3ZGU4ODM5ZjE0YzgxYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0ZThlYTYyYzA1NDk5MWZiNmE3OThmNzM2MjU0YzhiY2Q5MWRhZjRkZDc4ZGE5ZjdjYzBhZjM3NzhjZGY4NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjODE4M2Q0NDMwY2M1Yzk4ZjMxNDZjOWUxMTMwZGVlMjgxMjhlN2M1MjEyNTEyNzJkZTgyZTFlMzE2ZmE0YTIifQ"
+        },
+        {
+          "resource": "repo://src/client/auth.ts#L160-L174",
+          "version": "repo-lines-v1:sha256:0378737eb28f37b4a00e613fbcb2074756e2237188c9db64506ae309c108c864:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNjc5YTc0OTBkOTBjMTIyOGU2YjJjMmE0MzVmOTI3ZmMxZWExYmY4ZmYxZGNkN2Q3YTUxZGFkZGIzZjBhYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTFmZGRmMDMwN2NhMDVhMTMzNmNkNDE2OGE0YjgzM2M1NDllMjExNDU0ZjAzZTlhMGQ2ZGFhNWE3ZmJiZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ZTllNjk0OWFlY2FlYTU0NTgxOThlNDRmMTZkMDA4YjI2NWI2MGE2OTNjNGI4OTNjYTM1ZDI5MWFiYzFiZGUifQ"
+        },
+        {
+          "resource": "repo://tests/security/redirect.test.ts#L83-L132",
+          "version": "repo-lines-v1:sha256:bc1aa32bdb78bcf52271ded083b94c12add4b8e6e1d7a77674fca40f49de4523:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NWRlZDIwNDc4MDM4NDEwYzA2YmJiZWJkOGVlODliYzFhODBkZDRhZDg2ZThiNTlmY2M3MGIzNmJhODViYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZmNjZjYyYmY3MWM1OTFlY2RjNjE4MjRlOWZlNDBmYzIzN2M4NzVjMTQwOGM1N2MyOWE4OGY0NTFhNWQ3MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_febc5b6df12a46c995da32fabcede0d8",
+      "statement": "A security test scans every fetch call under src and scripts and fails if one does not pass redirect error, except the credential-free spec download script.",
+      "evidence": [
+        {
+          "resource": "repo://tests/security/redirect.test.ts#L197-L231",
+          "version": "repo-lines-v1:sha256:43684f252181d0ce0d3f567f947f1497de0cd1a04392a4cc783a603e35d1f809:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0NmUwMzA2NWZlNGQ1MGE2Njc5MTAyNDFlNjMxMmJiNWRkODA5ZjYyZjczNzZmMzdhYmY1YThlMmU4YzU1OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhM2U0YzU3MzlhZDNhMDJiNmY3MzA3ZjhjZTJmNzFjYWRiZjEwYWJhZjFiMTA5NDJkMDcwMWIyMjMyNzRjYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_010a4b32dd634cfba1c9479b65f484a4",
+      "statement": "The whole request, including token acquisition, every attempt and back-off sleeps, is bounded by ACTION1_REQUEST_TIMEOUT_MS and the caller signals; a timeout becomes Action1TimeoutError while a caller cancellation stays an AbortError, and a timed-out mutation message warns it may already have been processed.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L190-L195",
+          "version": "repo-lines-v1:sha256:43980dff799c1d8dfe7fb9f783ab87632b66bdd6eaa78dea4d78ff7b71f85447:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFiOWE2NmY1ZTQwOWJiZWRkMWNjZDVkN2M0MDdjMjI2NTk0M2NmMDA1ZjZkOGVlN2FmN2IxOWQyNWY2NzhhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhiMGM0MTBiZTFhM2EzYjY3NmZjM2I0NWIyYTAwODQyODVmZDkwZmI3ODgwZjNkYTU3ZDQ2MDNkODI0NjA3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE5MjkzZmQ4MDU0YjZlNDcyNDgzNzNmMzlmNGRkNzc4MDAxMDVlYjc1ODM0ODY4NzI1NDI4NWNkMTI4MmI3OCJ9"
+        },
+        {
+          "resource": "repo://src/client/action1Client.ts#L368-L374",
+          "version": "repo-lines-v1:sha256:ababbe216a00dbaba22966ca8e3bcb59be95199a4e630e39f5cf7d118031630d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODM0NGU0MDVhZDYyN2M4NjgxNDdhYThlNzBkZjBmZWY3YzgyMjNiZWFmMDQ3MWQwNTAyODZlYjc2ZjA1Y2Y0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU3YzM3Yjk4NDg0NzY3YzEyMTgyZWM3ZWY5ZjQ1ZWIzNjNhNWI0YjIzZmRlYjI3MzU4Yjk3M2ZlMjA5ZTc1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ5NDMyY2JjYjdkZmQ0YjgyNzI5YmQwN2FhMmU4YzYxNmZiMTQwNzlhOTNhZWUyYzBkODJlYjU5YTY0NGQ5YyJ9"
+        },
+        {
+          "resource": "repo://src/client/action1Client.ts#L65-L96",
+          "version": "repo-lines-v1:sha256:cf484951e581c44423493abc1f292cf613fe4054f15f7ecd4e894bf62153e02b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjN2ZlY2JiYmMxYjEzNmQ1YjM5NmJjZWYyOGY5NmM1ZmQwNDM5YzBkYjI0YmJkYTBmOGM3OGJmYTM5YzA4ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMTM4YjA1MDVkZTBjZTI3MTc0ZTFhNzY1ZTUwMDlkNzU4NzUwOGMxMjMyMzdhNWJmOGY1ZWVlYjFmMThiYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZGUwMDhlMjczODVmY2YyNjljNThhY2JhODUxNjc0NTNhZjEzZmJjOTA2NmFmNWNmOWZjMzMwMmQ5YjNkZTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/clientReliability.test.ts#L161-L227",
+          "version": "repo-lines-v1:sha256:06ac20fd5244ae586f3cbcb47ac07893863e31c5cdfaaf6e15607bfa17a7e5bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MzExYjAzNzNhZjI1ZGNiMDgwM2JlMTlkMGQzN2Y5NjVmNTFmY2U2YmIxOTZkMzdlM2U3NTg1YjI4NjhhMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyODlmYTYwYTJmYTc2OTA4ZGZhMDk3ODQ0Y2NiN2E1ZWE1YTc1NTkzZjAzZjhjMmU2OWE1MTNiNjk4Nzc4ZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10b918b4976c43bfa8c37a028644db63",
+      "statement": "TokenProvider obtains tokens with client_credentials, first trying the refresh token when one is cached and falling back to client_credentials on failure; it renews tokens five minutes before expiry and lets concurrent callers share one in-flight acquisition.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/auth.ts#L12-L20",
+          "version": "repo-lines-v1:sha256:3cd40aa9186d11faac134db4bb480da085bbb50251a69cd9c1870e70dbe05a77:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM0NGMxNDkxMjdhYmI0NDZlNDQwYTVkNWZhYmYwYjRjMjgwMDNlN2ZjNTg3ZDA3NDZhMzY0YWQ3ZDE3MWMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU1N2I0ZWU5Zjc5MDQzOTIyMjMwZGY1Y2ZjZjI4ZjdjYzgwNDA2ZmRmMjliZTNlNjM3M2VhNmVlN2U2ZGNlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTViOWNkNGJkYTA0ZjY4OTE0M2NhNjNkZDJlNTQ3ODc1NjY2OWFmOGY5MjgwMjBhNDk0NTVlNzFhOWI0MzhiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I0ODc2OTNjNWM1NmMwYmRlZTM1OWQ3MTRjNTY1M2E5MTQ4ODczYjZmMzA1NWI4N2MxM2M3NzRhYzcyZTIxZSJ9"
+        },
+        {
+          "resource": "repo://src/client/auth.ts#L57-L140",
+          "version": "repo-lines-v1:sha256:86cab706fe2284f683adac373c17d6faee2715beb339a04e82e94d4c697d5dfb:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNTkyODhhM2I0ZjM2MWIwZGU1MWExZDJhM2YzOGFkNWM0MjgxOGVlNjExODZhMzk3ZTY1NmMwODM4YTRiODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4Y2RhZTk5ZGYyZTM3NTlhY2IwM2NjYjc1OTk4ZGQ0MzA5MWMyNmVhNmMyNmM0M2YxMmU5MjcyMzRiNWU3N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZWNhOGZkMGVjZGIzZjQ4OTU4ZDQ5YzA5ZGI2MmQyOWJjMzgzYTVkYjYwMWU2Nzg4NGY1NmQwMDk2ZjliYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d49088ec1a3343269fd7574d1da661de",
+      "statement": "Token acquisition retries only transient failures (network error, token timeout, HTTP 429 or 5xx) with a bounded schedule of three attempts in total; credential errors are not retried.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/auth.ts#L126-L136",
+          "version": "repo-lines-v1:sha256:c40c8b180de5fc7890ba311dca88ebf47812dee706f67f4555097ee355b260db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWZmYmE3NmY2OGY4ZmE5ZjBiM2I4ZDFjMzY2ZmE4YjBmMjRmMGM3OTBiZjI3NmUwY2NiY2RiOGJjMzhjNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiZjM0ZTE4YjM5ZGEyZmUyZGMwZTBmZTAyYzEyZTIwNTMwNmRkYzI5OTJlNTYzNGNiM2I4ZTRhNTU5ZjY1NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5NmQ4MTkzYjIwYTgyYjFhMGJkY2M4ZDVhZjc1ZTUzZGUyMGVmYTY5NWNmNjZiOTdhNjYyZmI2M2E3MGE3ZDcifQ"
+        },
+        {
+          "resource": "repo://src/client/auth.ts#L14-L20",
+          "version": "repo-lines-v1:sha256:8529fd632b20b5641e7b7296612b1c66d234662ded0590b82f231ed905dc7a15:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU1N2I0ZWU5Zjc5MDQzOTIyMjMwZGY1Y2ZjZjI4ZjdjYzgwNDA2ZmRmMjliZTNlNjM3M2VhNmVlN2U2ZGNlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDUzMDFkNjBlMmY3NjVjYTllZjc5MWM0MDdmNDY3MDA3MzhjYTY4NDVmMzRjNTQ5MGNmYWQwMTYzNGRhNjdlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I0ODc2OTNjNWM1NmMwYmRlZTM1OWQ3MTRjNTY1M2E5MTQ4ODczYjZmMzA1NWI4N2MxM2M3NzRhYzcyZTIxZSJ9"
+        },
+        {
+          "resource": "repo://src/client/auth.ts#L189-L195",
+          "version": "repo-lines-v1:sha256:a0402752a788eb7a6c5e65ade9975ebe7e207e2e37e6f7e2e65c52215b71e11d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdiOWIyMzY4MmM1ZGI3ZTVlOWU5ZWJkZWE2NjEyZGFhMjRkNDY1NjMzZTllYjcyNGE5MGViNzgxZGExYzAwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZhN2Y0MDgxZGUzNTVjMzkyYjBjMWQ5NmMxN2JjNDQxODdkOWU5OWZlMzMxYWI3YWVhYjc2Y2FlNzU2ODlmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQ4YzI3OTNjNmM3MDdmMzU0OTBjYWUzNmQ2OTRmN2E2NTY2NjRjYTMyOWEyOGM5OTZmOGFlOTMxNTFjYjE0NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f993f4b7a2ad44c7845aba39c60b5fe5",
+      "statement": "The token cache is either fully updated or left untouched, and invalidate drops the cached token so the next call acquires a new one.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/auth.ts#L104-L140",
+          "version": "repo-lines-v1:sha256:e69bceeb55ca809c6ab3c688c55cc5e436fa1220bffc1e764236cc7e36dcfe4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMjZjM2UwMDEzNDAzM2M5MDA1ODJkZmQyMTFmNWJmOTkyNzE0NTdkODZmMTEyMGUzM2M4ZTJjNmI5OGFkNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwM2VmMjAyMDMwYmYzYTJmZmUyZmQwOTU5NTQ5NjQ2MGU1NmQ2OGViMGM3NTk3MDgyZjVhZGQ5Y2MyNzYzMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZWNhOGZkMGVjZGIzZjQ4OTU4ZDQ5YzA5ZGI2MmQyOWJjMzgzYTVkYjYwMWU2Nzg4NGY1NmQwMDk2ZjliYzIifQ"
+        },
+        {
+          "resource": "repo://src/client/auth.ts#L65-L83",
+          "version": "repo-lines-v1:sha256:c194e2488c5edbc0ea3eda5487832f895220482cc2613baee013ed19f62b2c88:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYTJhNzYxYzcxYzlhNzk3ZWFiNjcwNmUyNDU2NzE0YTFkYjhiNzM2YjRiZGY2ZmRmNTQ1NDY4ZjRlNDQyZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZmMzNWZjNzlkZmZjZjVmMTYyM2QxMTBmMDdmMTJlMzllMWY0ZjI1YzM4MzU4ZWMxYzVmMDI1Y2Q0ODk4OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzOTA3N2ZhYTY0ODk5MDM5ZmI2OWQzYTBkNmFhMjU4NzZkNDNjZDNlMzJmZDc2YzA1YWRlMWRlZDY4NzlmYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNjQ0YjFkMmZkZDBmMDAxZDc5ZDUwNTQ2NThlM2UxOWVmOTEwODA1N2FiZTVjODJhNmNhOTQ3NjNmMDRmMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fc6e193ab66427cba249d2229c62998",
+      "statement": "TokenProvider.state reports cached, failing or not_acquired without making any network call, and the HTTP readiness endpoint uses it.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/auth.ts#L22-L47",
+          "version": "repo-lines-v1:sha256:f5d64a2dbaf1aaea7d650465a16038db2d648885c431a4b9c893271775d0ebe2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0YzhkNmVmODNmZGQ4NjIwMzZlNTBhYWY1NzY5MTk0MjBjMjZlM2VlN2I1MDIxNTA1NmEyY2I5ZjVkNmI2NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4OGQ4ZTcwOGE5ZGVmMTYzMDYyOTQ4ZmUzNGI0OTM3ZDgxOTcxODg2ZWMyMWYxN2M4ZDc5ODM0ODc1OGE2MzAifQ"
+        },
+        {
+          "resource": "repo://src/http.ts#L296-L300",
+          "version": "repo-lines-v1:sha256:518c2a96b9ba31433cf81122c2218f46d9c7b6f50476ac3b38a11b826f7bca9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZmZWIyYzU3OWQ5Y2RkYWU3ZTkwMWIzMGFiZDdlY2VkZjlmNzgxNDUxNjgyNGVjZDE0OWI4ZGFhNTdiZDYyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVjODNiYmVlMWQ1YzNmMGQ2YjUwODg2MThmOTI4MTMxNjM0ODIwMjFjMGVmOGFmYTYxNTFjM2YwNDcxZDRhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc2OWYyOTA4ZTVkNmZlNGNjYWNhZmM1OGZkNGQ3YzQzNWU4NTE2MDZlMTE0YzRmNTRhYTNkZjc5NjJmNGRiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAyOGQ4MzcyYTRjNzljNmUzOTI2ZjMzNzgwMTk4NjcyOTI3ZjQ2NDAwNGM4ZGFiNTlhMzU3YWQ2MGY3N2YwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8c0bd9c0d754b57bec2f63161e539a2",
+      "statement": "Action1ApiError redacts the upstream response body and the URL at construction time, and toToolErrorText is the text that runTool returns to the model for API errors.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/errors.ts#L19-L77",
+          "version": "repo-lines-v1:sha256:8f2000c0a4350668fe48546c86b526263db84fafcb3c46368ebfc55a14b2be38:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZGI0MTQzNjQyNDhiZGY0OTgxN2E3NjY1ZDJiZjg5YTkyOGI0YTM1ODNmMzRlMjM5MTg3ZDllNGI1MmNkMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNWI1YjdmYzJjOGUyYjViZWJjMjY2NTI1MDRjZmQyZDQwNGI1MTlmZjVjYjM1NDRkZWI3MzRkZmQ2YTMzM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YjI3MzNmNmFmOTYzYzg5ZWM4OTA5ODhiOGM2NzVmNmRlZWU1ODk0NjUyNjg3ODE4MDhmMmMwODMzNzdmNjQifQ"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts#L286-L294",
+          "version": "repo-lines-v1:sha256:1bad38a9c4013436cd92688a365671a143f13bf2053bc70159cbd5cd47ed17d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2QzNjczYTE2ZDQ0NWFiZDJhMzliN2UzZjYxMzMxNjI5ZTMzMjc5NzY0ZGY5MmRmOGUyNzFhM2EwNzNmODUxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU3NjNjNmI5MTkyZjY4MzZiODhlNjAxYjFlNjBiNTBiMjI1YjcyYjUwNmU1Nzk0ZTUyY2JjZDM4YjNjOTAzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI2NDVhYzE2NWE3MTNjNjgwNTI2YmYyNmVjMDAxODM1ZDRiNmMzMTU0NzJjMDdlYTQyM2Q2MTQxYmU0ZmIzNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f0bb65320b3454db4e579f7ba992ba4",
+      "statement": "deriveHint maps HTTP statuses to next-step guidance, with 403 hints naming the missing role permission for vulnerabilities, automations, endpoints and audit resources.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/errors.ts#L143-L195",
+          "version": "repo-lines-v1:sha256:51a2112f34013fc9aaaca4addd59409b09936f72218d868b2e8c355da700126b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkN2U2ZjBhOWRjOGY5MDM4OGJjZjY1NzU1MWU1YjI3ZjA5MTkxNWVkNjUzYzYxNmQ3NjNhYTNkN2UwNmI4ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ac061f0a59343bb97032875d9c9d57a",
+      "statement": "paginate walks list endpoints with limit and from parameters, stops on the explicit has-more signal, the item cap or an abort, and parsePageEnvelope accepts a bare array or an items, data or results envelope.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/pagination.ts#L27-L77",
+          "version": "repo-lines-v1:sha256:c5f73004cb1bf7814d365ce1b476fc8a634cb540710d20650895ba7dc605c86f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0OTlhOWMxMDNjMTQxMzJhMTdjYWJhYTQzZDhlNzEzZjU5M2VlMTc3ODU1NmE2NjZmNmU0OGM1ZGQ0ZmVlMmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzNGNhYzY4NDY3YjE0OTQyYmM5MDE2YWRhNDg1MGNiZjQxZjI0YTBhYTY0MmNhMmUxNDNiNzRiNzVmNzRmOGMifQ"
+        },
+        {
+          "resource": "repo://src/client/pagination.ts#L86-L123",
+          "version": "repo-lines-v1:sha256:3dfcb0b7cc58849205857a84abe51af3238c65cd9179172dea0c2f814506064d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NmM5MTJjMDFjMmE4MTFjYWU1MDJiMWU3NGYyYWEwYWM3NzQ2MThiY2NjNjAyYmY1ZDllYjk3NDA0ODY5NGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77afce38cb954c489577983957eb6586",
+      "statement": "fetchEndpointInfo reads the canonical managed-endpoint detail path and falls back to scanning the managed endpoint list only when the detail request returns 403 or 404.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/endpointInfo.ts#L10-L51",
+          "version": "repo-lines-v1:sha256:64e2bb820173377d0eede8b0a298ff17112ded38fb2aac8229b25fea40750bf0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYjViMTcwYTU0YTUzNTE4ZjhmM2ZmN2E2NDYyYWFmNjZlZTdlNmE5NzljYTYxMjllMzVjMjZlMWZmMGVlYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlOGU0NmNiZGM4ZTRmMjViZThkNjFkNDNhZjM5ZmZiYjM0YmEyYjI3NDk4NDBhY2ZhNTNmYWRjY2I1MzU4ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:07:29.008Z"
+  }
+}

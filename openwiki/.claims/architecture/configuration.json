@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:321ad8ab203f84ca4bc5aa47999552f9d24014f289edc641a5c56f059bd29d40",
+  "claims": [
+    {
+      "id": "claim_624abd86f51f46c6a3e1f3ab2215e9e0",
+      "statement": "loadConfig() reads process.env once, validates it with the EnvSchema and caches the resulting AppConfig; resetConfigCache() clears the cache so tests can re-read the environment.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L481-L491",
+          "version": "repo-lines-v1:sha256:f9666d79ef5da7cbcd55fdd1f62a529e87807af8a9fd629f9852b3345ac0d3f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjYzg5MDE0M2E2ZmI0MWMxNTA0NzFmZGQ1MGMwYjYxNjQ5MDYyOTE3NTBjNDFiMzUyN2VmODg5NGUwYWI0YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2OTc1NjM3YjUwMDE3YmRiYzgyNmNjMTI3YWJhMDRmMzA4MTc5NmE0OWFlZmZjMzEzZTMwNGVlZDNkNWZiMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZjhkODc1NjU4OGFjZGVlNDFlMDA5YTAyMTUxN2JlYTMzOWZhMjU0YWZhN2YyYTg4ZWI1NmVlZDc1MzMwZTQifQ"
+        },
+        {
+          "resource": "repo://src/config.ts#L581-L584",
+          "version": "repo-lines-v1:sha256:d7d7386cc745b4192b00f35af8dbace028c1e3b4f53e7da2278426c820dd1cd2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMxOGNiN2Y0ZDNkMGY4NzA0Y2E3NTg3YWExNmJmYmIyM2E4NTdiNzZmNDY5ZjQ3OWRiY2Y3MTZhNzA2YmE2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_544f6a70492e45fb94083b4fd62069da",
+      "statement": "readEnv trims every schema key and drops values that are empty or whitespace-only, so an empty env value behaves exactly as if the key were unset and the default applies.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L431-L446",
+          "version": "repo-lines-v1:sha256:0afdd29c1b7d79bcc6027de5dbb99652c1d9ec285c602eff8b1b3f0a11165da3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExMTg4NTJlY2UyMDJhMzYzZTI2Yzk2ZWQzNjZkOTI1NDlhMmI3OTk3YWQ4M2VhNDBhMDBlYTdiMjQ1MTFhMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMjY3NzNiYjVhOTQzODZhYmFmMTA3MmZhYjMwYzBhODFjODlhZjkzOTI2YTQ1NTRkNWU4MDA2YzQ1NWQ4YjcifQ"
+        },
+        {
+          "resource": "repo://tests/unit/configEnv.test.ts#L73-L95",
+          "version": "repo-lines-v1:sha256:0c5e9a26b1d91be9351bf2b5def55927d2cb776b549375a40a240142a0f4b8a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YWYyMmRjYjVlOGQzZjcyY2EwODhjZGNhNTkxMThkYmQxNjg1YzQxOWY0MmIzYWRjNWUzOGJhYzU1MjBjMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5OWU4NWQxYjNlNjIzNzVmMTc4NjQ0YjI5MDViMzgxZTkyMmE0OTEzMzIyYmM4MjBhOTk1ZDRlMzk1YmVmZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1ffcda40bb445db9b417074184af5b5",
+      "statement": "ENV_VARS is typed as Record<EnvKey, {group, summary}> over the schema keys, so a schema key without documentation fails to compile; --help renders from it and each entry belongs to one of the groups required, recommended, optional or http.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L241-L252",
+          "version": "repo-lines-v1:sha256:af4b28e6f9f54e122f8aff5f9c14c40861f07f733b3621a95600c1721bfcc4b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNDBjNWVmMmJhNzYwNjMzNmU3MDU1YmY4ZTI0NTA0MzQwZDFiN2M4ZWZlMTI1ZGFhOWRiMDhmNGE2NjAyZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NDVhNmMxYjUzOTBmZDgxNjU2MjRiODhmYWE5NTliNDRjNDM3OWUyZmRmMGVmYjU2N2M3MmQ1NzM3ZDQwMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxY2I2NjJlN2RhYWE4MzVjNzQwYTRkOTQzZGVjOWViZWE1ODA1ODg5ZWE3YmIyZGVlZWRmZjkyZDZhZmQzNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YjU1NWQyMDMzOWYxZjNiZGYzM2IzZTI2NDgxMGFjNzc1MzgxZTk1ZDExNTVmZDBkYWFlMzE4MzgwYTZkZDUifQ"
+        },
+        {
+          "resource": "repo://src/index.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:1978d425d00621db62495bb0a130fb7c7289d06ee0dd74c3c41149b1ae509ec7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkYzBlODYxOTcwMTExNmU4YjAzZDY1MDNiZTg2NTk4NjBlOWJjMTI2M2RiYzc1NGZjNGE5ZWIyM2NhMGEwYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZDE3MjQ3NWVjNWRmNmEzMjE5YTRhMTk3YjhkZTY2NmQ3NTI1NjA5MDNkYWRlYjkwZTRiZTY1NzRjZWQ3NzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11b23f2b3b154a68852f9c6844ce472a",
+      "statement": "Flag settings accept only true/1/yes or false/0/no (case-insensitive) or an empty value; any other value is a startup validation error, so a typo cannot silently disable a safety switch.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L22-L33",
+          "version": "repo-lines-v1:sha256:7a239e919fc431633159009683a0fa48e1253d03f3d46f13082227c359fd47f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YzJmNmRhMDEzMmZlNmM5Njk4M2UxMmM5MzZkMWRiODc0MmRjOTdhYTc0OTQyNDE3OTYzYjkxMjZhYTVkYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YWYzMzI3YWExNTViMjJiN2Q4YjRlNGY2OWM1ZjQ0NGYyMzhmODQ0OWQxMmVkODQ0MWE5YTdjYjg4ODhkZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkM2IzMWRkOGI3OGMwZDIxMzRlMTgwYjk3YzNkNTUzNjU5YmM2OGQzZjQxZDJmN2M3ZjQ1NjBlMDMzZjhjZDAifQ"
+        },
+        {
+          "resource": "repo://src/config.ts#L544-L548",
+          "version": "repo-lines-v1:sha256:39e095116df04e6227f34192748b3d2c767e10442ec776c79a9926368c9db901:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDMyZGZjNjUxNDI2ZjE0NjcxZWI0OWE5YzEzZjE0YTMwMmRlZGUwYjYxZWM4ZmQzOGM0Nzg5NDVhODExMzMwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmVjOTMwNzNlY2MzNWZkZGI1ODk2YmE3NzU4Nzk0ODUzNDg2ZTEwZTBlZDdhNGM2MDA0YTZmMjVkNzQzNzJlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdkYTg1Mzg4YzczNmNmZjcxNjFhM2JmMjc2YWNkOWU2NTM0NjJmZDQwZWQzMzQ2ODFkOGIxZWEwNjgwNzEzMyJ9"
+        },
+        {
+          "resource": "repo://tests/unit/configEnv.test.ts#L147-L153",
+          "version": "repo-lines-v1:sha256:25a930eeb31a64c7ce8e98a1a55449931a2626497d6539d5c356cc732eef9ed1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE5NGU0NDk3YmNlZjJhN2JjMmZlYjgwN2JkODM1ZGRmYTYwM2JhNGFmYTlmNzhhMTI1YWNiZTBjYjU3OWIxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc3OWQxMThkNmUzY2JmNDUwNTM5NzQ4ZGVlN2E0MzA3YWNiZTY0NDZjYmEyOTdmMjc2MGZhNWQwYmJhMWJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMwMzQwM2JiMjc1OWZiOGQ5MWEwYjdkNDI0NDVmZDJhMTZlYmM2YzgxNjA0ZWJkYTY3NjIyNTY1NDI0OGVmYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a644fb8a9974f688c9b7548ae3877c6",
+      "statement": "ACTION1_BASE_URL must use https://, must not name a known cloud metadata host (169.254.169.254 or metadata.google.internal), and trailing slashes are stripped from the stored base URL.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L135-L156",
+          "version": "repo-lines-v1:sha256:263e2749d620a9c25425f429d2bfdfe671499f1fd6c76387e4c03423cd438675:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkZGMxZGU3Yjc5NWE3OWRjZWIwMzAxMjk1ZmZkZjNiNmE0MTBmYzk1YmUzOGUxNjY0YWU2OWY1OTEwNjNmODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZWFhYWMxMTMxZDdiNjM4NDAxNzNjNmZhY2U5Y2I4MWMzMDc0ZWYxNDFhMDhmYjQxNGU3NjFlNDNlZmJmZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MzNmMTY1Mjg5NjQ4YTc5OWYxYWJlNGQ1ZDY0OTg4ZjUxNmQxODFmOWQ3MjI1YWQ4NWM0ZmY2YmZlMWE5MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkZGFmM2ViOTQ4ZWMxYWJlYmViMWQyYjI3MzM1MDhiZDdjMzlmNDI2MTM1ZWJlMmM4YTQ5NzZlMTJlOTY1NjgifQ"
+        },
+        {
+          "resource": "repo://tests/unit/config.test.ts#L35-L79",
+          "version": "repo-lines-v1:sha256:37171238f36e060e8cf505454d4710a9ebe2792012f35befe2faea11bf242a17:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZGI4MzJlYzNhNTU2YzNiOTZkOTkzYTM5NGJmNWFiY2U1MDNlZThmZWFlNjc5ZDVlZTUwZTc5NGNlNTYzMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkOTkzZDJiMGIzNGQwZmIxZTgyZDgzODFkYjM1N2FlODY5MmJiZjkwMTE2N2VlOTgyOTk0NjQ1MzkwODFmMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4N2Y3ZWQxZjk0NzBmNTcwNGI1Yjg5OGE1ZDg3NWM3YTAwM2ZmNTFiNzdlZTc5OWVkMzUzZGRjYmVmZjM5ZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85a713c3d7244c58b056ed0978dd32eb",
+      "statement": "MCP_HTTP_TOKEN is validated after whitespace trimming and must be at least 16 characters; a whitespace-only value counts as unset rather than as an invalid token.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L214-L220",
+          "version": "repo-lines-v1:sha256:f45fd7a01f569cb184217aaadef3bff3abb01457b66e211d9c614f9b7cd68471:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlmOTlhNjRjZjg2MTNiYjVjMWUyNDVkN2RkOGViYmM5NmMxNWQ5OGRkZjA5MDA0MmUzOTk1YjU5OGUzMjMzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5MGViNmNjZGIwZmVmY2MzYzlhODgzYzg3OWM5ODY2YmUzMzkzMWNhYWFiZjM2NjJkN2FjNGM0MTNlYzhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVmZjIyODQ3ZDgwZjJmNGEzNjVhNzk3MTljZWZkYzQ2ZGZiZmNjMTdjYjQ4MzdlM2JkMDMyYjBjNjRmZTFmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJhMjZjYjBlMDVkM2JhN2YyMDgzMzUwMGNiMWM0NjM3ODRkOWQyM2UwMzRiODIxM2I0OTY5YzQ5YmYzOGY4NCJ9"
+        },
+        {
+          "resource": "repo://tests/unit/config.test.ts#L84-L168",
+          "version": "repo-lines-v1:sha256:a6dc09080ad0d1df5247befcf9dbc52710c0f7f03a59c0df3739465108c3ebe0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYzk1OTEzYTAwNmM0NzZhNjA4MmUxYjc1ODIyOTExZWViNjAzZWQ5NzlkZmVlZmIwN2FmMGJiOTBkYjJiMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwOWE4Nzc5NzAwNWU1NjZiYjBkNGVhZjBjN2M3OWNhYTcxNTcxYzhkZTY3NDhmMGNhMzQ4YjQ5ODg2NWE1MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5Yzk0MGU3MDMzNzdlODVkNTllZGJlN2I2MWRjYzZiM2RjYjczYmM0YzNkNmQwYTkxMGQxNDhhNDYxZDk1NzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63b40c8384ed4a06b65a37b5d5e99d99",
+      "statement": "Minute settings are validated as bounded integers and kept as digit strings (ACTION1_DEFAULT_TIMEOUT_MINUTES and ACTION1_DEFAULT_RETRY_MINUTES in 0..10080, defaults 10 and 1440), because the payload builders pass them through verbatim; the connectivity threshold ACTION1_LAST_SEEN_STALE_MINUTES is a number in 1..1440 with default 10.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L160-L174",
+          "version": "repo-lines-v1:sha256:7a6fd6e088088020f9758cca4a1eff9456ba72855709aebaacbae11c2805d659:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZDZjNjE0MzI2M2Q2Y2VjMDMyZWNiMDY1NTZmNDAyMDNlY2NiMDVlNmU4ZTg1YmIxMzhmZTZjODg1OWJjMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMWExNTI2NWU3ZWI5ZGFhYzNhYmViZGYyNWQyZjZlMTA2ODMyYTkxODM4ODI4ZmYwN2JkNDgzNGVjNTNlZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkZGFmM2ViOTQ4ZWMxYWJlYmViMWQyYjI3MzM1MDhiZDdjMzlmNDI2MTM1ZWJlMmM4YTQ5NzZlMTJlOTY1NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMjA0Y2E3NWQ1MTRkNDFkOTg5MWJhYTM4ODZiMjVhYWJmNjVlNDQ4YjRmMzRjYzliYTdiMDA4OGU0ZjIxMmQifQ"
+        },
+        {
+          "resource": "repo://src/config.ts#L35-L49",
+          "version": "repo-lines-v1:sha256:7828db2cd0089ea808bf6d47b620acbcd05537f1f042e04cce64933003bdc407:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1OTM3Njc5MWU2OTQ3NmY3YTA3MTg5NmRjMjViOTEzN2VmODQyM2UzZTk2MzQwY2NmYWMzMzIzZDQyY2E1MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZWZlNTU3OWQ5YWI5YWE1MDczYmVhZDliNzY1ODE0YjIyMGRjZjc3ZDdmMDBlNGFlNzAzMWFlMDc0OTI4MzMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/configEnv.test.ts#L133-L144",
+          "version": "repo-lines-v1:sha256:21bab71bb431aaecb6ed1f12cc49d2bbb2603d0645eb7bc2ee923ecc56de96ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNDA4ODRmYWU0MjNkMjQ4Y2Q1YTU4NTQ3MGJjMzk0ODFlNzZmZDg5ZDdiMzE2ZjY4NWQ4NmQwZTZmNDY5ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MmZlNWJiNGRlOTZiY2U5NmMyM2I5YzgyNmViM2ZjN2I5NmFhYjYyMGZhMzBmOTkwYjM3MTBmOTU3YzU0M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkYmZmZmIwNTlmNTFhZWJiOTQxMjZmYWIwNDYzMmU0ZmI5MTlkNTBkYjIwMjg5NjhkZDVmODM2NGUwMzZiOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24ff2529c71547d8b3e727c3de2f6040",
+      "statement": "ACTION1_REQUEST_TIMEOUT_MS and ACTION1_TOKEN_TIMEOUT_MS are integer millisecond values in 1000..600000 with defaults 60000 and 15000; the request budget covers one API call including retries and back-off, the token timeout covers one OAuth token attempt.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L113-L133",
+          "version": "repo-lines-v1:sha256:9e2feb229bf4da83c1dec9622d674690ab8c546ed850a753c351f5c4e5d86ddf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOTllNmRlMGI4OTQ3NjRmYjI3ZjJjZDg4MGUzZGRiNjFmMzE5ZjJjYzIyYWY0MjEzY2U5Y2MwYjgxNjc3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlYWFlYjk2YzcxZGIzMDljZjdlOTZmMWZlNDQ0NzZkMmZjZWM3YTczY2QzYjFhMTc5ZjcwOTM4ZDA1MTQ5MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzN2YyMjIyYzZkMjgyZmEwYjE0MTgwOGU5YTY3ZTE5YWNkODFlNjFkNzA2MDFlNGVlODcwMDE3YWQwYzJkNjAifQ"
+        },
+        {
+          "resource": "repo://src/config.ts#L234-L238",
+          "version": "repo-lines-v1:sha256:8ca7ff04b77fea6010b3e9328512689623a3c67e178c4a6e56de014a4c7747c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE5ZTg1ZDFkMDQ3OTc0NjBiZTUyYTQyZDA4NjEzNzQzNzQ0ZjQ1ZjMzZTRmZDkzNzg2OTFmYTc2NjQyOGFjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk0ODdmYzgzNWNlM2ViMTBlMDY1OTBkMmYxNjYxZDM4YjM1YWNhNWQ5ZDQ3ZjQwMjliNGEyMDc3YTcyOThmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdmMjFhOTUxYmRmNTExNGE3MjIzMGFlMTQ2MDY4ZTE5OTE2ZGYzZGQzZTZjNTNmZGE5ODk4NTNmNWEzNWVhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdkYThiMDYzN2RlYTE1OTFhMDY5Yzg3NThjNmY1ZGI2MjViMDBkNDBiM2VhYTg3ODU0Y2Q3ZGUzMzU0ZmExNyJ9"
+        },
+        {
+          "resource": "repo://tests/unit/config.test.ts#L170-L196",
+          "version": "repo-lines-v1:sha256:43193aa425d247903749f720cafb28b2f55e788b58a36e68d93f47d14464bf83:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZmQ0ZDMzNGJlYTVkN2U0NTQzYzA5MjUyMWU0ODQ0NWE0ODRkODMzYmMwZTA1ZTNmM2ZhZjcxMThiNjYwZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e89d6125879348c59253947baaeb8786",
+      "statement": "ACTION1_ALLOWED_ORG_IDS is a comma-separated list of UUIDs stored lowercased, and when both ACTION1_ORG_ID and the allowlist are set, loadConfig refuses to start unless the default organization is itself on the allowlist.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L183-L190",
+          "version": "repo-lines-v1:sha256:db516c6c177132f31676fcbb3ca5aba96175efe7306ba4ea4458086be764d21b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODkyYjNiNzdmNDEyNjVjZDJkMTlkNmM1OGU5NGFhNjc0NjBkOGMwMzhmYWZlMTc0YjZjZjIwNjAxZDM0MDc3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyYzQxNGI1NGNmODZkZmI0ZjkwZGZlN2Q3YmRiZmE2NjZiN2RkZGQzMmYxMjg2ZjIzMGE1YjUzMjQxODE4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JmYTAxOTM2ZWZkOThkZTM2ZWEzYTRhZmRlNWJiMjcxMGIwNGQ5YzY1OTcxMTRmMDNmOGFiMzE1NGIyMzQ0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU3NThmZmI2NmY1NzhlMzU1NzFlOTk4NGUwMWQxODlmZDIyYzM2ZWJmNmM4OGQ5Yjk0ZjVkNzk2Mzc4NjQyMCJ9"
+        },
+        {
+          "resource": "repo://src/config.ts#L504-L513",
+          "version": "repo-lines-v1:sha256:beed689854d1b6e365b8e0ea1cae08218f4627337b8fb17097632f5890d52225:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMjJhZTE5OWExMDJlYWUwZDQzNTNjZmIwYmViOTczZTdjNDYxY2FlMTUzZGM3ZDJjZWMxMjlhNmZlMmNmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4MmZmMzBmNGM1MjA1MzY0MDdkYTAyY2E0NGQ0NTU0MzU0NWFmMjBkMWExZTNhNjk5NmMzZjY5MzA5MmRiNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMjJhNjM1YTQxOGJlZWFlZmQ5ZDAwNmUwYzMzOWE0NWU2MTlmYjgzZWI3NDExNGVjMzVjODIyOWYwYzMyYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d362d6a73144be78209d7f7602930e1",
+      "statement": "resolveOrgId returns the org_id argument or ACTION1_ORG_ID, throws when neither is provided, checks the result with assertOrgAllowed (a case-insensitive check that is a no-op when the allowlist is empty), and records the org on the current request context for audit; defaultOrgId is read only inside resolveOrgId within src.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L550-L579",
+          "version": "repo-lines-v1:sha256:93e0aacbd4bcc4772e5612b039f8e72bb04c867b8de2c8c84ca10d3c3c0ea13a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZmVhMGM5ZGMzNWE1MWYzM2QyMDcxYjRkNGI2YjQ5NDkzMGJkZWFhOWIzZmM4OGRkMjZmZTk1YjAzZTU0ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5MjQyYjRhYWVkZWM0MWE0Zjc4ZDQxMjFjNjdmMjJiMTgwZDU2YmIxMTFmNGEyNzdhYjI5ZDZmMjkyNDY3YmUifQ"
+        },
+        {
+          "resource": "repo://src/config.ts#L557-L567",
+          "version": "repo-lines-v1:sha256:d39ddf2c5aa3d57ce3e14535ac3b7ad444c10314644bd7a9f3428c297790aea8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NWViZGZmMjI0ZTc4OTRiMjUzMDI1NjY2MjU2MzA0ZDAwZjI1MDY0ZjI2MTI1NzJkZDg1YTdmY2ZjZTQ2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZWY2ZjU1ZjE4ZjFjMDVmY2U1NzFiZDg5YThiMmFlNzljM2FiNjdhOWIzZmJlZWFjNGQ3ZTRhMTkyM2ZkNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjNzQxYTNjODQ5NzRmZWM3MTVmMjUwMTZlMzhlYWQ0NmMwNTA2NzkzZWExNDMyYTNiNjQ0ZjhlMjk4OTA4MjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cc79deb8a6b4206a5cf1da0a427ee85",
+      "statement": "Configuration failures are reported as a ConfigError whose issues are one self-contained line per problem; src/index.ts writes each issue to stderr, logs a fatal record and exits with status 1 without a stack trace.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L402-L418",
+          "version": "repo-lines-v1:sha256:b3771b0c48bd749f1587b78ae1a267dda329d38c03eacd4e835bede210c5df85:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiY2I0Y2VjNTg5MWNkZjIxZjY2YzU3MzA4N2VkYWYzMWYyNzNhOWRkMDU2M2VkOGZjY2ZiZDFmYmZmNDVkNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkMjkwMGJhYWYxYjY1YWEzMWI4ODE2NTNjNWRkNjIzYzc1OGQ3NmNmMDBmOTcwNDBiNjNhYTY4ZWQ0YThjNWIifQ"
+        },
+        {
+          "resource": "repo://src/index.ts#L221-L228",
+          "version": "repo-lines-v1:sha256:407a72f57f6d4eb38ace438249a8477ae7a525abc21bec224226f23c94c3fe35:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RhMmJmM2U3YTBiMDVjMTU2NzQyOWIxOTk3ZWZjZjZhZjljYjdhOWZmYzMzNjQ2N2RlODVlM2Q5NDEyMjk3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMwYWQ5ODlhNjI3OTc3MDI2MzYyMzhiODI1MTkzNjkyNjRmYjhmZDI3M2I1N2Q2NzI5ZDQ2OWJjOGY1MzJhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmM1MzYyNjZjNzIzYjc4MjhkMTAzOGRhODdkNmIwYWY1OGQzYmIwN2U1ZTU5NzVmNGJiODQ0YTA2YWE3MWZmOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e8ebae42d9741b69c4603ef3028c189",
+      "statement": "HTTP startup refusals are raised as ConfigError by assertHttpStartupConfig: it refuses to build the HTTP app when MCP_HTTP_TOKEN is missing unless MCP_HTTP_ALLOW_NO_AUTH is set on a loopback bind, and it refuses a wildcard bind when MCP_HTTP_ALLOWED_HOSTS is empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/http.ts#L56-L86",
+          "version": "repo-lines-v1:sha256:212173a8cf31a6602de14ffd70fbdfc7d725b9a6051f5ff3298d82c954b5a496:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YWU2M2NiYzZlYjY1NTk1Y2EzZjA3OWNhN2IxZGI4NTYyNDdhZjdmM2ZhMTcwMTdhYTAxMTUyZDRiYjRhNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzNzBiNTJkMzhiYTYyMGJjMGU5NjMzZTY2ZDMyOTFhMTljYzQ5MjU0NjljNzYyYjMyNjBkYjBiZWIyMGQzMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkOTRjODM3MmJmODM4OTM3ZjgyYTU1ODU0MDJiODRlNjI2NTA0YmNkNjU0YmVkZTY5Y2ZmNmU5ZmNmZDVjZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2798c0f0f46b4815a5461eb69556c48f",
+      "statement": "ACTION1_LOG_LEVEL is read directly from process.env by the logger at module import time, outside loadConfig(), so a log level changed after import does not take effect.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L175-L178",
+          "version": "repo-lines-v1:sha256:da2e627e85aa3578f19d309a33559e4011d3bd64abcd2e5617ae23dc632c827b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ0OTFmMzczNzlkOWVjYWM4NzY4MTVjM2MyODVmZTQyNGNiZDVlMThlNGZhM2ExZDlkNmIxZGUxZTllYmNlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAxOTk1ZjJhM2U0YTNhNzBmMmVjNmVlZWNmN2I4MTZiZDY5Mjc4ZDRlM2E2NzZhOWZmNDkxOTQ0MGJhYzcyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTgyMWU4OWVmNDYzZGNjODUwM2FhODIxMDRkMzU4M2U2ZDI3NjZlM2VmZDkwODU3MWE0MzNlZDU5YWMzMDA5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM0ZTA5MTkxYmU3NjE1YzcyMTI0NDJmMzVkNTk4MWJhYzgwZmU3OGU4ZDFiYWFjNWRiZDlkZjA1YWM4ZGJmNCJ9"
+        },
+        {
+          "resource": "repo://src/utils/logger.ts#L21-L21",
+          "version": "repo-lines-v1:sha256:24875a90d7e0034f6e43792daa10996d8261aed5c0b4e3c5b20b9f9318396339:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ4NzVhOTBkN2UwMDM0ZjZlNDM3OTJkYWExMDk5NmQ4MjYxYWVkNWMwYjRlM2M1YjIwYjlmOTMxODM5NjMzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ4NzVhOTBkN2UwMDM0ZjZlNDM3OTJkYWExMDk5NmQ4MjYxYWVkNWMwYjRlM2M1YjIwYjlmOTMxODM5NjMzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWEwMDgxZDc1MjI0NjEwOGNlNjU1ZmQ2MWYyZjQ5Mzc1NDUzZTVkNzNkOTc5OGVjYzIwNjNlMGQ5ZmYxN2UxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWM4NjEzMjIxNmYyOTZmNTZkODNiOTA2ODFlNTUyNDZjZmVjMDI0YzkxZTQ3ZTljMTUwZjAyOGVjMDU4NGZiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d138ff8b54748fa90d811ec9d622bec",
+      "statement": "TRUST_PROXY is parsed by parseTrustProxy into Express's trust-proxy setting (default false; true; loopback; an integer hop count; or a pass-through CIDR or IP list), and the source warns that trusting proxies on a non-exclusive ingress lets clients spoof req.ip.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L77-L99",
+          "version": "repo-lines-v1:sha256:b7bd36a16d28640ce35d39477a86bde7012ee6c0ee6883a23c3eae8a734794b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZGIzNmQwMmIwZGNmZTJkN2Q4NTY0ODNjYzIxZDJmMmRmMjZlMDE1NjU3NThmZmRmMTU2YzdiOGU2ODcyODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjNDIzYzBjNGNkMjM0YTJiMzM5MjhkMzY3YWEwZWZiNzZmZjEyYTY1ZTdiYWNkNzExYzQ5NjM2NmU2ZTk2MmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_169c59fb805f45ca9d1360110e6b86c3",
+      "statement": "ACTION1_TOOLSETS accepts all, read and curated as comma-separated values that are combined as an intersection, and the default is all tools.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L101-L110",
+          "version": "repo-lines-v1:sha256:63a10d64dba8351f3d64d5964476f6624b3a8a917adc4f1718198a462d63f4d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZGIzNmQwMmIwZGNmZTJkN2Q4NTY0ODNjYzIxZDJmMmRmMjZlMDE1NjU3NThmZmRmMTU2YzdiOGU2ODcyODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkOTZkZGQ2OTY1MmYyYzM2ZjI0ODAyMDdlYjNmZjM5YTEyNDZhMTFkMTFmYzZmMGFiNzFhMTQ4YjBiYjk2MjgifQ"
+        },
+        {
+          "resource": "repo://src/config.ts#L191-L199",
+          "version": "repo-lines-v1:sha256:b9edeeada9d52edb9351e45a5a79562a93a946f4b0939ddf2accf053dc1ead09:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRjYjk5ZDk3NzZmMTFjMmMzYTNlYWQxN2E1MzZjZWY3MDUxOGVlYTU1OTBjZjRjZmZhOTVmZjVkYmM2NDIzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ5ZWJiZjA4ZDhhY2NhY2VhYzcwZDU1NWEyNjgxNTg2ODE0YjBhNzgyYzkwZjUwYjRmNzMzZGQyMDE2ODE2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBhMzc5MmNmMjdmYjBjYTdjYTNlMjNmMjVjYmY2MzM5NzQ5ZDQxNjIyMGQxMjUyZjk1NGVjYmIzYjdiMDg5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVhZmFmN2FjMDIyZGU2M2UwZGIzNmJjYWY3YTllZmU0NGJmMmQ0ZTk0NTc1ZDc2MGM0ODAzODZhMTU5MjEyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe4e1749a32a464a966fad2b73d4837e",
+      "statement": "With ACTION1_KEYCHAIN=true on macOS, fillFromKeychain fills only the unset entries of KEYCHAIN_KEYS (ACTION1_BASE_URL, ACTION1_ORG_ID, ACTION1_CLIENT_ID, ACTION1_CLIENT_SECRET, MCP_HTTP_TOKEN) from the environment-first merge, so values set in the environment win over Keychain items.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L448-L479",
+          "version": "repo-lines-v1:sha256:e06732295c68782c23a02d715672ea9dc900b3ebba8b5a0fad5199cd045bb064:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMzkzNDdiZTgzNTVhZjMzMzQyNTVkOGUxYWExNjAyMWIwY2I4NzBlMTM1ZmEyMDc5NjA0MjgyZTMyYjlkMWUifQ"
+        },
+        {
+          "resource": "repo://src/keychain.ts#L6-L13",
+          "version": "repo-lines-v1:sha256:3d62015397423d3e96940bc8e833933c0039e1395b23af010af4592084738ff9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWMxYTI5YjUzMjY3YzZmOGYzMDY3NzI0MzU4MGVjOTZlZWJjYTc0OTgzN2FkMDI3NmJhYTMyZjJmNjExODU3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNkYzc2ZDEyZTUzMDRkMzA3OWVkYjVmODkwMDA3ZWEwNWYyMjZlNGQ5M2I2OTU2ODQ2MGNhZmFmODAwNzQ0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWI2ZTcxOTI5NGYyOTI4YzRmZjA3MzM3YjEyNDQ3NGRmNTQyMGI2MDJkOWUyNzZhZDBjMmViMjViODI0MzdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2FiNDAwOTc2YjFmODJkYTg4ODM2YmM1OWI0Njg2OGM0MjRjOWJjZTM3YjhlYzIyMmZjYWM0Zjc0NmFlYTRlOSJ9"
+        },
+        {
+          "resource": "repo://tests/unit/keychain.test.ts#L117-L126",
+          "version": "repo-lines-v1:sha256:2072dc1d5ce83b83b4f85715af5e03042007ec127239dad5865b7b9669e6c09b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNzBmOWJlNmYzNmVlZGY3MWZhNTdkNDA0NGM3MmU2MWFhYTdjMDlhMmRlNDY3NWMwMDU2OWU0ZmQzZDFlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhZWYyZWJiN2VhNTI4ZTk2MTRhYjZiN2Y5N2IxMzBiOWQ1YTVkNDNiNTQ4MzQ1MTE4OGFkNzQxMzhjZWQ0YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1NzRmZWUwMjliZDNhZGU1OWE1ZjA5YzI0YjFjMDJkMjQzMzEwNDk3YWE4YzA1NmJkNjhjMTVmZWFkNWVkYTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a112234e94b5492c9a1f95d6258f62d0",
+      "statement": "readKeychainItem runs /usr/bin/security find-generic-password with the env var name as service, the login user as account and -w, with a 10 s default timeout; exit status 44 means not found and is skipped, other failures or timeouts raise a KeychainError naming the key and status but never the child's output.",
+      "evidence": [
+        {
+          "resource": "repo://src/keychain.ts#L36-L76",
+          "version": "repo-lines-v1:sha256:d8ec3a8940da610df38bdf47cac6377d7e7e7035e6d369eb1a8a1c45e3b96dcf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MzBlNTU5YWY4MzYwNDFiYTRlODY4NTZhZGIyMDJiOTE2YzE1YTI5NTVhOTBiZWI0Njg1NzA4ZDA1ODZlNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2N2Y0NDU0YjNhODAzMDlmODc3ODkwNDFlMDFkODQyYWFmMGJkNGM4ZjBkMDU2MDdlYTM5NTEyOTdhYzUxOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://tests/unit/keychain.test.ts#L44-L76",
+          "version": "repo-lines-v1:sha256:4ea96efe43f1eee2a7cfe005becd04c179ea334b625eb9311d4a8ba88b1e8854:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNWIwYzM5MDNiMDY4MThkZTExZWFlNzBjZTU0ZmI0OTcxMTYxODdmYjYxNTUxYWRmZjVjMjQ5ZWY3YjJkYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxZmM0YTdjMmMzOWFkYTdlY2VjMTQ5YTUwYTg5MDEyODE1ZjE2NjY1YWU3NTdhODJmZjg1ZTIyOGQzNWVhNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzODAxMjQ3NDcxOTliYzM4MTZmNmFiZjlmNmEyNDUwMmJiMTA2NTMwMTYyM2Q4NGE0ZDcxYWI2NWE0ZGE3MDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d809e838a3743418f4cd6dac845ddbc",
+      "statement": "A failed Keychain lookup stops further lookups and is reported as one config issue, and ACTION1_KEYCHAIN on a non-darwin platform is reported as a configuration error instead of being silently ignored.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L454-L479",
+          "version": "repo-lines-v1:sha256:8118d488528098517e08b1e09b27c0b598fd1caede47eb33c81c4fbe86f23287:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMmYxMDg5YTMwZmU3Njg0NTZiYTlkNjdkY2NjMGRhNDVlOWUxNDMwZmE0NGQ2OGI4OWJlMWJkZDBhMWY4OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjY2OTdjOGE4YzFkMTYwN2I1MWE0NTU2NjM0OTIwM2ZjZTRmNWU0ZjQ5ODBlMmEyNGU3NDU0MjYyOWUzNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMzkzNDdiZTgzNTVhZjMzMzQyNTVkOGUxYWExNjAyMWIwY2I4NzBlMTM1ZmEyMDc5NjA0MjgyZTMyYjlkMWUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/keychain.test.ts#L151-L167",
+          "version": "repo-lines-v1:sha256:00083737491a21f56dec21c8331a6ac11c3d6481df1e6e73f332d92e9ec7d42a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMDNhYWE1MzcyMDdhNmVlN2JkNTE2ZTBhODU3ZWQ0Y2Q0YmZiNmIwZjMxNmEzMTE1MThjOWNhN2QwMmNmM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZTc2OTNkNDc1NjNkOTQ1ZjFjZTk0ZWY0MWI2N2M4YzQ2YjBhZTUwNDI5OGM4ZWI0NWQ4MDUwNTliOGZjNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e326b5e70f034576a43273d1cecb7a52",
+      "statement": "scripts/keychain-store.sh stores each credential as a Keychain generic-password item named after the env var, reads values with hidden prompts (read -rs), passes them to security -i through a pipe so they stay out of argv, and then verifies each item is present.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/keychain-store.sh#L49-L94",
+          "version": "repo-lines-v1:sha256:52bbf66071b4f3a10c1064be65c506ce9a91d089f3525aff79d36aa195e230a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZmE0NTkyMWU0MTFlOTQxY2UxM2E3OTVlNTFkY2EyNzViNTJiNzRhNjY0Y2U4NTEwMDU5MTdiNjE5ZTI2YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMTdmYTAwNmJhOTIwODUwMGIyOTMwY2U2OWNiZGU0MzZjNjQ3YWZhOTE3Y2I3Mzk2YTliYzkxMTFhNDZkZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxY2UxYWExMTY5NWQ5YjUxNTcwZGExNWYyMzlkNzBkMmY1Y2FkNThhNzg1MGQyYThkYTljZWQ1ODYxZDQ4MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNzBhZDJiYWU1MDZhZTA1ZDNmYTA1ZTliMGZkYzlhOTZiNzMwODBlM2QwNzk5ZTE3N2IwNDJlMTQyZDdhNmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f20d362a5e67473cb78f5c0914731790",
+      "statement": "The MCPB bundle maps only five env vars from wizard fields using the exact ${user_config.<field>} form: ACTION1_BASE_URL, ACTION1_ORG_ID, ACTION1_CLIENT_ID, ACTION1_CLIENT_SECRET and ACTION1_ALLOW_DESTRUCTIVE (the boolean allow_destructive checkbox); it does not map ACTION1_KEYCHAIN, account or enterprise switches, or HTTP settings.",
+      "evidence": [
+        {
+          "resource": "repo://mcpb/manifest.json#L27-L43",
+          "version": "repo-lines-v1:sha256:65ac5e36469c329c7d822e63627c983f41cc099e45dc02740609831579f57dac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MTAyZDBmNTA2NjlhZjk5NzEzYjQxMGU5MzUzY2IzYmVlMzUxZmY1NzY5NWNmZDg2MWQxN2Y2OWY1MGIwNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlOGU5NGFlMGMxMjk1NTY1MTVkMzI0NjdhMzEzYzRjMWRiMWQzZDk0ZjZkMDZlMWM0MmE1ZThlMmY0Yjc1ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNWM1YzA0MTEzMThiODNhM2RjODgzNDBjNzkwMjE4YTMxZTA5MWU0NzUwMzFiM2QwMWMyYjc5N2MxZTY5ZDQifQ"
+        },
+        {
+          "resource": "repo://mcpb/manifest.json#L49-L85",
+          "version": "repo-lines-v1:sha256:f8211482c3d19b5caaa892fd0ce294eec879279975c144ed38a4088889f19d73:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNGE4OTYyOWI3NDIzZTA3NTMxNmI2OTE1ZWU0YWJkMjY3YzU5ODYzZjNiMzMwNjFiNTQzMThhODA5Y2Y1ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzZDE5MzFkMWRhZmQxNjRmYTEzZDBkNmIyOTU1NGY4ODkyODc2MWU0YjEzODNmZWRiOTAzOThlNzFiYzQ3ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNzc2M2Q3YThjMThmNDdjZTFlN2FlZjZjM2ZhYzdlMzU5OWY4ZDgxNTlmMmNiN2U2ZWE0ZDY3NWI2YzJhODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a02e1a22c9c470f8114923080e2f3ae",
+      "statement": "The MCPB manifest declares the client ID and secret as sensitive user_config fields, and tests enforce that every mcp_config env key is a known env var, that each mapping is a defined user_config reference, that every user_config field is used, and that ACTION1_ALLOW_/ACTION1_REDACT_ flag fields are booleans.",
+      "evidence": [
+        {
+          "resource": "repo://mcpb/manifest.json#L64-L84",
+          "version": "repo-lines-v1:sha256:c018a358ef0d7700676d0c93c8c8918f36cf8076a4dbef4e7cf7e632e21f3f22:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMjI1NzM3ZDNhN2RjYjNjYzM3Y2I1ODdjZDI2ZDllMTEyMGI2M2I2MWFiZDY5NmNjYTU3MmFmZmMzMjI3NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NzhmZWU3Y2ZlZmU0MTMxZDJmNTYxNTBiODY4NjIwMDg4YTU5YzcwOTUwM2Q5YTFhZDA3MDYwMDVhZjcwZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MDUxZjM3ZTA3ZDRjYjE4Y2FjZTcwN2UwM2ZlMTA0OTYxYzcxYWFlNTYwZWQ5MWRjMWMxZmFkZTEzYzg4NDMifQ"
+        },
+        {
+          "resource": "repo://tests/unit/mcpbManifest.test.ts#L27-L87",
+          "version": "repo-lines-v1:sha256:4d8292145f53a6ca1becf252b60f7c9630effeea1fa505f5458fdc9e3e084e95:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMmI2NmFiNjdlMGM5YWI5ZjUxZTRmMDgxYWMwZTBjYTI5MTU5ODlhNjE3NmU1YTY5NjZmZmYwOGMzYjQzYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNDYzYWJjNGQ3ZDZiMzYzMGEwNjgwOTQ2MmUwZWYxYjEyMDFjYzBmOTg4NzFiZWJkOTE4YTUyNGE2MmI5NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNTgyMTQxNmU5YmJjZDAwZGJlNTRlNzcyOTQxYzZmMGNlOWU2ZjYxNjM0YmU4MWMzNTg0ZWI0OTYzODkzZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_afb98e522ae9498cb65498966683a357",
+      "statement": "Tests hold .env.example to the schema's key set (ENV_VARS) except the macOS-only ACTION1_KEYCHAIN, and the README configuration table is held to the same key set.",
+      "evidence": [
+        {
+          "resource": "repo://.env.example#L1-L122",
+          "version": "repo-lines-v1:sha256:b738db042395cb94c6e0931d76d9cfb0d90a82fbf01b51efd47b8d35ba04fcc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMTRiNTE3NWFkYzcxZDA1YzA1ZGI1YTUzMjNmZWYxOGJkMTFmNzE0MzE1MGU2NDhjMTE3YTU5MDQ3ZDFmNTAzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhZWY1NWUxOGMxNGFhYzg0ZmZmY2Q3YzY4M2IxYTJjNWVjMzMzNzkxZTJiMGZjNDM2YzdjOWRmZDk4YzgwM2YwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://tests/unit/configEnv.test.ts#L60-L70",
+          "version": "repo-lines-v1:sha256:9ba853e935d1cc96b89cf650d9f211966fb7dc175472dd9be5f87033b4858f9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZjQwNzA2ZGVjNTQ1ZWJiODFkZTdhMWM1MWY5NTFlOTRiNWFhOTJlMzIwZGU0ODRlMjExYmU4NjExNThiOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0NzE3ODMwNjAyZDdjMzJlZThiZjRhMDRjMmFkYjFmNGJmYWEwNjBjZjJlMTZjNmVmYWIxMTkzMDljYjU1MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YjlhMzU4YjIwNWNiODkwMTcyYzYwZDliMTdlOTFhMDU0NjRhZGIyNDgwMGQzZGU5NmExMWI0YTQzNzM3OTgifQ"
+        },
+        {
+          "resource": "repo://tests/unit/mcpbManifest.test.ts#L89-L98",
+          "version": "repo-lines-v1:sha256:68da19f4007a89bfe4c203713db3451ddff4e1b74d757d12a768ac6c8d28d44f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwOWVhMGNiZDcxNjJkZjIyN2Q4ZTg2Yzg4OTAyNDljZTMwZjMyMjU1ZGY5MWZkNmQzNTIyYWM3NWVkZDcyNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViZGE1MGE4YmQ3N2NiMmFhZjM4YjI4ZDg1Y2YxNmVhMzYxMzk3YmU3ODkxZjNmNjRhZjAxZTJmOWFmYjQxNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83b7e542e1ee41a9934c66efd06cc968",
+      "statement": "CLAUDE.md is the agent setup path for the Claude Desktop bundle: it requires the client ID and secret to be entered only in the install wizard, never in chat or read from a file, and forbids creating or modifying a .env file in the repository.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L184-L190",
+          "version": "repo-lines-v1:sha256:b8e1cddaae8c5bf8a058ec67d93248e8c3b3014442b6ed379c180d2e4be4ad55:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYxNDJhY2I1MDU5ZmMwZjRkYzEyOGUwM2RiMGQwNzc3ZmM4ZjQ1ODhhZjA0ODIzZTgzNjFjZjY2ZmNhZTUxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg3ZmFjYjEyY2E3NDk2NTgyMGUyZTdmNjMwOGYzZTkwZTk5Zjc2OTU2OGMxYzA3Yzk0NzJkMTg2MTY5ZmMxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkwY2Y4NjJkMzQwMmMzYmRjNjg3YWM0YzkyZGM0YjRlZWJjOWE4M2M2ODViZjZkY2I4NmUxMzZmYzZiOTMxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFiZTk5NmYzMzE0ODY5MmViYzI5YmY2ZjBhMmJhN2JhNTkyZjljZWViZDE5M2EwZmRmZGNmMGJlMDBjZGMwNiJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L92-L99",
+          "version": "repo-lines-v1:sha256:7582ec0ac442624095bd5b11afab548d7386ae82aa0d03368827951a8158969f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYyOWIwNGEzM2VkMTlhMzQ1NDEwZGM0YTdhOTM0ZjUzMTIxNjc2ODEyNzUwODg5ZmQxYmM3YTUxNWMxYmE1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU2NTdjZjY1MmYxNmM5Yjc3YmE1YTAxYzU4ZWE4YjU0NmI4ZDZmYmRmMGEzNjAxYmNjZTVkNmNlMGJhODQwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZlZTUwY2YyMDgxM2JlZGQ3MTUxMjkwNjhiNzFhZWU3NjM0ZDExZWRlNGRhZTgxM2E3ZjA0ZDc2Y2FmNWRiNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_86e5e612c97e4845ad7d61ca585e6445",
+      "statement": "CLAUDE.md forbids writing credentials to any repository file or committing them, and for hosts other than Claude Desktop it directs the user to store credentials with scripts/keychain-store.sh in their own terminal and set ACTION1_KEYCHAIN=true in the host configuration.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L115-L121",
+          "version": "repo-lines-v1:sha256:5a3f81e2a6480f2068a9527ceed535caec23bd94d009bdd51a269c1c67f7fa70:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQxNWEwY2Q1NmUyZDI0OTRjN2M4NWZiY2QyZjM5YzBiZjdjYWY0ODNjZDM4NDhlYzRjZjk3NjdmMWUzNzI5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY2YjcwNzY2NGU2ODEwZDYwNmUxMjM1MTIzM2Q2Yzg2OWNmNWU3YmQ4YzhjYzQ2YTczNzhmMDc4NzhmZmI4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJkZWY3NWNmNzM1Mzg3NjIzMWU3YTJiNzJjY2VkODhhODUwMDA4NGRjN2UwZTljMzQ3ZjZjY2U5MDZkNDU5OCJ9"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L197-L203",
+          "version": "repo-lines-v1:sha256:961947db6108a3d6e9c187087ea70f87b645fd4dc408d63de36c4a294499c081:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE0ZWE3MmMxZDg3ZTE1YWI4YTRiZGM1OGEwOTM3ZDkxNzkyMjE1NjEzMTYwYzQyNDkyZjgxNjM4ZDhjNzBjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1MGVkNDQyNmMxM2Y0MmY0ZWRjNWQ0MjU3ZjY5YjAzMWVhMDNmMGY0YzU3MzQ4NDYyOTQ0MjMxZDU3YmVlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY5MWEzOWZjZWQ5Mjg1ODhhYzM2Nzk3NjkxZmJkYjgxOTA2MWQ3ZGY2MDRmYzA1Mjk2NmQ4NTg5Y2E1ZmJmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_59895a183e6e40a6834ed1b68096b388",
+      "statement": "Project policy keeps secrets out of .env files: laptops keep credentials in the macOS Keychain, servers use a root-owned environment file outside the checkout, and .env is git-ignored as a safety net.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L1-L10",
+          "version": "repo-lines-v1:sha256:fd5a5ad0c0d98a0d182d57bbcbcb665d1c5c16191d5828a547b30630f76aa97c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNTY5NTJiMGZiMTNiZjhmOWI2YzEzYTZkNGMzNGEwNzViYWMzYWY0NDc2MzZhMWRmNDMzNWQ3NTc2ZTJmOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMWQyZTMxODA3NmZjOWEwYzBlMjc2NmE3NmE0MTBiNGFmMDBhYTZhZGE2M2MxOWM5ZDI2NjA3NWUzNTMzMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNGNkNDA5YjE2YzBlZTQ3OGE1ZTA0ZTU2NzRmNDkxMzg2NjE3ODQwNmE3ZTIxYjY0YmI4Yzg5OGExMmY3NzAifQ"
+        },
+        {
+          "resource": "repo://docs/SECURITY.md#L328-L334",
+          "version": "repo-lines-v1:sha256:6bb8b05e7318501ec67dfcc606ca9fdd6a3087ae0ae29e4b605b2c3fd14bdeb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1NjJjNzJjNzFjNTJiNDEwNzljMmIxYjQ0OTI2ZTgzYjFmZDYyZTJlMTQyYjIzOTQ2MWUxNDBkZWE1MmQ4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM2NTJhYzcxNWE2MGUzMDE2MDY0YzBkYjBmYzJjNzYyMjNhNWViMGQzMDU3NDI1MTM4NWQ5ZGVhYjU0ZjdjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJhMTE5ZDI0NzExMmY1YjEyNjNhNWMwMWY2MGFjYjUxZjVjNzRjODk2ZTQ1MmQ4MmZlOWUyNWI2NWViYmYzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE5NmMwZWJmMDQ1NjU5OTE1Yjc4Y2JjOTJkNGRiNmU2MTdiYzA1Y2Q5MzM2ODViYWU5N2ZlZTc5ODE1ODFlMCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-30T08:07:29.008Z"
+  }
+}
