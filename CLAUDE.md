@@ -266,7 +266,9 @@ regenerates the wiki.
   plain `bun install` can leave a stale nested copy under
   `node_modules/@anthropic-ai/mcpb/node_modules/`.
 - `tests/unit/keychainStore.test.ts` drives `scripts/keychain-store.sh`
-  with `/usr/bin/expect`, because `read -rs` flushes piped input.
+  in a pty with `/usr/bin/expect`, answering each prompt only after it
+  appears. The script refuses input that is not a terminal, and `read -rs`
+  throws away pty input typed before the prompt.
   `security -i` exits 0 even when a command fails, so the script checks
   every item afterwards.
 - `ACTION1_KEYCHAIN` stays out of `.env.example`: it is macOS only and a
