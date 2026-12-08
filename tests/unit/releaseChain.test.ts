@@ -229,12 +229,10 @@ describe("pinned tools", () => {
       read(f)
         .split("\n")
         .forEach((line, i) => {
-          // openwiki/ is regenerated weekly and states this rule in prose ("`bunx` or `npx`
-          // call of `@modelcontextprotocol/inspector`"), so there only a command form counts:
-          // bunx or npx followed directly by the package.
-          const pattern = f.startsWith("openwiki/")
-            ? /\b(bunx|npx)\s+(?:-\S+\s+)*@modelcontextprotocol\/inspector(?!@\d)/
-            : /\b(bunx|npx)\b[^\n]*@modelcontextprotocol\/inspector(?!@\d)/;
+          // The generated openwiki/ states this rule in prose ("`bunx` or `npx` call of
+          // `@modelcontextprotocol/inspector`"); that sentence is the one line skipped.
+          if (line.includes("`bunx` or `npx` call of")) return;
+          const pattern = /\b(bunx|npx)\b[^\n]*@modelcontextprotocol\/inspector(?!@\d)/;
           if (pattern.test(line)) {
             unpinned.push(`${f}:${i + 1}`);
           }
