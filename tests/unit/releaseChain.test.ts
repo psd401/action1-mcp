@@ -220,6 +220,8 @@ describe("docs/maintainers/repo-settings.md", () => {
 const trackedText = () =>
   execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
     .split("\n")
+    // openwiki/ is regenerated weekly and quotes these rules in prose; it is not a call site.
+    .filter((f) => !f.startsWith("openwiki/"))
     .filter((f) => /\.(md|sh|json|mjs|ts|ya?ml)$/.test(f));
 
 describe("pinned tools", () => {
