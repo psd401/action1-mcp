@@ -27,6 +27,11 @@ with bun and publishes nothing.
   packages.
 - **Overrides** for `tmp`, `node-forge` and `zod` patch high advisories
   in the dependencies of the MCPB CLI (`@anthropic-ai/mcpb`).
+- **Override** for `cross-spawn` (7.1.1 or later) patches one critical and
+  two high advisories published 2026-12-01 to 2026-12-04
+  (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). It
+  comes in through dev dependencies only (`@modelcontextprotocol/client`,
+  `eslint`).
 - Docs install from a clone of `psd401/action1-mcp` (the MCPB bundle
   built locally, or `node dist/index.js` for other hosts) instead of the
   npm package, upstream's GitHub Releases or the MCP Registry.

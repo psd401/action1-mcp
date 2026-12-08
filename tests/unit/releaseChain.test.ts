@@ -220,8 +220,6 @@ describe("docs/maintainers/repo-settings.md", () => {
 const trackedText = () =>
   execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
     .split("\n")
-    // openwiki/ is regenerated weekly and quotes these rules in prose; it is not a call site.
-    .filter((f) => !f.startsWith("openwiki/"))
     .filter((f) => /\.(md|sh|json|mjs|ts|ya?ml)$/.test(f));
 
 describe("pinned tools", () => {
@@ -231,7 +229,13 @@ describe("pinned tools", () => {
       read(f)
         .split("\n")
         .forEach((line, i) => {
-          if (/\b(bunx|npx)\b[^\n]*@modelcontextprotocol\/inspector(?!@\d)/.test(line)) {
+          // openwiki/ is regenerated weekly and states this rule in prose ("`bunx` or `npx`
+          // call of `@modelcontextprotocol/inspector`"), so there only a command form counts:
+          // bunx or npx followed directly by the package.
+          const pattern = f.startsWith("openwiki/")
+            ? /\b(bunx|npx)\s+(?:-\S+\s+)*@modelcontextprotocol\/inspector(?!@\d)/
+            : /\b(bunx|npx)\b[^\n]*@modelcontextprotocol\/inspector(?!@\d)/;
+          if (pattern.test(line)) {
             unpinned.push(`${f}:${i + 1}`);
           }
         });
