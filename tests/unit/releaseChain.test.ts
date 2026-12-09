@@ -229,7 +229,12 @@ describe("pinned tools", () => {
       read(f)
         .split("\n")
         .forEach((line, i) => {
-          if (/\b(bunx|npx)\b[^\n]*@modelcontextprotocol\/inspector(?!@\d)/.test(line)) {
+          // The generated openwiki/ states this rule in prose ("`bunx` or `npx` call of
+          // `@modelcontextprotocol/inspector`"). Only that phrase is removed before the
+          // check, so a real unpinned call elsewhere on the same line still fails.
+          const scanned = line.replaceAll("`bunx` or `npx` call of", "");
+          const pattern = /\b(bunx|npx)\b[^\n]*@modelcontextprotocol\/inspector(?!@\d)/;
+          if (pattern.test(scanned)) {
             unpinned.push(`${f}:${i + 1}`);
           }
         });
