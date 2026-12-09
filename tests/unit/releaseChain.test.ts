@@ -230,10 +230,11 @@ describe("pinned tools", () => {
         .split("\n")
         .forEach((line, i) => {
           // The generated openwiki/ states this rule in prose ("`bunx` or `npx` call of
-          // `@modelcontextprotocol/inspector`"); that sentence is the one line skipped.
-          if (line.includes("`bunx` or `npx` call of")) return;
+          // `@modelcontextprotocol/inspector`"). Only that phrase is removed before the
+          // check, so a real unpinned call elsewhere on the same line still fails.
+          const scanned = line.replaceAll("`bunx` or `npx` call of", "");
           const pattern = /\b(bunx|npx)\b[^\n]*@modelcontextprotocol\/inspector(?!@\d)/;
-          if (pattern.test(line)) {
+          if (pattern.test(scanned)) {
             unpinned.push(`${f}:${i + 1}`);
           }
         });
