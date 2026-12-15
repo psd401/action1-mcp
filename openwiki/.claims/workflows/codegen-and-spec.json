@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:40f51fbaa5b407fa93fb9cbd06f947a790a472ae68d6faf548d5eaacc41ffedb",
+  "claims": [
+    {
+      "id": "claim_170e632ef776488598f046eda432cca0",
+      "statement": "The spec-drift workflow runs on a weekly schedule (cron \"17 6 * * 1\", Mondays 06:17 UTC) and on manual workflow_dispatch, has only contents: read permission, and runs node scripts/fetch-spec.mjs --check; it never refreshes the pinned spec.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/spec-drift.yml",
+          "version": "repo-file-v1:sha256:91f5d90a7282793a494b9469fa0b3f4aeaa1b3e63a9446a5aaa5920f7e9f96f6"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7228f6d1fa84bc295d48103e267579e",
+      "statement": "scripts/fetch-spec.mjs --check exits 0 when the live Action1 spec hash equals the pinned SHA, exits 1 with an added/removed/changed operations and schemas summary on drift, and exits 2 when the Swagger UI page or bundle cannot be fetched or parsed; it also reports each known-undocumented endpoint as documented or still undocumented.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/fetch-spec.mjs",
+          "version": "repo-file-v1:sha256:2cb366d2f98b92c0b6751fe78356d35553d2fd06fab345840f0888bb8b06cdd3"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ae34f8df29f46989b909d0f84a49802",
+      "statement": "scripts/fetch-spec.mjs --fetch writes the live spec to a candidate file (default src/codegen/spec/openapi.candidate.json) and never modifies the pinned openapi.json or openapi.sha256.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/fetch-spec.mjs",
+          "version": "repo-file-v1:sha256:2cb366d2f98b92c0b6751fe78356d35553d2fd06fab345840f0888bb8b06cdd3"
+        },
+        {
+          "resource": "repo://src/codegen/spec/SOURCE.md",
+          "version": "repo-file-v1:sha256:f222188b967c3ea9faa074db07bae805a1adcca63ea780a11edf6015130b6f8e"
+        }
+      ]
+    },
+    {
+      "id": "claim_3aa6bc0cddb642ff8195e79f3e701a1c",
+      "statement": "The pinned spec is verified by SHA before generation: the codegen's checkSha compares src/codegen/spec/openapi.sha256 with the SHA-256 of openapi.json and throws on mismatch, instructing maintainers to update the pin explicitly and not auto-update it.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://src/codegen/spec/openapi.sha256",
+          "version": "repo-file-v1:sha256:bcd68a500412117dc06e431a7d5b82186620d2f5257071f3cb1363199d584235"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7414f22bc9b445a917f33802c8f3285",
+      "statement": "The spec SHA is embedded in the header of both generated outputs, and tests/unit/specSha.test.ts asserts that the pin matches openapi.json, that generated src/tools/generated/index.ts contains the pinned SHA, and that SOURCE.md states the pinned SHA and the path and operation counts of the file.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/spec/SOURCE.md",
+          "version": "repo-file-v1:sha256:f222188b967c3ea9faa074db07bae805a1adcca63ea780a11edf6015130b6f8e"
+        },
+        {
+          "resource": "repo://tests/unit/specSha.test.ts",
+          "version": "repo-file-v1:sha256:e68828966e0cdd56205c1661541de2ced0a8b188310c2c94e8ddb67690778802"
+        }
+      ]
+    },
+    {
+      "id": "claim_98b7223bc5b7420e898a0e3373dde3f2",
+      "statement": "The codegen-roundtrip CI job re-runs bun run codegen and fails when git status reports any change or untracked file under src/tools/generated/, src/codegen/spec/ or src/spec/, so spec, SHA and generated files must be committed together.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L198-L220",
+          "version": "repo-lines-v1:sha256:2585b5443df53b6d33754cc00e636cfd9816e7ea62859967219c9bd25bafd9b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwN2FjMDBhYjYwMTY5ZWFhYzJmMjhiMzM4NmNlODU5YmFhNWQ5NWRiYjYyNGNhODdkOTQ4NDc2N2I1YTkxNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZTQwNWRlMDA3ZWVmNDk0YzViOWE4ZGNkNjgyMDk4ZWVhNjk5YzliMmI1ZGVmNTg1MTI0NjQ3MDBmYTFkYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZGQ2MDMwOTYxYzY2ZWRhNmQ0NjE5MzJiOGFmNjEyNTZhZTI4M2ViNDNlZjZiOTkyZDQ1YWY4NDc5MmEwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhY2RlZDk1MzJhMzZhOWE4MWZhNTg0ZjBhNDY3ODBhZmMzZGJhNWU4YWYzNDMwODQyZWRmMDgxMWI3OGZjZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48e7c1cc8a2f4649a129271c1629f9c1",
+      "statement": "The generator computes all output in memory before writing: it aborts with nothing written when the spec SHA mismatches, when an override key is not a matching operationId (NAME_OVERRIDES, OPERATION_DESCRIPTION_HINTS) or a READISH key is not a POST, when a name cannot be fitted to the 64-character limit, when two emitted tools share a name, or when a specContract path does not resolve.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/curated-overrides.ts",
+          "version": "repo-file-v1:sha256:b3f77ac386f132df602377e5876c2be519068dfd05975ffbf7dd162ea9ef2643"
+        },
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://src/constants.ts",
+          "version": "repo-file-v1:sha256:47da70192fc4414e03ee4dde16b1617dca2f05bbae4587c8638b9b88e2b11812"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb973743c7174ac089d8c412e8eb09df",
+      "statement": "A generated operation whose default name collides with a curated tool is skipped rather than aborting the run; skipped operations are listed in GENERATED_SKIPPED_OPERATIONS and the curated tool keeps the name.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://src/tools/generated/index.ts",
+          "version": "repo-file-v1:sha256:3e5a850f8579705444ae2242c3db7f6c4b30324501386c5a17d8c1a75eaeca7b"
+        }
+      ]
+    },
+    {
+      "id": "claim_1301b2f8848e46b98a76413ac9bcd89c",
+      "statement": "src/tools/generated/index.ts is generator output with a do-not-edit header and exports GENERATED_TOOL_MANIFEST and GENERATED_SKIPPED_OPERATIONS; src/tools/generated/runtime.ts is hand-written, is not generated, and is never written by bun run codegen.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://src/tools/generated/index.ts",
+          "version": "repo-file-v1:sha256:3e5a850f8579705444ae2242c3db7f6c4b30324501386c5a17d8c1a75eaeca7b"
+        },
+        {
+          "resource": "repo://src/tools/generated/runtime.ts",
+          "version": "repo-file-v1:sha256:58b125ba66635af477f20bd55bbcbf823fa4db5a44d36e90172e81b8dfa9640c"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9ba0a2c09b84a129dc843500b2029c6",
+      "statement": "The generator writes src/spec/generated.ts with SPEC_ENUMS and SPEC_FIELDS, the enum values and property names the curated readers use, resolved from the paths in specContract.ts; src/spec/entities.ts records every field and enum it reads in SPEC_USAGE, and specContract.test.ts checks each entry against components.schemas.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/specContract.ts",
+          "version": "repo-file-v1:sha256:e0c825ae486d8b8ff33ca94012ad8e2157ae2542dac943ce6a7d9bc9488e6c20"
+        },
+        {
+          "resource": "repo://src/spec/entities.ts",
+          "version": "repo-file-v1:sha256:af664a007be29c56b3f14a2013c7bb3c1ae06c93d221c6c0c5142b74c28f00cb"
+        },
+        {
+          "resource": "repo://tests/unit/specContract.test.ts",
+          "version": "repo-file-v1:sha256:6b2542b19ec3fb3dbecd4337bdcc7fee5b879062726342795a2382f535503377"
+        }
+      ]
+    },
+    {
+      "id": "claim_39705bc1919d45479a69482482f14867",
+      "statement": "Only GET and HEAD operations are read-only; every other mutating method is emitted as a destructive tool, and classification never consults the operation title; the only exception is the reviewed READISH_OPERATION_IDS allowlist of POST operations, which is empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/curated-overrides.ts",
+          "version": "repo-file-v1:sha256:b3f77ac386f132df602377e5876c2be519068dfd05975ffbf7dd162ea9ef2643"
+        },
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://tests/unit/codegenGenerator.test.ts",
+          "version": "repo-file-v1:sha256:55796e4c3bd1ffbcf62a30de9b010a5c25db3f1e8c09c8bfd30a152820d21514"
+        }
+      ]
+    },
+    {
+      "id": "claim_9af92f6b9502402fa94a445d0767fec2",
+      "statement": "Operations in SKIP_OPERATION_IDS (oauth2_token and endpoints_groups_groupId_contents_post) are not emitted and are absent from both generated manifests.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/curated-overrides.ts",
+          "version": "repo-file-v1:sha256:b3f77ac386f132df602377e5876c2be519068dfd05975ffbf7dd162ea9ef2643"
+        },
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://tests/integration/generatedTools.test.ts",
+          "version": "repo-file-v1:sha256:c43ce0a209b67f48d6c62c351af9f5a69877b53bd0ce657c3623556a661a70c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca6d39c42c534919a77999a7884ed91b",
+      "statement": "Generated mutating tools declare confirm (literal YES) and dry_run inputs and destructiveHint true; the integration guard sweep confirms that calling every destructive generated tool without dry_run=false returns a preview and that dry_run=false is refused without ACTION1_ALLOW_DESTRUCTIVE, with no network call in either case.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://tests/integration/generatedTools.test.ts",
+          "version": "repo-file-v1:sha256:c43ce0a209b67f48d6c62c351af9f5a69877b53bd0ce657c3623556a661a70c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_6828889ad27842e0bcef99392a0f5729",
+      "statement": "Operations whose request body is not JSON or that require request headers are still emitted, so tools/list stays complete, but their handler returns an error explaining the server cannot send that request, and the description is prefixed with 'Not supported by this server'.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://tests/unit/codegenGenerator.test.ts",
+          "version": "repo-file-v1:sha256:55796e4c3bd1ffbcf62a30de9b010a5c25db3f1e8c09c8bfd30a152820d21514"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ff71da8574649ce885e2997a1be8051",
+      "statement": "Tool names are verb-first action1_<verb>_<resource> derived from method and path by a three-pass resolver (parent qualifier, then HTTP-method suffix), with NAME_OVERRIDES replacing the heuristic name for specific operationIds.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/curated-overrides.ts",
+          "version": "repo-file-v1:sha256:b3f77ac386f132df602377e5876c2be519068dfd05975ffbf7dd162ea9ef2643"
+        },
+        {
+          "resource": "repo://src/codegen/naming.ts",
+          "version": "repo-file-v1:sha256:6a6f31374e4ac7edc836e53c44f0bd73259d457d5e53c9234a45db2b65420ef0"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f9d4439effc4e578c28e6ca6fde2faf",
+      "statement": "Curated tool names are discovered by scanning every .ts file under src/tools/ except generated/ for literal registerTool and name: \"action1_…\" patterns, and tests/integration/generatedTools.test.ts checks that this scan equals the curated tools the real server registers.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://src/codegen/naming.ts",
+          "version": "repo-file-v1:sha256:6a6f31374e4ac7edc836e53c44f0bd73259d457d5e53c9234a45db2b65420ef0"
+        },
+        {
+          "resource": "repo://tests/integration/generatedTools.test.ts",
+          "version": "repo-file-v1:sha256:c43ce0a209b67f48d6c62c351af9f5a69877b53bd0ce657c3623556a661a70c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_3abfe521188b41db9c4c0461e30e3d72",
+      "statement": "Request bodies and parameters are translated to permissive Zod (loose objects, nesting capped at MAX_BODY_DEPTH=2, PATCH bodies without top-level required, placeholder enums as free strings), and output schemas only declare optional top-level property names typed z.unknown(), so spec inaccuracies cannot reject real responses.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/outputSchema.ts",
+          "version": "repo-file-v1:sha256:db344aec842d656e116766dcc096b178e703ffdf8b65d36c80b14bcebb9111a7"
+        },
+        {
+          "resource": "repo://src/codegen/zodEmit.ts",
+          "version": "repo-file-v1:sha256:c86ef1cbb152d375d87ed99734bb87174d410dc49241dde37779db65da48ddcd"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d50665130ab49d49e26e26d341b0657",
+      "statement": "The generated output shape is chosen from the 200 or 201 response: non-JSON responses become single or ok_status shapes, paginated list responses become cursor lists, and the paging inputs auto_paginate and cursor are emitted only when the operation has both limit and from and the response is not single-object or ok-status.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://src/codegen/outputSchema.ts",
+          "version": "repo-file-v1:sha256:db344aec842d656e116766dcc096b178e703ffdf8b65d36c80b14bcebb9111a7"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc17688d950e42188e350a20ccd819a1",
+      "statement": "Curated tools that call Action1 paths absent from the pinned spec must be listed in src/codegen/spec/known-undocumented-endpoints.json, and the fetch check reports each listed endpoint's documentation status.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/fetch-spec.mjs",
+          "version": "repo-file-v1:sha256:2cb366d2f98b92c0b6751fe78356d35553d2fd06fab345840f0888bb8b06cdd3"
+        },
+        {
+          "resource": "repo://src/codegen/spec/known-undocumented-endpoints.json",
+          "version": "repo-file-v1:sha256:0f011b61c6b1396b0f54aa696c990f4d6c6b0a85ff7532e893a5710c52f22fa0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c2b7dd99347423ea0a49fc32629f302",
+      "statement": "The refresh procedure is: fetch the candidate, move it over openapi.json, write the SHA with no trailing newline, run bun run codegen, run the full test suite, update SOURCE.md, regenerate derived docs, and commit spec, SHA and generated files together.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        },
+        {
+          "resource": "repo://src/codegen/spec/SOURCE.md",
+          "version": "repo-file-v1:sha256:f222188b967c3ea9faa074db07bae805a1adcca63ea780a11edf6015130b6f8e"
+        }
+      ]
+    },
+    {
+      "id": "claim_84109c7212d74e41ac35be04be5365bc",
+      "statement": "A spec refresh ripples beyond the generated tools: security tests read openapi.json directly (PII keys and account-path checks), and the tools/list baseline guard fails on removed or renamed tools and new required inputs while allowing additions.",
+      "evidence": [
+        {
+          "resource": "repo://tests/integration/toolsListBaseline.test.ts",
+          "version": "repo-file-v1:sha256:51fb4ac17704fb67fead9ef4e1f4f732ae9783c7e664d245d422552dd0e08992"
+        },
+        {
+          "resource": "repo://tests/security/orgAllowlist.test.ts",
+          "version": "repo-file-v1:sha256:2b0c79ee7ce74b5851008ea240854bdcd3521c16ce400fb53a42bc2397f47c9b"
+        },
+        {
+          "resource": "repo://tests/security/pii.test.ts",
+          "version": "repo-file-v1:sha256:b8b6f68302703d0cc1879772072a848879cb2d62cd8ace3a5d4427e6d35a0d15"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd1a01a5bab64b9a96271a0f01b4c3e0",
+      "statement": "The toolset registry removes generated tool names from the curated toolset, and the raw API tool builds its org-path check from GENERATED_TOOL_MANIFEST plus GENERATED_SKIPPED_OPERATIONS.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/raw.ts",
+          "version": "repo-file-v1:sha256:74529d28a71adcf1eceaf7739b65e20bc4058e50b0554cda8e0fdf14dc96e7ec"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        }
+      ]
+    },
+    {
+      "id": "claim_f266ee27fb274573a21acb8ca66984f3",
+      "statement": "The codegen directory is excluded from the published package by the '!dist/codegen' entry in package.json files, and the vendored spec is Action1's work that is not covered by the project's MIT licence.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        },
+        {
+          "resource": "repo://src/codegen/spec/SOURCE.md",
+          "version": "repo-file-v1:sha256:f222188b967c3ea9faa074db07bae805a1adcca63ea780a11edf6015130b6f8e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-15T00:25:14.572Z"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e26fecce7e37aa9de5904ff264d19131ca799f2877e86545b9a34d644a5a82eb",
+  "claims": [
+    {
+      "id": "claim_51654fc55a514389b7f7094135e652c0",
+      "statement": "decideDestructive returns a dry_run decision whenever dry_run is true or omitted, before reading any execution switch; only a call that asks to execute reads the flags, and then checks ACTION1_ALLOW_DESTRUCTIVE, then the account-operation opt-in ACTION1_ALLOW_ACCOUNT_OPS for account operations, then per-call confirm:\"YES\" unless ACTION1_DESTRUCTIVE_AUTO_CONFIRM is on.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L120-L150",
+          "version": "repo-lines-v1:sha256:cec4b174a9db14d29bdb8cf75950013a5c86fe173a5a400bc24d20acef863965:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MWYzMDY0NjE0NjUxYWU1NjlmMGQzMDhiOTczYjc5NGQ5ZDYwMTlmMjlmMDM5MzZlMzg4YjU0OTFiNDk0NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMTU2YTFhMTFhZTNkYjlkZDNjMzhjNDhiNjIwMTZlN2RkNzUzY2QzNzhmMTNkOTBmYWVlYWMyYmMxYjk1MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYmNjZTg2Yjc4ZmJmNDA0YzYwYWQ3YmQ0NTg4YWMyNGNiYjJjMjQxODMxNGRlZTM1OTNkNmVlN2QwZTdkNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3Nzk2ZmM0YmNhODgyZjY5NmVlNDFjNTljY2Y4ZWU2ODQ3NWFlMDQzNGNlZGEzOGM3YzczNDNkZmQ0NTIyZmIifQ"
+        },
+        {
+          "resource": "repo://tests/security/destructiveGuard.matrix.test.ts",
+          "version": "repo-file-v1:sha256:0fc1b056386a3922c917e9707a8e7716f6e236c451a454d54ca29e5100533ea7"
+        }
+      ]
+    },
+    {
+      "id": "claim_780ea6a0ee64493aa7ee35bcd2f4f1ea",
+      "statement": "The guard reads its switches only through loadConfig(), never process.env, and the boolean flags accept true/1/yes or false/0/no case-insensitively with whitespace trimmed; any other value aborts startup.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L22-L37",
+          "version": "repo-lines-v1:sha256:fb4ff4d096c9a7d540340f461000a805bb7d811730831f559af8bf49833c6832:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5YzJmNmRhMDEzMmZlNmM5Njk4M2UxMmM5MzZkMWRiODc0MmRjOTdhYTc0OTQyNDE3OTYzYjkxMjZhYTVkYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMTY0NThkMGNiZWU2MDVmNmFhZGQwZjBlOTJjZDhhNmQyOGVjNGNhZDY3MzAwYjlmYTJmOWZiYzI5MGQyOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YWYzMzI3YWExNTViMjJiN2Q4YjRlNGY2OWM1ZjQ0NGYyMzhmODQ0OWQxMmVkODQ0MWE5YTdjYjg4ODhkZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzZGI5ZDJhZjdkODYxMzc3ZDMxNmRkY2NiMDk3NDdkOTMxZDVmMGEzYjAwOWZmOTcxMTE3NzZlOGI5ZWYzMzMifQ"
+        },
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L14-L20",
+          "version": "repo-lines-v1:sha256:f7bc807b6dac7a2659a99bdd185b2ea261b95bc0df05604bee94d014e3624a04:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMyNTUzY2JkZTZmNzk4MjI4YTJmNzUzZTczNTQwODRmOGNjOWViZmJlMjM4YjVjNDc1YjIyY2JlMDgxYmY0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBmNzMxYTBmNjJmMDdiOGI1ZTdlMzk5Njk3NmUxMTU2ZWI2YzNmMTBhMDI1ZDhmNzhlNTkwNGM1NWUyNGQ2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGY0NDVhOGUxOTkwMTU5ZWI1ZGVmZmRjYjViN2I1NTA2ZTM1ODhkMjczOWMwOTI2OWMxZjYxMTM2YmJhZjBlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA2OGE5YmM4MGYxOTEyNjNlMGUxODhiYTRhZDViNGRiYTZmNjliN2ZjZjhlY2VhZTJhNWY4YmIzYWFlMWI0NyJ9"
+        },
+        {
+          "resource": "repo://tests/unit/destructiveGuard.test.ts",
+          "version": "repo-file-v1:sha256:670ba1ffa4d14682597c52fad0dcbb9abb7723826f7f1d5ab2f35415a25b69ef"
+        }
+      ]
+    },
+    {
+      "id": "claim_e156d30bdb414e029362d617fbf4f0bd",
+      "statement": "An operation is an account operation when it is a non-GET/HEAD call on the /users, /roles, /enterprise, /organizations or /subscription paths, or exactly /me, or any non-GET/HEAD call of action1_raw_request; account operations need ACTION1_ALLOW_ACCOUNT_OPS in addition to ACTION1_ALLOW_DESTRUCTIVE.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L84-L103",
+          "version": "repo-lines-v1:sha256:167875b5451c87eac9dac5dc2a1d441e0143905cd4fdb3db7a113519d502a87d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZDQ1ZWM2ZGJhZjk4NzZlNmQzZjZiNmQ0MDRjZWU5MWNiOGFhNDI1OWE1MTE5YmYyMGIzYTUxMjYzMmI2N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NTA4ZDVlZGIzMDMxYjljMzE1NTVmZDI0MzNjM2MzZjdhMDYzZDJmZmVkY2U2OTlhNmIwZmJlMmJkZTk2N2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlYTYzYWY3ZTQ3NDAzMjgwMDkzMzI1OWM1NzkyY2I4YmZlNjg1YTY1MThkMmEyNGY3MzdkN2RhZDNmMjQxYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMDdkNGYzYWVhNGE2ODdjNDAyNGEwMjVmNTY4ZWVmZjZmZGFjMDFlZDMxNmI3Nzk0YWFkNjY5NzQxYzM5YTAifQ"
+        },
+        {
+          "resource": "repo://tests/security/destructiveGuard.matrix.test.ts",
+          "version": "repo-file-v1:sha256:0fc1b056386a3922c917e9707a8e7716f6e236c451a454d54ca29e5100533ea7"
+        }
+      ]
+    },
+    {
+      "id": "claim_81dc2bdf8b714e7db5b2b0498a8f9716",
+      "statement": "Every refusal is returned as an error result and audited as destructive_refused with a reason of destructive_disabled, account_ops_disabled, confirm_missing, config_invalid or org_not_allowed; the first three are the RefusalReason values of the execution checks, while config_invalid and org_not_allowed are set when the configuration cannot be loaded or the organization scope check fails.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L165-L200",
+          "version": "repo-lines-v1:sha256:2d32f5b54b9273f2e0d34c5a006fdc627d6c53f9866028024bd55a199abe2b72:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhN2QzZTAxZDc1NmMxYzc4MWM1Yjg5OGY4ZmIwNGVlY2Y4M2ZlZjM2MGE3YWVlMzRiNTZhZjYzNTAxNDQ4N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZmU5YmEzZjViN2E4OGJlZTFlYTc5YTc4MzZhN2EzODg2M2IyMzJlODk0OGM0OWFlYjM2ZmM4ZDQwODc2YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMWU3NzFlYzg4ZTYwMDgxOWVmNWJiNzVjNjlhOGQwMjQ4NTJiNDgzYzUzNmI5ODRmZDFiNzBmMDkyNWFjZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiOTMzNWUzMDIwOTA3YmExOWYzZGI4MmRmZWIxNDY2NjdiOThjYzNkZDQxOTk4NDFhNDc3NzZhYTEyNjJiMmUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/destructiveGuard.test.ts",
+          "version": "repo-file-v1:sha256:670ba1ffa4d14682597c52fad0dcbb9abb7723826f7f1d5ab2f35415a25b69ef"
+        }
+      ]
+    },
+    {
+      "id": "claim_138e5fb9eed64c5894503b7eb36c8dc6",
+      "statement": "A dry-run preview returns dry_run:true, the tool name, a would_send object with the method, path and body passed through redactPreview, and a next_step text, and it never calls the perform function; query objects passed as a separate argument are not included in the preview.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L200-L245",
+          "version": "repo-lines-v1:sha256:caefccf1a73719aea7a1d515ad714b3a927d09f2f017e31e521ec97e3eae4a15:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZmU5YmEzZjViN2E4OGJlZTFlYTc5YTc4MzZhN2EzODg2M2IyMzJlODk0OGM0OWFlYjM2ZmM4ZDQwODc2YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNzBkNTA4NzRlYjY2ZjUxN2U1ZGE4NGIzZjRjYzcxNzU3MTFiMWE3OTYwNWUwMjg3MzkwODNkMzNkMjIwNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ODkyNDMzNDQ3NWY4NzIzZDdiNTQ0NDY5ZjU0OWY2M2MyNDIzYWU1MDk2ZjZhYjRhZDI2MGEzMWM4Zjc0N2YifQ"
+        },
+        {
+          "resource": "repo://tests/security/dryRunRedaction.test.ts",
+          "version": "repo-file-v1:sha256:1063733bdad264d759c94dee76db58f8dc8e5bc8fd7720ef11a69ca3014c00da"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cd219ec5071414292a33ca87d0ff644",
+      "statement": "When the configuration cannot be loaded, previews still return, the organization scope check is skipped, and any execution attempt is refused as config_invalid, even when every guard switch is set in process.env (fail closed).",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L165-L185",
+          "version": "repo-lines-v1:sha256:092faf86ae8bc5c75a7f21a3129f86223282c67fb8ed144c6c3ee40f4a0e45e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhN2QzZTAxZDc1NmMxYzc4MWM1Yjg5OGY4ZmIwNGVlY2Y4M2ZlZjM2MGE3YWVlMzRiNTZhZjYzNTAxNDQ4N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxOGM1OTYxZDhlYTIyM2YxYTkyYTc3NWZkNTUxMDk0ZTc3NTY0YzM4ODg4MWFkYTZjNzQzYzJiOWQzMDU0YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMWU3NzFlYzg4ZTYwMDgxOWVmNWJiNzVjNjlhOGQwMjQ4NTJiNDgzYzUzNmI5ODRmZDFiNzBmMDkyNWFjZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1Yzg1ZTNiNDliN2Q2NWI1MzFiYWVkZmM2OWM3ZWM3OWVjY2ZmM2RmZWNlNzU5Zjc3NDU0YTIzZmJjODUzOGMifQ"
+        },
+        {
+          "resource": "repo://tests/security/destructiveGuard.matrix.test.ts",
+          "version": "repo-file-v1:sha256:0fc1b056386a3922c917e9707a8e7716f6e236c451a454d54ca29e5100533ea7"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e7548e474184c3dbe20b3897c685191",
+      "statement": "ACTION1_ALLOWED_ORG_IDS is enforced at four points: resolveOrgId/assertOrgAllowed for the org_id argument, assertPayloadOrgsAllowed for org ids in bodies and queries (up to depth 64, deeper bodies refused while the allowlist is set), assertMutationOrgScope for mutations, and assertPathOrgAllowed for free-form raw paths; all are no-ops while the allowlist is empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L551-L584",
+          "version": "repo-lines-v1:sha256:a5b396d7580aaf633104724febdd300e4d51adeddcccd4e87a6c6613e3652fcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYmIwNTgxYjJkZGM4ZmJjZTBkMzMwNDMxY2FmYzEwNmQ2Y2NhOTFhNDQxODk1ZjgxY2Y0MTNjM2YzMWE1NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/tools/orgScope.ts",
+          "version": "repo-file-v1:sha256:8cc747b0ef3410de7407983cbad13ea0ce3acd6e2760ecdccf865addf3320995"
+        },
+        {
+          "resource": "repo://tests/security/orgAllowlist.test.ts",
+          "version": "repo-file-v1:sha256:2b0c79ee7ce74b5851008ea240854bdcd3521c16ce400fb53a42bc2397f47c9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6f31cb5c593463d8e34c155a3bc55e0",
+      "statement": "The organization scope check for a mutation runs inside checkDestructiveGuard before the dry-run branch, so a preview is refused for a request the server would refuse on organization grounds, and a mutation naming a foreign organization is refused before any request is sent.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L165-L185",
+          "version": "repo-lines-v1:sha256:092faf86ae8bc5c75a7f21a3129f86223282c67fb8ed144c6c3ee40f4a0e45e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhN2QzZTAxZDc1NmMxYzc4MWM1Yjg5OGY4ZmIwNGVlY2Y4M2ZlZjM2MGE3YWVlMzRiNTZhZjYzNTAxNDQ4N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxOGM1OTYxZDhlYTIyM2YxYTkyYTc3NWZkNTUxMDk0ZTc3NTY0YzM4ODg4MWFkYTZjNzQzYzJiOWQzMDU0YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMWU3NzFlYzg4ZTYwMDgxOWVmNWJiNzVjNjlhOGQwMjQ4NTJiNDgzYzUzNmI5ODRmZDFiNzBmMDkyNWFjZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1Yzg1ZTNiNDliN2Q2NWI1MzFiYWVkZmM2OWM3ZWM3OWVjY2ZmM2RmZWNlNzU5Zjc3NDU0YTIzZmJjODUzOGMifQ"
+        },
+        {
+          "resource": "repo://tests/security/mutationSweep.test.ts",
+          "version": "repo-file-v1:sha256:9561e72c7558cce25936a58dcab96703ed0711274715c2444679bc7a18481a0c"
+        }
+      ]
+    },
+    {
+      "id": "claim_df6129e8a2f5499194bf0e79d4245ec7",
+      "statement": "While ACTION1_ALLOWED_ORG_IDS is set and ACTION1_ALLOW_ENTERPRISE_OPS is off, a mutation fails closed unless its path names an allowed organization and every scope entry is bound to one organization; Enterprise, Group, AdHocScript and untyped scope entries are never bound, even with an organization_id.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/orgScope.ts#L100-L160",
+          "version": "repo-lines-v1:sha256:28a0b6242fda40fe4c97c7544e21cfa27863e508ebc4f6f62b7e9db8eda8dac1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMGMwYjZhZWNmZjIzYjRkNzY4MzM1ZWVkYmEyYzQzNmUwMjZlODFmOGI0NDAxOGRkNDIxZTA2OWM5ZjBlYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNzRlZjZlMjNiY2YwYzgwMTZlMzY5ZjRiMjFmM2Q2Y2IzNzExNGIwNjg0ZmE5NTg1NGJmYzVjYWQxMzM0ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjMjRjNzQ0OWYyZjVjNzM2MWFmMzVhOTBjYTFjYWNkM2VjODZhMzdlNGQxMTFmNGQ1ZDAwZTUyY2YwMDZlODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNjhkNGJjMzM3ZDEzZThlZmExY2M4MTE5ZGRmMjgyZDE3MDZjZTA3ZDRmMzJkZmY4NTMxYWE2YjVjNDZjMzAifQ"
+        },
+        {
+          "resource": "repo://tests/security/orgAllowlist.test.ts",
+          "version": "repo-file-v1:sha256:2b0c79ee7ce74b5851008ea240854bdcd3521c16ce400fb53a42bc2397f47c9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_913622f19ed840898de075b0741cb145",
+      "statement": "Guard-approved calls only record approvedExecution on the request context; the Action1 client writes the destructive_executed event right before the first send of a non-safe request, once per request rather than per retry, so an aborted call is not logged as executed, while outside a request context the guard writes the event itself.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts#L61-L105",
+          "version": "repo-lines-v1:sha256:d2cc1b55f203caa6b81110ddce6a2e7d37d8bce5fa5c6afa3bf08c95062d8524:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYWY4MmJmNWMyZDEzNDU5MWRmYzdmMWNlNWZmOTMyZDg2MDVhYWI1YTkxMjIwYzBkYmM4N2UxM2VlNjg2YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkN2ZlMDNiZjllYTNlMjljYTNkMDMyOTg4NGEyZDhkNDljYjkwNjExZmJiN2E5MWQ3ZGU4ODM5ZjE0YzgxYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmNzFlNDY5NjI0MDhjMzI1OWExMTE5YmRhNmY5MjhiMTE5NjA2ZDAyY2JmZWIxZjNmNmU2OTk0ZDQ3NmVmOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyODkzNzEyYmYzMGY5ODc0NmFiZTQ5ZTM1YTRmMjEyYTg2Yjk4OGIwY2FmOWZlZDc0MGFiNDA4MzJlMDg5NTQifQ"
+        },
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L186-L210",
+          "version": "repo-lines-v1:sha256:ef7e7d485c16e326666e27159d7df96c9105beb5b4cab4f8cc2ab628eb4a43ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkNjI4NTRkNDkxM2MwZjMzYzMwYmM4YzBkM2NiNzBmZjgzMWFmYjFhZDI2OGQ1ZWQ3MTAxZjhlOTljNGFjNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MDNmNjUyYTljODc2NDk1OWJhZjQ0YTM2NjgyMDAzNGNjNzk2NGY5NDM4ODM0ZmNhZGY1ZTU2N2U0N2MzMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2YjQ0M2U2MGJjNGY1NjJmODEyNDQ1NTdmMjk4NjQ5NmM5NDUwYTY4YzJjNTUxYWEwYWU5YmQ3MGI4NzdjMzkifQ"
+        },
+        {
+          "resource": "repo://src/utils/audit.ts",
+          "version": "repo-file-v1:sha256:70c16b0d4fe9c55c02cb8ba3703435ead1bf4aeb41df9a218d7b8aedb5ebbb42"
+        },
+        {
+          "resource": "repo://tests/integration/auditTrail.test.ts",
+          "version": "repo-file-v1:sha256:01a0e166c857ac3a0fe890deeb391e4f182851c0caad53e0d8635931f0fe5cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6a5298f48604d76a491e08351791f53",
+      "statement": "Every generated operation that is not GET or HEAD is classified as destructive and its tool is guarded through runDestructive, unless its operationId is on the reviewed READISH_OPERATION_IDS allowlist, which is restricted to POST operations and is empty; operation titles are never consulted.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/curated-overrides.ts#L48-L48",
+          "version": "repo-lines-v1:sha256:f5267e81775de066176ab5700d7e1a3b6980d491d3a33cb887a115b2004274cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyNjdlODE3NzVkZTA2NjE3NmFiNTcwMGQ3ZTFhM2I2OTgwZDQ5MWQzYTMzY2I4ODdhMTE1YjIwMDQyNzRjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyNjdlODE3NzVkZTA2NjE3NmFiNTcwMGQ3ZTFhM2I2OTgwZDQ5MWQzYTMzY2I4ODdhMTE1YjIwMDQyNzRjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzFlZmUxODdmOWRmMGYwZjhkM2NhNjQ1OTViNWZlYjQ5NjlmY2M5N2RiOWE5M2MyYzIxMGZlOTBhMjViMWM0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE2MjU1YjgzZGRkMjZhZWI3MTQyYmViMWE2ODY0NzZlMmRiNmQ1NjhiOWJlNDIwMzBjYzZjMmE4MDJmMDQzYyJ9"
+        },
+        {
+          "resource": "repo://src/codegen/generate.ts#L286-L305",
+          "version": "repo-lines-v1:sha256:0d10679872a02c399fe0fa1d4d809bf5517d25d46f658c225233bc9e3e87724f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MWM4NDlkZGFmYzNlMmIxNjc4ODhlYTAwZGU2NDAwMWY3MzdkOWEwMTNmNjczNzFkMGEzMTQ1OGQ4Zjg4NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0OTExODEzMmY5ZTU3ODJiNWViY2RhYTY1OGUzMmQ2MzMyYzUxNTViMDk5NDdkNzA3NzcwMTU3Y2RlZjMwMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjN2Q0OTAyOGIzYTlhMTI0ODQ3NWJlYzczZjdkNTAwM2VmZDZlMTk0ODA4MjYxMGZmOTExYmNhZmJiNzNkZDEifQ"
+        },
+        {
+          "resource": "repo://src/tools/generated/runtime.ts#L225-L250",
+          "version": "repo-lines-v1:sha256:40abd41b69c570fab89d537329f0e08515eb9e25e602904fffc12c2ff9e28cab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNTlmY2I0MDg0NDAxOTdmY2U4NDg4NWI1N2ExYzhjMWVhNzg3ZWQ2MmZkZmI2N2Y5MjgwNzIxNTBjMDQzYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMzk4NjY4OTA2YzAyZjQxZjhmZjFlOTVhOTIyYjIxMDhmYWMwMzZkZTM5MzY5NDM5OWEzOWQxMDY1NTU3N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiZDhmZDZhYWNhZDE4NTdmMTc4ZGMxMzgwZDAwYWE5M2MzNDAzYzFiMjMyZmM3ZWYyYjI1ZDg3YmI2OWEzMjEifQ"
+        },
+        {
+          "resource": "repo://tests/integration/generatedTools.test.ts",
+          "version": "repo-file-v1:sha256:c43ce0a209b67f48d6c62c351af9f5a69877b53bd0ce657c3623556a661a70c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7a3c554dd73409bae47d49b168d783a",
+      "statement": "action1_raw_request leaves GET and HEAD unguarded but still runs the safe-path, documented-template and body organization checks before the call; every other method is routed through runDestructive and is always treated as an account operation.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/raw.ts#L28-L110",
+          "version": "repo-lines-v1:sha256:7da66197c968cfb037f9e20c41247d2513c3869718b1aa71a4eaa391c895d8de:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MzFkYWJhZDZmZWU0ZjIwYzcyMWFkNjgyNjg2NTVkNTQ4ZjNmYTU2MTdhNDYzMGE1OGExY2ExOTVhNzExYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzVjNzBkOTQ2MzYyNWUxMDc5ZmQ4ZmM4ZWU2MmFkMmU5MmM0MmJlYWFiZmQ4NWI3OGQ4ZTBhNDk3OWI5NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNzliNjgwNTIwZWQ1MjZkY2M0YzhhYTM3MzUyNzU5MGUyODE5NWU0MGZiZTYxMDdlMWU1YjQ5NWE0NTc3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZjU1MDgxZjg4Yzc1NmU3ZTBjYmI4ZDdkYTgwZGMyOGFiYmE0MjE0OTdjOWQ4NGY3YWE1MzdkNGVlZmFhOTgifQ"
+        },
+        {
+          "resource": "repo://tests/security/rawRequestSweep.test.ts",
+          "version": "repo-file-v1:sha256:5e6868730a1d33dbeb37a1868b9a466cd1ab99b307c33f99093043a7d46c715e"
+        }
+      ]
+    },
+    {
+      "id": "claim_d214c589ff4b4e4f99592629f854b3c1",
+      "statement": "The server instructions and the start-up auto-confirm warning are rendered from guardPolicy for the current switches, and a unit test checks their text against the guard's decisions for all eight combinations of the three switches.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        },
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L291-L329",
+          "version": "repo-lines-v1:sha256:d1ccceda8eee14c1b3cdbc001042d1fcae98e2b9ceaac16c9bcba6dd12cd5f83:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNjg5YzVjZWE2ZjdiNTcyYjI1ODliYmJmODQ1OTg4NWFmYWU5MjU3ZGRjNDYxY2JhY2FiOTg5OWUyYzBhMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMjFjNzNjYjFiMWEzM2YwMzdmNWEyNzAzODY1MWU1ZDIwNTk5NWI1MDhkOThjNmE4YWMxZGM5ZWJiZjMwYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/unit/serverContract.test.ts",
+          "version": "repo-file-v1:sha256:99062eb96ffb2eec34c75d4051459a743d929bea766b1851fe0b443a40d5d47d"
+        }
+      ]
+    },
+    {
+      "id": "claim_321056f14c2d4cda9af1370995a42de2",
+      "statement": "ACTION1_DESTRUCTIVE_AUTO_CONFIRM waives only the per-call confirm:\"YES\" requirement; it does not change the default dry_run:true and it does not bypass ACTION1_ALLOW_DESTRUCTIVE.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L120-L150",
+          "version": "repo-lines-v1:sha256:cec4b174a9db14d29bdb8cf75950013a5c86fe173a5a400bc24d20acef863965:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MWYzMDY0NjE0NjUxYWU1NjlmMGQzMDhiOTczYjc5NGQ5ZDYwMTlmMjlmMDM5MzZlMzg4YjU0OTFiNDk0NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMTU2YTFhMTFhZTNkYjlkZDNjMzhjNDhiNjIwMTZlN2RkNzUzY2QzNzhmMTNkOTBmYWVlYWMyYmMxYjk1MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYmNjZTg2Yjc4ZmJmNDA0YzYwYWQ3YmQ0NTg4YWMyNGNiYjJjMjQxODMxNGRlZTM1OTNkNmVlN2QwZTdkNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3Nzk2ZmM0YmNhODgyZjY5NmVlNDFjNTljY2Y4ZWU2ODQ3NWFlMDQzNGNlZGEzOGM3YzczNDNkZmQ0NTIyZmIifQ"
+        },
+        {
+          "resource": "repo://tests/unit/destructiveGuard.test.ts",
+          "version": "repo-file-v1:sha256:670ba1ffa4d14682597c52fad0dcbb9abb7723826f7f1d5ab2f35415a25b69ef"
+        }
+      ]
+    },
+    {
+      "id": "claim_09433bf3545e45c48789e4039e8c8e2c",
+      "statement": "The guard does not form an authorization boundary by itself: the model sets confirm and dry_run, so the guard prevents accidents, while the effective limits are the env switches, ACTION1_ALLOWED_ORG_IDS, ACTION1_TOOLSETS, the Action1 API role of the credential and the host's tool approval.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0003-destructive-guard.md",
+          "version": "repo-file-v1:sha256:2b0b9a5159c9dcb7aa0bb35034afd27dfc4a4a5ab2b260a00b07659e6e35eb70"
+        },
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts#L291-L329",
+          "version": "repo-lines-v1:sha256:d1ccceda8eee14c1b3cdbc001042d1fcae98e2b9ceaac16c9bcba6dd12cd5f83:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNjg5YzVjZWE2ZjdiNTcyYjI1ODliYmJmODQ1OTg4NWFmYWU5MjU3ZGRjNDYxY2JhY2FiOTg5OWUyYzBhMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMjFjNzNjYjFiMWEzM2YwMzdmNWEyNzAzODY1MWU1ZDIwNTk5NWI1MDhkOThjNmE4YWMxZGM5ZWJiZjMwYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8fe206162ff4e658afb780e642f192a",
+      "statement": "Some previews perform upstream reads before the guard decides: script tools GET the endpoint to detect its OS, and action-param checks for automation and policy creates read the software repository, so a dry-run preview is not always free of upstream calls.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/actionParams.ts#L95-L125",
+          "version": "repo-lines-v1:sha256:a163a3c452da7da9cbb587963fd63fc8b07f254524c3dc21db9ac9fcbe1df0f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODU0ODA3MjRkMGU0NDZiNzkyYjc4YjlmYTI3ZGYzNWM0YjYyYWIzMmYyZGYyMGI5NmRlMjlmOWRiYjhmMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNTQxMTFhZTkwOTlkZTMzMWU4Mzc0MDhlZGQ0ZTE0OTA4NzE2NGU2NzU4YmZiNWJhYzAwODdhODY3YmRkNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwNmRlMmI2ZjgwMzkzZTE5ODNjNmJlN2I4MWNhYTkyYWJhMDRhZDFmOWI4NjEzMjkyYzUyZGI4YzFiNzZjMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4M2QyZDYxYjJjMDg3OWY4MDAzMjU1MDg0NmNkMjZkNTIyY2Q1OGQ1MmE2MDViYzgzNGU5MDk3Mjg1YjE0NzEifQ"
+        },
+        {
+          "resource": "repo://src/tools/workflows.ts#L215-L245",
+          "version": "repo-lines-v1:sha256:3308673dc85e6129dbd5419cefadfcf7e01177bd5d04b9c3d5afe060754e9a59:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmMGU1ZTkzNGI2YjdjMTAwNzk1MTAyNjBjNzM0ZGI5ZTI3YzI5ZGM4YTdkZWZkMGQzNDM3MzYzNTZiMzBjYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZGIxYTUwZjc3YzIxMWQ4OWI1MjIxMzBmOGQ2NzNmNjY0NjY3ZjU1ODhlNTljZjQ0MTExNWE4YTQ5YTlmNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNDllOWNkNmZmNTkwMDk5MWJkNjAyZDcxZTBiNWQ1YTg4NTE2Njc3Yjk5NDMwYmMzNDFkY2U5ZTA5ZGRhNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3M2FiNzBhM2EwMGJlZDgyZTc0NmE1YTI1MTcwMzdhZjg3NmUwNGY3MDJiYTdiZWE5MWJjZjQ3NzMyYjVhYmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bad38b317d8b40ee8b9db70df39f723b",
+      "statement": "vitest.config.ts sets per-file coverage floors for src/tools/destructiveGuard.ts, src/tools/orgScope.ts and src/tools/raw.ts, and the test:security script runs the tests/security directory.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L52-L52",
+          "version": "repo-lines-v1:sha256:524d6e9a6d0b18495bba3696b34a7f9e3e4b9af27505127927d76469fb8e7920:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI0ZDZlOWE2ZDBiMTg0OTViYmEzNjk2YjM0YTdmOWUzZTRiOWFmMjc1MDUxMjc5MjdkNzY0NjlmYjhlNzkyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI0ZDZlOWE2ZDBiMTg0OTViYmEzNjk2YjM0YTdmOWUzZTRiOWFmMjc1MDUxMjc5MjdkNzY0NjlmYjhlNzkyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzk2NTgyMzA0ZjAzMjNiZGIzNzQ0OTUzODZhZmIyMTgzOTVmNzk4NTg5NjMwOTczNGIyMjFlNGVlMThkMDVmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWExYWUwODRhNGVhNGZlZWM1NmI3M2U5ZDkzNjFjODJlYmFmNDAxNmQ1YWRkZWJjM2MyZjMxMzJhY2FjM2FiNSJ9"
+        },
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:526481f749670ee130157a38aed965ed0fe69f3a77abba6cfa33282d00ef5f1e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-15T00:25:14.572Z"
+  }
+}
