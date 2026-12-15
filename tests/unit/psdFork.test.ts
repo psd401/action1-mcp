@@ -118,7 +118,6 @@ describe("PSD401 reusable CI", () => {
     ["psd-ci.yml", "psd-ci", "reusable-psd-ci.yml"],
     ["security-scan.yml", "security-scan", "reusable-security-scan.yml"],
     ["claude-review.yml", "claude-review", "reusable-claude-review.yml"],
-    ["license-check.yml", "license-check", "reusable-license-check.yml"],
   ])("%s calls %s through the pinned %s", (file, jobId, reusable) => {
     const job = jobs(workflows[file] ?? "").get(jobId) ?? "";
     expect(job).toMatch(PSD_REUSABLE);
@@ -132,14 +131,11 @@ describe("PSD401 reusable CI", () => {
     expect(offenders).toEqual([]);
   });
 
-  it.each(["psd-ci.yml", "license-check.yml", "security-scan.yml"])(
-    "%s limits the token to contents: read",
-    (file) => {
-      const text = workflows[file] ?? "";
-      const header = text.slice(0, text.indexOf("\njobs:\n"));
-      expect(header).toMatch(/^permissions:\n {2}contents: read$/m);
-    },
-  );
+  it.each(["psd-ci.yml", "security-scan.yml"])("%s limits the token to contents: read", (file) => {
+    const text = workflows[file] ?? "";
+    const header = text.slice(0, text.indexOf("\njobs:\n"));
+    expect(header).toMatch(/^permissions:\n {2}contents: read$/m);
+  });
 });
 
 describe("links PSD users follow", () => {

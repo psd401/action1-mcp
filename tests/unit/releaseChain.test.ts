@@ -173,12 +173,34 @@ describe("workflow hygiene", () => {
       "ci.yml",
       "claude-review.yml",
       "dependabot-auto-merge.yml",
-      "license-check.yml",
       "openwiki-update.yml",
       "psd-ci.yml",
       "security-scan.yml",
       "spec-drift.yml",
     ]);
+  });
+
+  it("check workflows run on pull requests, not again on push to main", () => {
+    // standards/06 §4 (Runner minutes): only security-scan keeps its push trigger.
+    const offenders = Object.entries(workflows)
+      .filter(([file]) => file !== "security-scan.yml")
+      .filter(([, text]) => {
+        const on = text.slice(0, text.indexOf("\njobs:\n"));
+        return /^ {2}pull_request:/m.test(on) && /^ {2}push:/m.test(on);
+      })
+      .map(([file]) => file);
+    expect(offenders).toEqual([]);
+  });
+
+  it("cross-os skips a docs-only pull request", () => {
+    // standards/06 §4: a macOS job skips a change whose every file is Markdown
+    // or openwiki/.last-update.json. The decision runs on Linux.
+    const changes = ciJobs.get("changes") ?? "";
+    expect(changes).toMatch(/^ {4}runs-on: ubuntu-latest$/m);
+    expect(changes).toContain("*.md|openwiki/.last-update.json");
+    const crossOs = ciJobs.get("cross-os") ?? "";
+    expect(crossOs).toMatch(/^ {4}needs: changes$/m);
+    expect(crossOs).toContain("needs.changes.outputs.docs_only != 'true'");
   });
 
   it("every job that runs steps has a timeout", () => {

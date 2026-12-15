@@ -1,11 +1,11 @@
 # ABOUTME: Calls PSD401's reusable CI, which installs with bun, runs the repo's own
-# ABOUTME: package.json scripts and a gitleaks scan, on pull requests and pushes to main.
+# ABOUTME: package.json scripts and a gitleaks scan, on pull requests.
 name: PSD CI
 
+# pull_request only: a check doesn't re-run after the merge
+# (psd-dev-standards standards/06 §4, Runner minutes).
 on:
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read

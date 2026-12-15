@@ -315,8 +315,8 @@ synthetic placeholder. `.env` is git-ignored - keep it that way.
   (lint with 0 warnings, typecheck of source and tests, format check,
   tests). `bun run build` only compiles; it does not run the checks.
 - The ruleset on `main` requires a pull request and green checks: the
-  `ci.yml` jobs plus `psd-ci`, `security-scan`, `claude-review` and
-  `license-check`.
+  `ci.yml` jobs plus `psd-ci`, `security-scan` (which includes the
+  license check) and `claude-review`.
 - For changes that affect the auto-generated tools (codegen behaviour,
   spec pin, skip list), include the regenerated `index.ts` in the same
   PR.
