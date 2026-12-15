@@ -56,9 +56,9 @@ included), the production install from `docs/DEPLOYMENT.md` (build,
 `rm -rf node_modules`, a production-only install, a check that no dev
 package is left, and a start of that tree), two MCPB builds whose
 bundles must be byte identical, a bundle build and stdio start on
-Windows and macOS, the codegen roundtrip and a gitleaks history scan. Every job has a timeout.
-The PSD401 reusable workflows add the checks `psd-ci`, `security-scan`,
-`claude-review` and `license-check`.
+Windows and macOS (skipped on a docs-only pull request), the codegen roundtrip and a gitleaks history scan. Every job has a timeout.
+The PSD401 reusable workflows add the checks `psd-ci`, `security-scan`
+(which includes the license check) and `claude-review`.
 
 Some files and what they lock down:
 

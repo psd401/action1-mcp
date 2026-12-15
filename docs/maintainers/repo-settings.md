@@ -34,14 +34,17 @@ Settings > Rules > Rulesets > New branch ruleset.
     - `mcpb-reproducible`
     - `codegen-roundtrip`
     - `e2e (22)`, `e2e (24)`
+    - `changes`
     - `cross-os (windows-latest)`, `cross-os (macos-latest)`
+      (skipped, which counts as passing, on a docs-only pull request)
     - `gitleaks`
   - The PSD checks, callers of the `PSD401/.github` reusable workflows.
     GitHub names each check `<caller job> / <reused job>`:
     - `psd-ci / psd-ci` (`psd-ci.yml`)
     - `security-scan / security-scan` (`security-scan.yml`)
     - `claude-review / claude-review` (`claude-review.yml`)
-    - `license-check / license-check` (`license-check.yml`)
+
+  The license check runs inside `security-scan`.
 
 ```bash
 gh api -X POST repos/{owner}/{repo}/rulesets --input - <<'EOF'
@@ -69,10 +72,11 @@ gh api -X POST repos/{owner}/{repo}/rulesets --input - <<'EOF'
           { "context": "deploy-path" }, { "context": "mcpb-reproducible" },
           { "context": "codegen-roundtrip" },
           { "context": "e2e (22)" }, { "context": "e2e (24)" },
+          { "context": "changes" },
           { "context": "cross-os (windows-latest)" }, { "context": "cross-os (macos-latest)" },
           { "context": "gitleaks" },
           { "context": "psd-ci / psd-ci" }, { "context": "security-scan / security-scan" },
-          { "context": "claude-review / claude-review" }, { "context": "license-check / license-check" }
+          { "context": "claude-review / claude-review" }
         ] } }
   ]
 }
