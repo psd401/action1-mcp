@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:db788d069ba7e2a97cc130ef812bc4d98ecdf0a163a3efc13bd8a253d5540ba1",
+  "claims": [
+    {
+      "id": "claim_02687c8ba9184cc4921540712f125594",
+      "statement": "A new curated tool becomes reachable only when its register function is called from buildServer in src/server.ts, which runs after applyToolPolicy and instrumentToolCalls have been installed on the fresh McpServer.",
+      "evidence": [
+        {
+          "resource": "repo://docs/CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:dd849164a49f120f7410f77dca59c0fc6dc3bf01ddf506351ba101aa5d3ca60a"
+        },
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec683c233b284078bba3974fdcf2fec7",
+      "statement": "applyToolPolicy wraps server.registerTool so that ACTION1_TOOLSETS filters registrations (read keeps readOnlyHint tools, curated drops generated tools) and every object input schema is made strict, so unknown or misspelled arguments fail validation.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/helpers.ts",
+          "version": "repo-file-v1:sha256:4bce668e8305093c76f962ab02ce306b197eb77646bcc0b1e77ec7f50659fcbb"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        }
+      ]
+    },
+    {
+      "id": "claim_efbcdfececc847b9902beafe6fd94ed1",
+      "statement": "Curated tool names are scanned as literal server.registerTool(\"...\") strings from src/tools/**/*.ts excluding generated/, and a generated tool whose name matches a curated name is skipped; tests/integration/generatedTools.test.ts asserts that the scan equals the curated tools the server registers.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        },
+        {
+          "resource": "repo://src/codegen/naming.ts",
+          "version": "repo-file-v1:sha256:6a6f31374e4ac7edc836e53c44f0bd73259d457d5e53c9234a45db2b65420ef0"
+        },
+        {
+          "resource": "repo://tests/integration/generatedTools.test.ts",
+          "version": "repo-file-v1:sha256:c43ce0a209b67f48d6c62c351af9f5a69877b53bd0ce657c3623556a661a70c7"
+        }
+      ]
+    },
+    {
+      "id": "claim_7263d56f3b88486299f03dce78212cc8",
+      "statement": "The v0.5.0 compatibility baseline fails on any removed or renamed tool, removed input property, new required input, changed baseline annotation, dropped output schema, removed resource, resource template or prompt, removed prompt argument or new required prompt argument, while additions remain allowed.",
+      "evidence": [
+        {
+          "resource": "repo://tests/fixtures/tools-list.baseline.json",
+          "version": "repo-file-v1:sha256:f116a707b19f001ef042acda55212c52c9277d3ca4a26ef77d5e1013fa6b0073"
+        },
+        {
+          "resource": "repo://tests/integration/toolsListBaseline.test.ts",
+          "version": "repo-file-v1:sha256:51fb4ac17704fb67fead9ef4e1f4f732ae9783c7e664d245d422552dd0e08992"
+        }
+      ]
+    },
+    {
+      "id": "claim_cff608d8470546b5bc74ef243c3e5958",
+      "statement": "tests/integration/usageDocs.test.ts requires every curated tool to have a docs/USAGE.md heading containing its name and every input parameter to be named either in that section or in the Conventions section.",
+      "evidence": [
+        {
+          "resource": "repo://docs/USAGE.md",
+          "version": "repo-file-v1:sha256:66bea0e203109aa503f092126d360b57112ee2a83510bfdba183ee0671fe8de2"
+        },
+        {
+          "resource": "repo://tests/integration/usageDocs.test.ts",
+          "version": "repo-file-v1:sha256:f40585fa3154ca8cba7a9e2ef610be20e9972cabc57d5f17c72de08ac9beca28"
+        }
+      ]
+    },
+    {
+      "id": "claim_ced7157788d443caabbb9aa63c6bc375",
+      "statement": "The codegen generator skips an operation whose operationId is in SKIP_OPERATION_IDS, applies NAME_OVERRIDES on top of the naming heuristic, and every key of NAME_OVERRIDES and OPERATION_DESCRIPTION_HINTS must be a real operationId in the pinned spec or codegen fails.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/curated-overrides.ts",
+          "version": "repo-file-v1:sha256:b3f77ac386f132df602377e5876c2be519068dfd05975ffbf7dd162ea9ef2643"
+        },
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        }
+      ]
+    },
+    {
+      "id": "claim_11a4818809424d96aa295bdff3d48bea",
+      "statement": "Every POST, PUT, PATCH and DELETE operation generates a destructive tool unless its operationId is in READISH_OPERATION_IDS, and that allowlist is empty in the current source, with every entry validated to be a POST operation.",
+      "evidence": [
+        {
+          "resource": "repo://docs/CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:dd849164a49f120f7410f77dca59c0fc6dc3bf01ddf506351ba101aa5d3ca60a"
+        },
+        {
+          "resource": "repo://src/codegen/curated-overrides.ts",
+          "version": "repo-file-v1:sha256:b3f77ac386f132df602377e5876c2be519068dfd05975ffbf7dd162ea9ef2643"
+        }
+      ]
+    },
+    {
+      "id": "claim_a65749b1f5374da291bf0db7d7d575dc",
+      "statement": "Codegen writes the generated tool module src/tools/generated/index.ts and the spec field module src/spec/generated.ts together, and the CI codegen-roundtrip job fails when committed generated output differs from what bun run codegen produces.",
+      "evidence": [
+        {
+          "resource": "repo://docs/CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:dd849164a49f120f7410f77dca59c0fc6dc3bf01ddf506351ba101aa5d3ca60a"
+        },
+        {
+          "resource": "repo://src/codegen/generate.ts",
+          "version": "repo-file-v1:sha256:cca83c0954b58baee69edb0cbf4bf7e59e0f73c52645f5afc12a57baf6178760"
+        }
+      ]
+    },
+    {
+      "id": "claim_0721d236ec604db8bfcd67cf405a3c08",
+      "statement": "ENV_VARS is typed as a record over the keys of the environment schema, so an env var added to EnvSchema without a documented ENV_VARS entry is a compile error, and --help renders from that table.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts",
+          "version": "repo-file-v1:sha256:520bcf95a58a1d898be14020a8223ccf950c0325959a63d48190dc5df5c840c5"
+        }
+      ]
+    },
+    {
+      "id": "claim_60b43e993ed34d23bab9621cc69de918",
+      "statement": "tests/unit/configEnv.test.ts requires the key set of .env.example to equal the ENV_VARS keys minus ACTION1_KEYCHAIN, and tests/unit/mcpbManifest.test.ts requires the README configuration table to list exactly the env vars the server reads and mcpb/README.md to name each non-HTTP variable the bundle does not expose.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/configEnv.test.ts",
+          "version": "repo-file-v1:sha256:3d8bb4def9a2b88828bf81587b8e808acbd02e37c740ed3158381b3094f577d0"
+        },
+        {
+          "resource": "repo://tests/unit/mcpbManifest.test.ts",
+          "version": "repo-file-v1:sha256:c2210140ff3763ee157d741066cab14e8ac311968275488100ab020e6b3e6c73"
+        }
+      ]
+    },
+    {
+      "id": "claim_68044a080ba1426e97f98e837c260b77",
+      "statement": "Configuration reads go through loadConfig, which caches the parsed AppConfig; tools and the destructive guard do not read process.env directly, but the logger reads ACTION1_LOG_LEVEL from process.env at module load and AppConfig has no log-level field.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts",
+          "version": "repo-file-v1:sha256:520bcf95a58a1d898be14020a8223ccf950c0325959a63d48190dc5df5c840c5"
+        },
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        }
+      ]
+    },
+    {
+      "id": "claim_71c5b6868e3b4c16b348d437efe7624a",
+      "statement": "Only the keys in KEYCHAIN_KEYS (ACTION1_BASE_URL, ACTION1_ORG_ID, ACTION1_CLIENT_ID, ACTION1_CLIENT_SECRET and MCP_HTTP_TOKEN) are copied from the macOS Keychain, and only when ACTION1_KEYCHAIN is on.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts",
+          "version": "repo-file-v1:sha256:520bcf95a58a1d898be14020a8223ccf950c0325959a63d48190dc5df5c840c5"
+        },
+        {
+          "resource": "repo://src/keychain.ts",
+          "version": "repo-file-v1:sha256:f8a7ff996aad25ecc6bb4e2b05b78ddbee3237c417cb89309e255d8ea6171dba"
+        }
+      ]
+    },
+    {
+      "id": "claim_917b802e421349cbbf6fcd23eb004c2b",
+      "statement": "The destructive guard checks the org scope for the request first, also for dry-run previews, and then decides in order: dry_run defaults to true, master execution switch ACTION1_ALLOW_DESTRUCTIVE, account-operation switch ACTION1_ALLOW_ACCOUNT_OPS, then confirm:\"YES\" unless auto-confirm is on.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        }
+      ]
+    },
+    {
+      "id": "claim_65f4d07298e14388897239e7b3d624bc",
+      "statement": "An account operation is any non-GET call on the users, roles, /me, enterprise, organizations or subscription paths, and every non-GET action1_raw_request call is treated as an account operation regardless of path.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        }
+      ]
+    },
+    {
+      "id": "claim_0573398ff09c41feb9dae3e67415e1dd",
+      "statement": "The server instructions and the start-up auto-confirm warning are rendered from the same guardPolicy as the decision, and tests/unit/serverContract.test.ts checks that the rendered texts match the guard.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        },
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        },
+        {
+          "resource": "repo://tests/unit/serverContract.test.ts",
+          "version": "repo-file-v1:sha256:99062eb96ffb2eec34c75d4051459a743d929bea766b1851fe0b443a40d5d47d"
+        }
+      ]
+    },
+    {
+      "id": "claim_723a6f3904384efb884ad0102654e0dd",
+      "statement": "On the /mcp route the HTTP pipeline runs the rate limit and Host/Origin check first, then the bearer requirement, then a 1 MB JSON body parser, so unauthenticated or rejected requests are refused before the body is read.",
+      "evidence": [
+        {
+          "resource": "repo://src/http.ts",
+          "version": "repo-file-v1:sha256:80e8a53974a7da71f3362f8e1c0a1c6a5960f1efde5de064c9e35a5c04253bfa"
+        },
+        {
+          "resource": "repo://src/utils/bearerAuth.ts",
+          "version": "repo-file-v1:sha256:f51933d0a4f4c22847f2d3ad42f9cc88a593805c91636e84e65e812960d71c1f"
+        }
+      ]
+    },
+    {
+      "id": "claim_73b6a013895b4d1580100a8ae45c6346",
+      "statement": "vitest.config.ts enforces per-file coverage floors for src/tools/destructiveGuard.ts, src/tools/orgScope.ts, src/tools/raw.ts, src/http.ts, src/utils/pii.ts and src/client/retry.ts in addition to global thresholds when bun run test:coverage runs.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:526481f749670ee130157a38aed965ed0fe69f3a77abba6cfa33282d00ef5f1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d23e367e2ba43cb82a4995e56fe5eb6",
+      "statement": "Resource handlers return JSON through safeResourceRead, which maps an upstream 404 to the SDK's resource-not-found error and every other upstream failure to an InternalError carrying the status and hint, so a failed read is never returned as successful content.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/index.ts",
+          "version": "repo-file-v1:sha256:226a75c63ea2e206be18582994928dda6fb6991c2494d64f167ad249bf149cd0"
+        },
+        {
+          "resource": "repo://tests/unit/safeResourceRead.test.ts",
+          "version": "repo-file-v1:sha256:68f987d67f033f9d5e26cc140437c54ed2c8b64d4c5608865443e59eb8af9ca8"
+        }
+      ]
+    },
+    {
+      "id": "claim_a88fe029365b47f58f90cd53b0a69379",
+      "statement": "Slash-prompt arguments are string-only Zod fields with length caps, user input is escaped and placed after the workflow steps inside a USER INPUT delimiter block, and the destructive steps of the prompts default to dry_run true with an explicit go required before execution.",
+      "evidence": [
+        {
+          "resource": "repo://src/prompts/index.ts",
+          "version": "repo-file-v1:sha256:4ec9454cad589419e1d4ab9f1f986ecd5c877e4917727d67f2312d85f7c28436"
+        },
+        {
+          "resource": "repo://tests/unit/prompts.test.ts",
+          "version": "repo-file-v1:sha256:aa1a93f1225913481b8ad153ed074c67ebe3aff6c385d55cbde3f8b23991ba30"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8e6dd48ae754a16991e387a9eb3c51e",
+      "statement": "High-level wrappers are registered only through the registerWrapperTools function at the bottom of src/tools/wrappers/index.ts, and their annotations are read-only.",
+      "evidence": [
+        {
+          "resource": "repo://docs/CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:dd849164a49f120f7410f77dca59c0fc6dc3bf01ddf506351ba101aa5d3ca60a"
+        },
+        {
+          "resource": "repo://src/tools/wrappers/index.ts",
+          "version": "repo-file-v1:sha256:22837eacf0198224221ffa4c3e78ef384a193cd4a16ef3b9fa04423df4f67ed1"
+        }
+      ]
+    },
+    {
+      "id": "claim_183c6e4c18fb4daa9f046ad7bd75cb8c",
+      "statement": "tests/helpers/mcpHarness.ts connectHarness builds the real server over the SDK in-memory transport pair and fetches tools/list once so output validators compile, and several integration tests use it, while server.test.ts builds its own in-memory client-server pair.",
+      "evidence": [
+        {
+          "resource": "repo://tests/helpers/mcpHarness.ts",
+          "version": "repo-file-v1:sha256:772db6228359d138f80467f35b88c13e94751b8a837cb1f183497bf100d45668"
+        },
+        {
+          "resource": "repo://tests/integration/server.test.ts",
+          "version": "repo-file-v1:sha256:fd8941f4f6ebd9bb52f4b67919715a27d106b711b77d859c3f57d8c63aca8c5a"
+        },
+        {
+          "resource": "repo://tests/integration/toolSmoke.test.ts",
+          "version": "repo-file-v1:sha256:fc90a1806749c89db7b011840b85449ec69ec8e4b622134c710dcaa83b54f6d3"
+        }
+      ]
+    },
+    {
+      "id": "claim_b423ba0ccdda4742b82203c5558deae5",
+      "statement": "Resource reads run under a per-request context that carries the request signal but emit no tool_call log event, whereas every tools/call emits one tool_call event that records the outcome, duration and upstream status.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-15T00:25:14.572Z"
+  }
+}

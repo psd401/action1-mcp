@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9f7c77a7353c3eec2256cb48271a9de8f36186eff0d69e2bc58d435a5cb6adca",
+  "claims": [
+    {
+      "id": "claim_a044275ffe424edf984171aa0faf4d8a",
+      "statement": "The default Vitest run (`bun run test`, `vitest run`) includes `tests/**/*.test.ts` and excludes `tests/e2e/**`, so unit, integration, security and performance tests run without the artifact e2e suite.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        },
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:526481f749670ee130157a38aed965ed0fe69f3a77abba6cfa33282d00ef5f1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_aad8b09c721b4c17b478f5c8c50aee09",
+      "statement": "The e2e suite runs only through its own config (`vitest.e2e.config.ts`, script `test:e2e`), which includes only `tests/e2e/**/*.test.ts` and uses a 60 s test timeout and a 600 s hook timeout because its setup builds the MCPB bundle.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        },
+        {
+          "resource": "repo://vitest.e2e.config.ts",
+          "version": "repo-file-v1:sha256:ff09f5dd24c9b35070a1287059f9419b4d3870ea346d064e2676456103bc949b"
+        }
+      ]
+    },
+    {
+      "id": "claim_70765d4690e348aaab6a9064363ae8e6",
+      "statement": "The default config sets testTimeout and hookTimeout to 30 s because tests that build the full server or drive the HTTP app were flaky under the 5 s default when suites run in parallel; tests needing more set their own timeout.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:526481f749670ee130157a38aed965ed0fe69f3a77abba6cfa33282d00ef5f1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b22f8ae70294904a88f8e576109fcf3",
+      "statement": "Coverage is disabled in the default run and enabled only by `bun run test:coverage` (v8 provider), which measures every file under `src/**/*.ts` and excludes the vendored spec snapshot `src/codegen/spec/**` and the generator output `src/tools/generated/index.ts`.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        },
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:526481f749670ee130157a38aed965ed0fe69f3a77abba6cfa33282d00ef5f1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_e08d4126353d4bfda91fb139281ca3ad",
+      "statement": "The global coverage thresholds are lines 80, functions 83, branches 73 and statements 78; they are a ratchet that sits a small margin below the current suite and may only increase.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:526481f749670ee130157a38aed965ed0fe69f3a77abba6cfa33282d00ef5f1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_184370c736024d278bf4b18a1b3d8d85",
+      "statement": "Per-file coverage floors apply to the destructive guard, the org scope check, the raw request tool, the HTTP transport, PII masking and the retry loop, so a drop in any of these modules fails coverage even when the global average holds.",
+      "evidence": [
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:526481f749670ee130157a38aed965ed0fe69f3a77abba6cfa33282d00ef5f1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_de63477673ad4bcfaa57d142d4c82acc",
+      "statement": "The CI `coverage` job runs `bun run test:coverage` and fails when coverage drops below the thresholds in vitest.config.ts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:23a1447915347a28a6f979071c105441e993f6dce47ea41ba5b96618f37a203e"
+        },
+        {
+          "resource": "repo://vitest.config.ts",
+          "version": "repo-file-v1:sha256:526481f749670ee130157a38aed965ed0fe69f3a77abba6cfa33282d00ef5f1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_0036968cefaa439da1afdc441d6fe0cd",
+      "statement": "The CI `test` job runs `bun run test` (the automated categories, excluding e2e) on Node 22, 24 and 26, and the `node-floor` job runs the suite on exactly Node 22.12.x, the engines floor.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:23a1447915347a28a6f979071c105441e993f6dce47ea41ba5b96618f37a203e"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf2a751aa6a94c33a75f9be1c27759fa",
+      "statement": "The CI `e2e` job runs `bun run test:e2e` on Node 22 and 24; it builds the MCPB bundle and starts the built servers with dummy credentials, and reaches no Action1 API.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:23a1447915347a28a6f979071c105441e993f6dce47ea41ba5b96618f37a203e"
+        },
+        {
+          "resource": "repo://TESTING.md",
+          "version": "repo-file-v1:sha256:2c843d774b9233b1fdd22174338556e22116cb4839f140c55a4bb092e0a818cd"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b1b7d059c714e3f960ec14f2aa1f273",
+      "statement": "`connectHarness` builds the real server with `buildServer()`, connects a client through an in-memory transport pair and calls `tools/list` once, so every later tool result is validated against the advertised output schema.",
+      "evidence": [
+        {
+          "resource": "repo://tests/helpers/mcpHarness.ts",
+          "version": "repo-file-v1:sha256:772db6228359d138f80467f35b88c13e94751b8a837cb1f183497bf100d45668"
+        }
+      ]
+    },
+    {
+      "id": "claim_e20b0313595644a7998da618ad708d59",
+      "statement": "`setSweepEnv` sets the base credentials and test organization, clears every sweep switch and applies the requested ones, then calls `resetConfigCache()`; tests that depend on config must use it or reset the cache themselves.",
+      "evidence": [
+        {
+          "resource": "repo://tests/helpers/mcpHarness.ts",
+          "version": "repo-file-v1:sha256:772db6228359d138f80467f35b88c13e94751b8a837cb1f183497bf100d45668"
+        }
+      ]
+    },
+    {
+      "id": "claim_f32c8c2844c34667aefc724b8a191604",
+      "statement": "`stubSpecApi` replaces the global fetch with a fake Action1 that answers each request from the vendored OpenAPI spec with a minimal documented 200 record, closes list envelopes so walkers stop after one page, and answers an undocumented path with 404 while recording it with an undefined template so tests can assert that only documented operations are called.",
+      "evidence": [
+        {
+          "resource": "repo://tests/helpers/specStub.ts",
+          "version": "repo-file-v1:sha256:682a1c2c2789a17127cdde4207fbd5567b98d766de6340a171cc8f196a909210"
+        }
+      ]
+    },
+    {
+      "id": "claim_f882172b61f14c8f9d5ef5060050d886",
+      "statement": "The sweep tests derive tool arguments (`sweepToolArgs`) and responses (`stubSpecApi`, `specExample`) from tools/list and the vendored spec, so a new tool or spec operation is covered without a hand-written fixture.",
+      "evidence": [
+        {
+          "resource": "repo://tests/helpers/specFixtures.ts",
+          "version": "repo-file-v1:sha256:ad58f93dcd9df3a0fab9d1ee4c3bb409e1fb3e11cc19e497fd660d3bf26a09eb"
+        },
+        {
+          "resource": "repo://tests/helpers/toolArgs.ts",
+          "version": "repo-file-v1:sha256:59b9fe2c16410519e6f7648706537b9e003d0b43e25544f90307fcb6bfe8cf5c"
+        }
+      ]
+    },
+    {
+      "id": "claim_76e5b4c912ec4bd18c9d73a638657c58",
+      "statement": "The v0.5.0 compatibility baseline test fails if a tool, input property, resource, resource template or prompt argument disappears, if an input or prompt argument becomes required, or if baseline annotations or output schemas change; it does not compare input types or enum values.",
+      "evidence": [
+        {
+          "resource": "repo://tests/fixtures/tools-list.baseline.json",
+          "version": "repo-file-v1:sha256:f116a707b19f001ef042acda55212c52c9277d3ca4a26ef77d5e1013fa6b0073"
+        },
+        {
+          "resource": "repo://tests/integration/toolsListBaseline.test.ts",
+          "version": "repo-file-v1:sha256:51fb4ac17704fb67fead9ef4e1f4f732ae9783c7e664d245d422552dd0e08992"
+        }
+      ]
+    },
+    {
+      "id": "claim_06eed2ea05a3456a8fa4deb0902596b6",
+      "statement": "`tests/integration/evals.test.ts` checks every answer of `evals/action1-eval.xml` against the running server (template ids, parameters, tool names, detected platform values), so the evaluation suite cannot drift from the code without a failing test, although the LLM-driven harness itself is not run by the test suite.",
+      "evidence": [
+        {
+          "resource": "repo://evals/README.md",
+          "version": "repo-file-v1:sha256:4be6ffb5d8279314431e0104cbec8de22f5a0a8f3e91ba11de3df49f5abeee05"
+        },
+        {
+          "resource": "repo://tests/integration/evals.test.ts",
+          "version": "repo-file-v1:sha256:ac704b845af84f001c89434efd4a57005780a24012e97c0e990d669612e9cf26"
+        }
+      ]
+    },
+    {
+      "id": "claim_860fee5075bc4e809bad2b34aa8523dc",
+      "statement": "The security layer locks the destructive-guard truth table, the mutation and raw-request sweeps, the org allowlist in bodies, redaction of logs, errors and dry-run previews, PII masking, CSV formula sanitising and refusal of cross-origin redirects.",
+      "evidence": [
+        {
+          "resource": "repo://tests/security/destructiveGuard.matrix.test.ts",
+          "version": "repo-file-v1:sha256:0fc1b056386a3922c917e9707a8e7716f6e236c451a454d54ca29e5100533ea7"
+        },
+        {
+          "resource": "repo://tests/security/mutationSweep.test.ts",
+          "version": "repo-file-v1:sha256:9561e72c7558cce25936a58dcab96703ed0711274715c2444679bc7a18481a0c"
+        },
+        {
+          "resource": "repo://tests/security/orgAllowlist.test.ts",
+          "version": "repo-file-v1:sha256:2b0c79ee7ce74b5851008ea240854bdcd3521c16ce400fb53a42bc2397f47c9b"
+        },
+        {
+          "resource": "repo://tests/security/redirect.test.ts",
+          "version": "repo-file-v1:sha256:2772f0e3c3f78125668d5a9f89a5b6115f689e6625c10163b4f0adc56eb2dc19"
+        }
+      ]
+    },
+    {
+      "id": "claim_69a44a5bb29949c8b262865c7f3520a6",
+      "statement": "The unit test `noReviewReferences.test.ts` scans src, tests, scripts, docs, mcpb, evals, .github and root Markdown files and fails on review finding ids or pass labels, excepting BACKLOG.md.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/noReviewReferences.test.ts",
+          "version": "repo-file-v1:sha256:ceaafec36426908449d5ea52c3c7917b6eaebfa10eaa44ff2d3029accc0d17f8"
+        }
+      ]
+    },
+    {
+      "id": "claim_7214d7cbe67b49fabd57d402f1948582",
+      "statement": "`tests/unit/docsConsistency.test.ts` holds the Markdown docs to the repository: relative links and anchors resolve, no hand-written counts appear, and the coverage table matches the curated tools.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/docsConsistency.test.ts",
+          "version": "repo-file-v1:sha256:fa754f383ca0ab0cd379076c7650f2c9524c031672e2849f2d06974ce1f4b0af"
+        }
+      ]
+    },
+    {
+      "id": "claim_abeff7dcc1a247d986aaeaa7df94bb7f",
+      "statement": "The inspector smoke script and the live shape check are manual: they need a real Action1 tenant, are not run in CI, and the live shape check sends only GET requests and writes a report without record values.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:23a1447915347a28a6f979071c105441e993f6dce47ea41ba5b96618f37a203e"
+        },
+        {
+          "resource": "repo://TESTING.md",
+          "version": "repo-file-v1:sha256:2c843d774b9233b1fdd22174338556e22116cb4839f140c55a4bb092e0a818cd"
+        }
+      ]
+    },
+    {
+      "id": "claim_14401de18e7c415490199e0ef14eea03",
+      "statement": "The focused-test workflow is a single file run with `bunx vitest run <file> --reporter=dot`, and `bun run check` is the full local gate (lint with zero warnings, typecheck of source and tests, format check, then the tests); `bun run build` only compiles.",
+      "evidence": [
+        {
+          "resource": "repo://docs/CONTRIBUTING.md",
+          "version": "repo-file-v1:sha256:dd849164a49f120f7410f77dca59c0fc6dc3bf01ddf506351ba101aa5d3ca60a"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-15T00:25:14.572Z"
+  }
+}

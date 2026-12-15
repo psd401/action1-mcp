@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1ac5a125815672ad96514f6b5d5559183d651c55ea78735e7b97920dd0e72fb8",
+  "claims": [
+    {
+      "id": "claim_06b7b7bd9e0443249284dee8176e8ed3",
+      "statement": "The repository is an unofficial Model Context Protocol server for the Action1 RMM REST API (psd401 fork of mguttmann/action1-mcp). It runs on Node.js 22.12 or newer over stdio by default, or over stateless Streamable HTTP at POST /mcp when started with --http.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        },
+        {
+          "resource": "repo://src/http.ts#L112-L125",
+          "version": "repo-lines-v1:sha256:0b8f1e0e0c8eb411870702b8a895d9581c7326a4248adce5b71fb56b049ab0d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjOTllMDU5ZDEwYWJiMzNlYzA0NjhkM2E4NzkzMGI5MDQ3NmM1ZjhlMjUwOWM5YjJmYzMyZGE3NzczODMyY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZDFkZTA2ZDIzZGU0MDM3ZTM1ZjExMzQwMDkyZmI5MmIyNTBhMjljZDkxMjFhNzU4ZGRkM2FkYTJkNjA0NDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZWJmMGEzNTA2NjA4ZDNmNTU1MTVmZjMyZWVkOTA2MDdlNjA2MWNiMjQ2NWZjYzQ0ODAwODc3YmEwNmE2ZmMifQ"
+        },
+        {
+          "resource": "repo://src/index.ts#L76-L84",
+          "version": "repo-lines-v1:sha256:1881bedf328227b1bd925c332c3e73791d733413254fb5e53276327c18f0e9a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU5ZTlhOThlNzM4YzNhZjlmZTllNDVlM2E4MGE2NDQ2NDMyNTYyYzI3YTQ4MGEyNTNjNjA4ODIxYWNmNzAzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc5NzFmZjlmNWUyY2VkODI0ODk2OTQyOWRjOGNkY2FlOWE1ZGU3ZjgyYWM5NzcwOGU2ODUwOGQ1NmUxOGZmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGExZGMxNmIwN2UxOTdiZDAxMmJlMzc2OTVhNGE1OTdmOWJkMWViMjA5YjJjMDJiYzRjOTM2ODFlYzEwOGI0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDkxZGIwZTk5Y2JiYTI2OTc2MjA0NGExZWRjYjA5NmY5YjczZWExZmQyOWE4ZjU1YzlkZTY3NmNkMTVjMmMyMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f73b71fd4ce4dc698fb971bbc9a9327",
+      "statement": "The package is marked private and the repository has no publish step: package.json sets private to true and no GitHub workflow runs a package publish command.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:23a1447915347a28a6f979071c105441e993f6dce47ea41ba5b96618f37a203e"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3ab7a04da794b8ebb0f752859f87280",
+      "statement": "The destructive guard defaults to dry-run: a call without dry_run:false only previews the request. For an execution request the checks run in order: the ACTION1_ALLOW_DESTRUCTIVE master switch, then the ACTION1_ALLOW_ACCOUNT_OPS switch for account operations, then the per-call confirm:\"YES\" unless ACTION1_DESTRUCTIVE_AUTO_CONFIRM is on.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        }
+      ]
+    },
+    {
+      "id": "claim_621c4ce59d7f41ca8423fef0a25d8550",
+      "statement": "buildServer installs the server-wide tool policy and call instrumentation before any tool is registered. applyToolPolicy filters tools by ACTION1_TOOLSETS and makes every object input schema strict, so unknown arguments are rejected.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc8223162b3e440a9caa11c7bf215fb9",
+      "statement": "Server instructions are generated per process configuration by serverInstructions and sent at initialize. They include the guard policy text and, when ACTION1_ALLOWED_ORG_IDS is set, the organization restriction.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        }
+      ]
+    },
+    {
+      "id": "claim_008619d81d644a0494e90eaceb189332",
+      "statement": "The bun run check script chains lint, typecheck, typecheck:tests, format:check and the full vitest suite, and is the pre-PR validation the repository documents.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-15T00:25:14.572Z"
+  }
+}

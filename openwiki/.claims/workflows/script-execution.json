@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4ef7844459dfd610af08666e58f7458ebad5977210bb479a005f3fa15bfb9c55",
+  "claims": [
+    {
+      "id": "claim_f07dc41b12f44ba7aeaecd2c4f0023d2",
+      "statement": "For a single endpoint, the script tools and action1_execute_and_wait issue one endpoint detail GET (canonical managed-endpoint path, falling back to the managed list on 403 or 404) before the guard, so a dry run of those tools also makes that GET; group targets make no endpoint GET and require an explicit os.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/endpointInfo.ts",
+          "version": "repo-file-v1:sha256:79c43d2224f8e42fc706972fa98125ebf2435d8df9156bff1b09262298c8ca9e"
+        },
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        },
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_33b674266c6c4f4fb39e9a5ea73fad26",
+      "statement": "Platform resolution refuses Linux and unknown endpoints for script tools, and refuses an explicit os that contradicts the detected OS, both before any POST.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        },
+        {
+          "resource": "repo://src/utils/osDetect.ts",
+          "version": "repo-file-v1:sha256:652929abcd39fa8a4f368e7b49eede3aab2f9eaaadb2fcdc02e9425f744fef2a"
+        }
+      ]
+    },
+    {
+      "id": "claim_9abf1dd0c9074709a854f2b5514fc0b1",
+      "statement": "The connectivity check marks an endpoint offline when its status is not Connected or its last_seen is older than the configured stale threshold, and the abort is skipped only when skip_connectivity_check is set; Action1 reporting Connected alone does not make an endpoint online.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        },
+        {
+          "resource": "repo://src/utils/lastSeen.ts",
+          "version": "repo-file-v1:sha256:c9df390e8b897ae6e86f576d82d6947779de88cfb8700afe825332bd2589e0fc"
+        }
+      ]
+    },
+    {
+      "id": "claim_a42aa1e523f941948be6375df85e28cc",
+      "statement": "buildScriptRequest is the single OS switch for script payloads: Windows goes to POST /policies/instances/{org} with the run_powershell template, and macOS goes to POST /automations/instances/{org} with the run_script template.",
+      "evidence": [
+        {
+          "resource": "repo://src/payloads/macOsBash.ts",
+          "version": "repo-file-v1:sha256:b69cad9267a307691f3c556369fca445538570ba17f6d553afdc62b04156b7b7"
+        },
+        {
+          "resource": "repo://src/payloads/windowsPowerShell.ts",
+          "version": "repo-file-v1:sha256:3ccf5aefda9f329b293fbb4ea2e9e2d45e15ba726b9faaf700987b953a76db49"
+        },
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        }
+      ]
+    },
+    {
+      "id": "claim_51b29902a3944183a721f3f7c6af7a9e",
+      "statement": "checkActionParams validates deploy_package (including live repository version lookups, one GET per distinct package, also on dry runs), uninstall_program and run_script actions only; other templates such as run_powershell, reboot, deploy_update and run_data_collection pass through unchecked, and any problem throws ActionParamsError before the guard so nothing is sent.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/actionParams.ts",
+          "version": "repo-file-v1:sha256:e80296b173861d2e22ae87393fcc57f02b7403f1987d95ac80d2989d40fd45de"
+        },
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        }
+      ]
+    },
+    {
+      "id": "claim_8871edb6350345b9af89db9181ccb17b",
+      "statement": "startAction runs the destructive guard before the POST, and a dry run or refusal returns a redacted preview of the exact request without any POST; only an executed call reaches the POST.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        },
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        }
+      ]
+    },
+    {
+      "id": "claim_cdab36954b394fa5b23378cca4b025fb",
+      "statement": "The start POST in startAction is sent with retry:false, so Action1Client does not retry it after the request may have reached Action1.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts",
+          "version": "repo-file-v1:sha256:432d9ff62f6c7408e08d00b4b66e04f8cfb1c97b5f1ff2803859a7ad746f0526"
+        },
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        }
+      ]
+    },
+    {
+      "id": "claim_0482be80ce6242e7be6de51b4b83e391",
+      "statement": "action1_execute_and_wait sends its start POST without retry:false, so the client's method-based policy applies: for a POST only HTTP 429 and network failures before the send are retried, and a 5xx or a timeout after the send is not.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts",
+          "version": "repo-file-v1:sha256:432d9ff62f6c7408e08d00b4b66e04f8cfb1c97b5f1ff2803859a7ad746f0526"
+        },
+        {
+          "resource": "repo://src/client/retry.ts",
+          "version": "repo-file-v1:sha256:21422de56b4b15bf44702f27b2141c84497bca67bb98f9eeb7cf6ee035452c15"
+        },
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_a94cf10dd17d4aa79f8cef8ebaae6b38",
+      "statement": "When a create POST fails with HTTP 400 whose body names 'automation instance with id=<id> not found' on a three-segment create path, the client reads that run back once with GET /automations/instances/{org}/{id} and never re-sends the POST; a returned run is treated as created with a warning, and an unconfirmed run yields an error naming the run and saying it may have started.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        },
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c53d447b79d493bb8a2d1513e3a4d90",
+      "statement": "Cancellation during the created-despite-400 read-back is re-thrown rather than reported as the 400, and any other 400 is not read back and surfaces as a rejected start.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4942e6eaba1475b82697da17f587320",
+      "statement": "For action1_execute_and_wait a start failure with a 4xx status is reported as nothing started, while a 5xx, timeout or reset after the send appends a note that the action may have started and directs the caller to action1_list_recent_automations; startAction does not add that note and rethrows non-400 failures unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        },
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_4df710a3c6d945d48e8b991fcc804fcb",
+      "statement": "A start response with no string id or instance_id is reported as an error rather than a success carrying an undefined instance id: startedJobResult returns no_instance_id for script and template tools, and execute_and_wait tells the caller not to re-run blindly.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        },
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a6587daf278480c90dbb5a53a766835",
+      "statement": "Once the instance id exists, action1_execute_and_wait logs action_started, announces the id with a progress 0 notification when the client sent a progress token, and reports any later failure with the instance id and a do-not-re-run instruction.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_119695428c3b42bea091475c1f9e0545",
+      "statement": "waitForInstance polls GET /automations/instances/{org}/{id} until a status that isTerminalAutomationStatus accepts; a Running instance at 100 percent continues to be polled, and the deadline is checked only at the top of the loop, so the wait can exceed timeout_seconds by up to one poll interval.",
+      "evidence": [
+        {
+          "resource": "repo://src/spec/entities.ts",
+          "version": "repo-file-v1:sha256:af664a007be29c56b3f14a2013c7bb3c1ae06c93d221c6c0c5142b74c28f00cb"
+        },
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_b05dbece53694014a5cf3ec7a9dabf36",
+      "statement": "Polling sends one MCP progress notification per poll only when the request carries a progress token, and progress notification failures never fail the wait.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b7bbe296735493c9e209f03682f9679",
+      "statement": "After a terminal status, action1_execute_and_wait reads the endpoint-results details for the endpoint and returns output with lifecycle status markers stripped, so script output reaches the caller without status noise.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        },
+        {
+          "resource": "repo://src/utils/filterOutput.ts",
+          "version": "repo-file-v1:sha256:58bc41fafc8a7b8b5f9fd4d2ba7fc262f9c3d29db6a86937043d90fd4f1571b0"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b2d1eaaa9804f13b1179cd764cbba0a",
+      "statement": "action1_reboot_endpoint runs its connectivity probe in a beforePost hook after the guard, so a dry run makes no endpoint GET, and the probe is skipped for group targets and when skip_connectivity_check is set; the reason is that a reboot sent to an offline endpoint queues until the next check-in.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/execution.ts",
+          "version": "repo-file-v1:sha256:7953c2d4a2acab7be52f1199bf47fc8af1947f1e23f43fcf029787a2d60a9da1"
+        },
+        {
+          "resource": "repo://src/tools/startAction.ts",
+          "version": "repo-file-v1:sha256:6897e9366ac22bb61622efb0620621d5c40536c3f48b4477f37fcabee23b2a47"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1d55341360242ac949f8d6221e39939",
+      "statement": "Template tools (deploy_update, deploy_package, uninstall_program, run_data_collection) perform no OS routing and no connectivity probe; they build a policy body and go through startAction, so they are guarded and POSTed like the script tools.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/execution.ts",
+          "version": "repo-file-v1:sha256:7953c2d4a2acab7be52f1199bf47fc8af1947f1e23f43fcf029787a2d60a9da1"
+        }
+      ]
+    },
+    {
+      "id": "claim_9096f85cea1b401091fb1bcfd5676904",
+      "statement": "action1_wait_for_automation is read-only and idempotent: it polls an existing instance and optionally fetches output for an endpoint, and it never starts an action.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_adbf840a9e0145c58b7b1cf96d524040",
+      "statement": "The Windows policies create path /policies/instances/{org} is not in the pinned API spec and is listed as an undocumented endpoint in the codegen spec data.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/spec/known-undocumented-endpoints.json",
+          "version": "repo-file-v1:sha256:0f011b61c6b1396b0f54aa696c990f4d6c6b0a85ff7532e893a5710c52f22fa0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-15T00:25:14.572Z"
+  }
+}

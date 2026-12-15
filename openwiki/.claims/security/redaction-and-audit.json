@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:93e543846934db21ba2f6c76b9b78488523ebfe95aea8365338a8b8343fbc79c",
+  "claims": [
+    {
+      "id": "claim_43b4ff55cf1646909124cbd6557133be",
+      "statement": "Operational output goes to stderr as one JSON object per line via the logger, while stdout is reserved for MCP traffic; the server deliberately exposes no MCP logging capability and logs at the level set by ACTION1_LOG_LEVEL.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        },
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e002d51a52f489ba1726183c107a2cc",
+      "statement": "The logger's redact function masks values of credential-shaped keys (authorization, api key, access/refresh/id tokens, client secret, secret, password, bearer, cookie, set-cookie, x-action1-token, bare token) as [REDACTED], and masks credential-looking free text such as Bearer tokens, api-key prefixes, sk- keys, bare JWTs, URL basic-auth credentials and credential key/value pairs; it truncates beyond depth 6, renders binary buffers as length placeholders and guards circular references.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        },
+        {
+          "resource": "repo://tests/security/redaction.test.ts",
+          "version": "repo-file-v1:sha256:95f87e7a76d5a6154bf86717c8f60b0b18e9cd698b8b549a023e3996063113db"
+        },
+        {
+          "resource": "repo://tests/unit/logger.test.ts",
+          "version": "repo-file-v1:sha256:2f5f50b14e29316d4f4db6453976efbb4e6804eea09f71e6ff5c18eacfe50065"
+        }
+      ]
+    },
+    {
+      "id": "claim_44ac6b914624440db549f4371a0c69fd",
+      "statement": "Each log line's meta is size-capped: a serialised meta above 8 KiB is replaced by a truncation marker containing the original size and a 4 KiB prefix; the message itself is also redacted.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        },
+        {
+          "resource": "repo://tests/unit/loggerThrottle.test.ts",
+          "version": "repo-file-v1:sha256:e3c84971128d2a2e279184866a5f8c2b62527f787b879893ec3d2858ac6930c3"
+        }
+      ]
+    },
+    {
+      "id": "claim_4316e71e3e8841c1b5d216fedcd38c2c",
+      "statement": "Successful tool results and resource reads pass through redactSecretKeys, which masks credential-shaped keys at any depth up to 256 while leaving other values and all strings untouched, so legitimate script output is not altered by the free-text patterns.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/index.ts",
+          "version": "repo-file-v1:sha256:226a75c63ea2e206be18582994928dda6fb6991c2494d64f167ad249bf149cd0"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts",
+          "version": "repo-file-v1:sha256:4bce668e8305093c76f962ab02ce306b197eb77646bcc0b1e77ec7f50659fcbb"
+        },
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        },
+        {
+          "resource": "repo://tests/security/successRedaction.test.ts",
+          "version": "repo-file-v1:sha256:f1e60a914c8f2a9547fee7b782abed5db8235f9117807174f9e411182023d687"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfa02fe754514cc28f4130d3dda38341",
+      "statement": "The dry-run preview of a guarded call is passed through redactPreview, which is defined in the logger module and has no depth cut-off at 6: it masks credential-shaped keys and applies the free-text secret patterns to strings, and only truncates at depth 256, so the reviewer sees every value that will be sent.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        },
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        },
+        {
+          "resource": "repo://tests/security/dryRunRedaction.test.ts",
+          "version": "repo-file-v1:sha256:1063733bdad264d759c94dee76db58f8dc8e5bc8fd7720ef11a69ca3014c00da"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c4207a3b6e84ebfb524095bd4a04742",
+      "statement": "Upstream error text is redacted at construction: Action1ApiError stores a redacted body, its message and tool error text carry the origin and path only with the query string dropped and secret-shaped values masked, and the first 500 characters of the body are included.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/errors.ts",
+          "version": "repo-file-v1:sha256:61e6378218e63d430e82a2a08291d625b1922a2d630a7bdc2bf3dfd404deb613"
+        },
+        {
+          "resource": "repo://tests/security/errorRedaction.test.ts",
+          "version": "repo-file-v1:sha256:11c77726e6727f41e3e78f168681282b7c5de3e4fba0399a348b60719fc6feab"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa24fdd89b814d94ad069f80858e71da",
+      "statement": "ACTION1_REDACT_PII is an opt-in switch that replaces the values of personal-data keys with the placeholder [REDACTED:pii] in both the text and structured channels of tool results, in resource reads, in upstream error bodies and in text or CSV bodies returned by the Action1 client.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts",
+          "version": "repo-file-v1:sha256:432d9ff62f6c7408e08d00b4b66e04f8cfb1c97b5f1ff2803859a7ad746f0526"
+        },
+        {
+          "resource": "repo://src/client/errors.ts",
+          "version": "repo-file-v1:sha256:61e6378218e63d430e82a2a08291d625b1922a2d630a7bdc2bf3dfd404deb613"
+        },
+        {
+          "resource": "repo://src/resources/index.ts",
+          "version": "repo-file-v1:sha256:226a75c63ea2e206be18582994928dda6fb6991c2494d64f167ad249bf149cd0"
+        },
+        {
+          "resource": "repo://src/tools/helpers.ts",
+          "version": "repo-file-v1:sha256:4bce668e8305093c76f962ab02ce306b197eb77646bcc0b1e77ec7f50659fcbb"
+        },
+        {
+          "resource": "repo://src/utils/pii.ts",
+          "version": "repo-file-v1:sha256:c8bb8abfd684adce6496a044d24f7a5d3502654fdf3ec12c321c7deacc8f6e1a"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b38770e5a574834a584101f66b86f4f",
+      "statement": "The personal-data key set is derived from the vendored Action1 OpenAPI spec and checked by tests: every spec property with an email, IPv4 or IPv6 format or a matching IP, address, AD, name, user, phone, serial or MAC name must be masked, and the sweep tests fail when a read tool or write result exposes personal data with redaction on.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/pii.ts",
+          "version": "repo-file-v1:sha256:c8bb8abfd684adce6496a044d24f7a5d3502654fdf3ec12c321c7deacc8f6e1a"
+        },
+        {
+          "resource": "repo://tests/security/pii.test.ts",
+          "version": "repo-file-v1:sha256:b8b6f68302703d0cc1879772072a848879cb2d62cd8ace3a5d4427e6d35a0d15"
+        },
+        {
+          "resource": "repo://tests/security/piiSweep.test.ts",
+          "version": "repo-file-v1:sha256:90333d480da466dd5485887b9d0fd88a00406aef73e2a5f3adb6e4dab7c39ea5"
+        }
+      ]
+    },
+    {
+      "id": "claim_916b951d74b640ef853fc47d63994622",
+      "statement": "CSV exports are masked by column header: redactPiiInCsv parses RFC 4180 records, detects the delimiter, and replaces non-empty cells of personal-data columns with the PII placeholder, returning text without such a header unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/pii.ts",
+          "version": "repo-file-v1:sha256:c8bb8abfd684adce6496a044d24f7a5d3502654fdf3ec12c321c7deacc8f6e1a"
+        },
+        {
+          "resource": "repo://tests/security/pii.test.ts",
+          "version": "repo-file-v1:sha256:b8b6f68302703d0cc1879772072a848879cb2d62cd8ace3a5d4427e6d35a0d15"
+        }
+      ]
+    },
+    {
+      "id": "claim_9417adc449d34d6ab67215b7a9d2a906",
+      "statement": "Spreadsheet exports neutralise formula injection: sanitizeCsvFormulas prefixes cells beginning with formula triggers (=, +, -, @, tab, carriage return, after optional whitespace) so spreadsheet applications do not run them, while plain negative numbers and phone numbers are left intact.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/wrappers/index.ts",
+          "version": "repo-file-v1:sha256:22837eacf0198224221ffa4c3e78ef384a193cd4a16ef3b9fa04423df4f67ed1"
+        },
+        {
+          "resource": "repo://src/utils/csv.ts",
+          "version": "repo-file-v1:sha256:6476ea8ff9292ceb375eecd682cdf92291c2166243bc77dbe1f7560fc9dbc9a1"
+        },
+        {
+          "resource": "repo://tests/security/csvSanitize.test.ts",
+          "version": "repo-file-v1:sha256:cdb3f46c66f768fcfbec408e4ba03698ba3bc8fc10ec591334672df6952c6212"
+        }
+      ]
+    },
+    {
+      "id": "claim_c19a07f1ba9e4480aa3de6a09e1f504a",
+      "statement": "log.audit writes at level notice and is exempt from both the ACTION1_LOG_LEVEL filter and the throttle, so audit events are kept even when routine logging is lowered or sampled.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        },
+        {
+          "resource": "repo://tests/integration/auditTrail.test.ts",
+          "version": "repo-file-v1:sha256:01a0e166c857ac3a0fe890deeb391e4f182851c0caad53e0d8635931f0fe5cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_b59d42099bba4ae48a47ae32d9559a97",
+      "statement": "The throttle only applies to debug and info entries: beyond 1 000 such entries per minute, roughly one in ten is written and a logger_throttled notice reports how many were dropped in the window; warn, error and notice entries are never sampled.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        },
+        {
+          "resource": "repo://tests/unit/loggerThrottle.test.ts",
+          "version": "repo-file-v1:sha256:e3c84971128d2a2e279184866a5f8c2b62527f787b879893ec3d2858ac6930c3"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c8498872785451891d4eb493f2a2960",
+      "statement": "logFatal writes a critical JSON line with a redacted message and error for an error that ends the process, bypassing the level filter and the throttle; the entry point uses it for uncaught exceptions, unhandled rejections and start-up failures.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.ts",
+          "version": "repo-file-v1:sha256:5da3febac81bf3e9cc610c7c2f43a0657b4f40278072b1c01230c17bb1353ec6"
+        },
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        },
+        {
+          "resource": "repo://tests/unit/loggerFatal.test.ts",
+          "version": "repo-file-v1:sha256:c205dab2a012d77be552a006fdc2297cd42fd50f2d50c822cff345c7663aaa74"
+        }
+      ]
+    },
+    {
+      "id": "claim_feb7e3f45e0b4c978c08096ec12e06d7",
+      "statement": "Every log line written during a tool call or resource read carries that call's request_id, a random UUID created per request in a RequestContext; lines written outside a request carry no request_id.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/logger.ts",
+          "version": "repo-file-v1:sha256:0f59f83e4a0af4aee139fde7fa0fd40d38d3473287fc37d2508585c9b33f029a"
+        },
+        {
+          "resource": "repo://src/utils/requestContext.ts",
+          "version": "repo-file-v1:sha256:c3539776d92191e84e7a797b65075a71e7b44a7b672b9e97932fa236a1637ea2"
+        },
+        {
+          "resource": "repo://tests/unit/loggerFatal.test.ts",
+          "version": "repo-file-v1:sha256:c205dab2a012d77be552a006fdc2297cd42fd50f2d50c822cff345c7663aaa74"
+        }
+      ]
+    },
+    {
+      "id": "claim_11fa4b67c82e4aa496c2f9035cdd46ba",
+      "statement": "Every tools/call produces exactly one tool_call log event with tool, duration_ms, outcome (ok, error, dry_run or refused), upstream_status, attempts, org and caller, plus error text on failure; it is logged at info, or at warn when the outcome is error, and it is not an audit event.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        },
+        {
+          "resource": "repo://tests/integration/auditTrail.test.ts",
+          "version": "repo-file-v1:sha256:01a0e166c857ac3a0fe890deeb391e4f182851c0caad53e0d8635931f0fe5cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_13eb8afcaa9548b68eb48b2a7aeba1e4",
+      "statement": "destructive_executed is written by noteExecutionSent only when the destructive guard has approved the current tool call; the client calls it right before the first send of each state-changing request, so pre-flight aborts and refusals produce no executed event, and retries of the same request do not write another one.",
+      "evidence": [
+        {
+          "resource": "repo://src/client/action1Client.ts",
+          "version": "repo-file-v1:sha256:432d9ff62f6c7408e08d00b4b66e04f8cfb1c97b5f1ff2803859a7ad746f0526"
+        },
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        },
+        {
+          "resource": "repo://src/utils/audit.ts",
+          "version": "repo-file-v1:sha256:70c16b0d4fe9c55c02cb8ba3703435ead1bf4aeb41df9a218d7b8aedb5ebbb42"
+        },
+        {
+          "resource": "repo://tests/integration/auditTrail.test.ts",
+          "version": "repo-file-v1:sha256:01a0e166c857ac3a0fe890deeb391e4f182851c0caad53e0d8635931f0fe5cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_c16f8942e7c545968b24169a6978cef4",
+      "statement": "The destructive_executed event records the tool, method, path without query or fragment, org, account_op flag, the SHA-256 hex digest of the exact serialised request body (null for a body-less request) and the caller; it shares request_id with its tool_call event and is written before it.",
+      "evidence": [
+        {
+          "resource": "repo://src/utils/audit.ts",
+          "version": "repo-file-v1:sha256:70c16b0d4fe9c55c02cb8ba3703435ead1bf4aeb41df9a218d7b8aedb5ebbb42"
+        },
+        {
+          "resource": "repo://tests/integration/auditTrail.test.ts",
+          "version": "repo-file-v1:sha256:01a0e166c857ac3a0fe890deeb391e4f182851c0caad53e0d8635931f0fe5cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_6394f2b24eb34b90b9d9549346447f79",
+      "statement": "When a destructive call is approved outside a tool call context, for example from scripts or tests, the guard itself writes destructive_executed with the account_op flag and body digest, because no client hook can carry the approval.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        }
+      ]
+    },
+    {
+      "id": "claim_6768169a2f6d4f669c28b2fdc2ac34ea",
+      "statement": "The guard writes destructive_dry_run at info for previews and destructive_refused at audit level with a reason among destructive_disabled, account_ops_disabled, confirm_missing, config_invalid and org_not_allowed; an unloadable configuration refuses execution but still allows a preview.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        },
+        {
+          "resource": "repo://tests/integration/auditTrail.test.ts",
+          "version": "repo-file-v1:sha256:01a0e166c857ac3a0fe890deeb391e4f182851c0caad53e0d8635931f0fe5cc1"
+        }
+      ]
+    },
+    {
+      "id": "claim_70a2612731f840a58e910261082841b9",
+      "statement": "The workflow action1_execute_and_wait writes an action_started audit event with the instance id, org and endpoint id as soon as the start response returns an instance id, before polling, so a started run is recorded even if the client times out.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/workflows.ts",
+          "version": "repo-file-v1:sha256:0bb027a3a2242f60ead2eb18a0a95f061da2e47b78695629e24ae775e8f1646c"
+        }
+      ]
+    },
+    {
+      "id": "claim_8324b36954944ead9924a74ba23df2d0",
+      "statement": "HTTP rejections (http_auth_failed, http_host_rejected, http_origin_rejected, http_rate_limited) are audit lines deduplicated per event, reason and peer address within 60 seconds, reporting suppressed_since_last; the bearer token is never logged, only a 12-hex SHA-256 prefix (token_id) on caller records of accepted HTTP requests.",
+      "evidence": [
+        {
+          "resource": "repo://src/http.ts",
+          "version": "repo-file-v1:sha256:80e8a53974a7da71f3362f8e1c0a1c6a5960f1efde5de064c9e35a5c04253bfa"
+        },
+        {
+          "resource": "repo://src/utils/requestContext.ts",
+          "version": "repo-file-v1:sha256:c3539776d92191e84e7a797b65075a71e7b44a7b672b9e97932fa236a1637ea2"
+        }
+      ]
+    },
+    {
+      "id": "claim_71c4cbf01a3b4ce4aebf9c692e2300d7",
+      "statement": "Audit and tool_call events identify the caller: stdio requests record transport stdio, while HTTP requests record the transport http with the peer address, a user agent truncated to 200 characters and the token_id of the accepted bearer token.",
+      "evidence": [
+        {
+          "resource": "repo://src/http.ts",
+          "version": "repo-file-v1:sha256:80e8a53974a7da71f3362f8e1c0a1c6a5960f1efde5de064c9e35a5c04253bfa"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        },
+        {
+          "resource": "repo://src/utils/requestContext.ts",
+          "version": "repo-file-v1:sha256:c3539776d92191e84e7a797b65075a71e7b44a7b672b9e97932fa236a1637ea2"
+        }
+      ]
+    },
+    {
+      "id": "claim_8107bd7ba93b4fc9b873567bf25cf40a",
+      "statement": "At start-up buildServer logs a guard_config info event with the destructive, auto-confirm, account-ops, org allowlist, enterprise-ops, toolset and redact_pii settings once per process, and logs auto_confirm_enabled at warn when auto-confirm is on.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-15T00:25:14.572Z"
+  }
+}
