@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7cbf440f59063ea1bde7611085e053ed78d70d12000ee113b8bfe81b57b2ac03",
+  "pageVersion": "sha256:6c05ed5ff0f632104002694d2ad62d90d7a4fd683784c9dd92b967eb5dba6b82",
   "claims": [
     {
       "id": "claim_d760d1f2976c47aa84ade23421eda092",
@@ -36,7 +36,7 @@
     },
     {
       "id": "claim_76d048809343445690a804099c2fe9bd",
-      "statement": "glama.json is kept as upstream metadata that names mguttmann as the sole maintainer under Glama's server schema; it is not used to publish anything in this fork.",
+      "statement": "glama.json is kept as upstream metadata that names the upstream maintainer as the sole maintainer under Glama's server schema; it is not used to publish anything in this fork.",
       "evidence": [
         {
           "resource": "repo://glama.json",
@@ -599,10 +599,76 @@
           "version": "repo-lines-v1:sha256:751c38fbb69bfbbdc4364ad67e20656a17f43230996a1837ffd32cc853edf5b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNjg5ZmYzODAwNzMyY2Y3MjQyMDE2MWY3MTc0MzdkMjYyZjc4M2Q3MDgyZGNlODY0ZThiZTE1OTdiYTRmMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YmQ5MjU1ODAzMzZlZmYwOTVmMTU1ZGE5OGNiMjM5ZmVkY2JiZGMxMWZiMmZiNDY0NTQ0NTVkYzUxMzZjZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNTgyMTk0YWUwYTVhYTRjNDUzOTBmMmViZGNhN2IwZTgzNDFkMDE2MzBmOGViODQ1YTRkMDFhNjA3Zjk5NzIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_3c05eb7b5ef34341a6cb299d06b223df",
+      "statement": "CLAUDE.md's agent setup rules govern the handling of Action1 credentials: the agent never asks for, reads, stores or repeats the API client ID or secret, and the user enters the five Claude Desktop wizard fields (base URL, organization ID, client ID, client secret, and the allow-destructive checkbox) directly into the install dialog; the base URL default is the Europe region, and a client ID or secret that was ever pasted into a chat must be treated as exposed and replaced with a new credential.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:a58265b3edf5d2af350b914e62474beee712a5525b024aa720068d86eca5a8d9"
+        },
+        {
+          "resource": "repo://mcpb/manifest.json#L27-L84",
+          "version": "repo-lines-v1:sha256:2420a274b5529dfe00045f96c3f457d7dc27a84614da7e1e89872f4164b7131b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5MTAyZDBmNTA2NjlhZjk5NzEzYjQxMGU5MzUzY2IzYmVlMzUxZmY1NzY5NWNmZDg2MWQxN2Y2OWY1MGIwNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlOGU5NGFlMGMxMjk1NTY1MTVkMzI0NjdhMzEzYzRjMWRiMWQzZDk0ZjZkMDZlMWM0MmE1ZThlMmY0Yjc1ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MDUxZjM3ZTA3ZDRjYjE4Y2FjZTcwN2UwM2ZlMTA0OTYxYzcxYWFlNTYwZWQ5MWRjMWMxZmFkZTEzYzg4NDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09e2652c85d248d38da682bd8af491c0",
+      "statement": "CLAUDE.md makes the setup flow stop and ask the user at the points marked ASK USER: when Node is below 22.12, bun is below 1.3 or bun is missing, when Claude Desktop or any other prerequisite is missing, and when bun install --frozen-lockfile fails; the agent does not install Node, bun or Claude Desktop itself and does not offer upstream's release downloads or npm package.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:a58265b3edf5d2af350b914e62474beee712a5525b024aa720068d86eca5a8d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b39eef780ae40059eae6737d0c10044",
+      "statement": "In the CLAUDE.md verification step, a missing tool list means the bundle did not install, a 401 or auth error means the client ID, secret or regional base URL is wrong and must be re-entered in the extension's Configure dialog, and a 403 means the credential's role lacks that permission; for the 403 case the agent points the user to docs/permissions.md and to the action1://me resource or the check-my-permissions prompt, which both exist in the server.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:a58265b3edf5d2af350b914e62474beee712a5525b024aa720068d86eca5a8d9"
+        },
+        {
+          "resource": "repo://src/prompts/index.ts#L247-L247",
+          "version": "repo-lines-v1:sha256:ed8d531d7ce8d13f091d512f0ac58f821d8cdb76298f49b4569bc8cab8367df8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ4ZDUzMWQ3Y2U4ZDEzZjA5MWQ1MTJmMGFjNThmODIxZDhjZGI3NjI5OGY0OWI0NTY5YmM4Y2FiODM2N2RmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ4ZDUzMWQ3Y2U4ZDEzZjA5MWQ1MTJmMGFjNThmODIxZDhjZGI3NjI5OGY0OWI0NTY5YmM4Y2FiODM2N2RmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjEzMWMzZjY0ZmQwYTljYzk3MTY1NzY5YmNlYTNlODNkNGY3Mjk2ZWFkNWY5YzAwNWNhYzNiNTU3NTQ1Yjc1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA1YjM2NzllMTE5Y2ZhYzViOTJiYzdhZDFlYTQ1YzUwYzdmZGNkNDNmMTUzMmJmZDMzMjhlMWJkYTQ5ODFiOSJ9"
+        },
+        {
+          "resource": "repo://src/resources/index.ts#L83-L83",
+          "version": "repo-lines-v1:sha256:bee8979a444003593325a1e19d218102df9215a817ea7c763c508635b73ed445:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVlODk3OWE0NDQwMDM1OTMzMjVhMWUxOWQyMTgxMDJkZjkyMTVhODE3ZWE3Yzc2M2M1MDg2MzViNzNlZDQ0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVlODk3OWE0NDQwMDM1OTMzMjVhMWUxOWQyMTgxMDJkZjkyMTVhODE3ZWE3Yzc2M2M1MDg2MzViNzNlZDQ0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTgzMjZiYWI5YWJlMGU0Yjg4Nzc5NzlkNjc2ODVhMGI3M2EzMWIwMWQ0MWM4Mzg5ODlmODI0OTI2NmUxOWEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWNmZDk1NjQ1NDdlMTE4Njk5ZDllN2RjODNmYzY4ZDQzZGQyMTZkYThkZGU0MTBhYzZjNjc1ZWNkNTMzMmRhNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bcbebb3c3ec459db960291c5473cc79",
+      "statement": "CLAUDE.md forbids the agent from creating or modifying any .env file, editing claude_desktop_config.json by hand, installing or running the upstream npm package, downloading upstream release bundles, enabling destructive operations without the user's explicit decision, or testing state-changing tools during verification; for hosts other than Claude Desktop, the documented path stores credentials with scripts/keychain-store.sh and sets ACTION1_KEYCHAIN=true.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:a58265b3edf5d2af350b914e62474beee712a5525b024aa720068d86eca5a8d9"
+        },
+        {
+          "resource": "repo://scripts/keychain-store.sh",
+          "version": "repo-file-v1:sha256:a11af7ebdf85902a9855cd1cc4d66f6558e8b4e28c4ae3fe6eecbfb82f2307ab"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cbd6b01f09a4ce3ac917db2daee1b56",
+      "statement": "The CLAUDE.md update flow re-runs git pull, bun install --frozen-lockfile and bun run build:mcpb from the checkout and then re-installs the new .mcpb through Claude Desktop's Extensions settings, with stored settings carried over so the wizard does not ask again.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:a58265b3edf5d2af350b914e62474beee712a5525b024aa720068d86eca5a8d9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-15T00:25:14.572Z"
+    "at": "2026-12-21T08:06:30.340Z"
   }
 }
