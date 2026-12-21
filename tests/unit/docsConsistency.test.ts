@@ -64,6 +64,8 @@ function anchorsOf(file: string): Set<string> {
 }
 
 const GENERATED_DOCS = new Set(["docs/_coverage_table.md", "docs/permissions.md"]);
+// Web and mail links, and PSD Atlas records, which must be well formed: atlas:node/<uuid>.
+const NOT_A_FILE = /^(https?:|mailto:|atlas:node\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$)/i;
 const files = markdownFiles();
 const rel = (f: string) => relative(root, f).split("\\").join("/");
 
@@ -80,7 +82,7 @@ describe("Markdown docs", () => {
         const text = line.replace(/`[^`]*`/g, "");
         for (const m of text.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
           const target = m[1]!;
-          if (/^(https?:|mailto:)/i.test(target)) continue;
+          if (NOT_A_FILE.test(target)) continue;
           const [pathPart, anchor] = target.split("#") as [string, string | undefined];
           const dest = pathPart === "" ? file : resolve(dirname(file), decodeURI(pathPart));
           if (!existsSync(dest)) {

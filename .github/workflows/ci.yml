@@ -1,8 +1,8 @@
 name: CI
 
+# pull_request, not push to main: a check doesn't re-run after the merge
+# (psd-dev-standards standards/06 §4, Runner minutes).
 on:
-  push:
-    branches: [main]
   pull_request:
   # Weekly run so new advisories (bun audit) and a broken toolchain show
   # up even when nobody pushes.
@@ -247,10 +247,55 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run test:e2e
 
+  changes:
+    # Docs-only skip for cross-os (psd-dev-standards standards/06 §4,
+    # Runner minutes): a pull request is docs-only when every changed file
+    # is Markdown (**/*.md) or openwiki/.last-update.json. One other file
+    # and cross-os runs. Any other event (schedule, manual) runs it too.
+    # This decision runs on Linux so a docs-only PR starts no macOS or
+    # Windows runner. The Linux jobs above still build the bundle and
+    # start the server on every PR.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.diff.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR merge commit and its first parent, the base branch.
+          fetch-depth: 2
+          persist-credentials: false
+      - name: List changed files
+        id: diff
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          docs_only=false
+          if [ "$EVENT_NAME" = pull_request ]; then
+            # --no-renames lists a moved file under its old path too, so
+            # moving code to a .md name still runs cross-os.
+            files="$(git diff --no-renames --name-only HEAD^1 HEAD)"
+            printf '%s\n' "$files"
+            if [ -n "$files" ]; then
+              docs_only=true
+              while IFS= read -r f; do
+                case "$f" in
+                  *.md|openwiki/.last-update.json) ;;
+                  *) docs_only=false ;;
+                esac
+              done <<< "$files"
+            fi
+          fi
+          echo "docs_only=$docs_only" | tee -a "$GITHUB_OUTPUT"
+
   cross-os:
     # Windows and macOS: build the MCPB bundle (scripts/build-mcpb.sh runs
     # in Git Bash on Windows), then start the compiled stdio server and
     # the unpacked bundle and check that they list the baseline tools.
+    # Skipped on a docs-only PR (job changes). !cancelled(): if changes
+    # fails, its output is empty and cross-os runs rather than skips.
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:

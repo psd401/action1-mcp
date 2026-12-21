@@ -1,19 +1,19 @@
 ---
 type: Architecture
 title: Configuration and credentials
-description: The validated environment schema (EnvSchema and loadConfig), the ENV_VARS documentation table that drives --help and .env.example, org resolution, strict flag parsing, the optional macOS Keychain source and the MCPB user_config mapping. Use it to change settings or to trace where credentials come from.
+description: The validated environment schema (EnvSchema and loadConfig), the ENV_VARS documentation table that drives --help and .env.example, org resolution, strict flag parsing, the optional macOS Keychain source, the MCPB user_config mapping and the agent-driven setup rules in CLAUDE.md. Use it to change settings or to trace where credentials come from.
 tags: [configuration, environment, keychain, mcpb, credentials, zod]
 openwiki:
   roles: [architecture, operations]
   change_kinds: [configuration, public-api]
-  source_paths: [src/config.ts, src/keychain.ts, .env.example, scripts/keychain-store.sh, mcpb/manifest.json, CLAUDE.md]
+  source_paths: [src/config.ts, src/keychain.ts, .env.example, scripts/keychain-store.sh, mcpb/manifest.json, CLAUDE.md, docs/INSTALLATION.md]
   symbols: [EnvSchema, ENV_VARS, loadConfig, resetConfigCache, resolveOrgId, assertOrgAllowed, ConfigError, parseTrustProxy, readKeychainItem, KEYCHAIN_KEYS]
   test_paths: [tests/unit/config.test.ts, tests/unit/configEnv.test.ts, tests/unit/keychain.test.ts, tests/unit/keychainStore.test.ts, tests/unit/mcpbManifest.test.ts]
   invariants: ["Every env key must be documented in ENV_VARS (compile-time) and in .env.example (unit test, except the macOS-only ACTION1_KEYCHAIN).", "Empty env values count as unset.", "Flag values must be true/1/yes or false/0/no; anything else aborts startup."]
   validation_commands: ["bunx vitest run tests/unit/config.test.ts tests/unit/configEnv.test.ts tests/unit/keychain.test.ts --reporter=dot"]
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-11-30T08:07:29.008Z
+  - by: openwiki/0.9.0
+    at: 2026-12-21T08:06:30.340Z
 sources:
   - id: openwiki-source-5f5b95b3d6a215fa02ceb945
     resource: repo://.env.example
@@ -21,10 +21,14 @@ sources:
     resource: repo://.gitignore
   - id: openwiki-source-a2371d6362e5db4bc834ad03
     resource: repo://CLAUDE.md
+  - id: openwiki-source-bb241754e70259fd67d23952
+    resource: repo://docs/INSTALLATION.md
   - id: openwiki-source-3ec59b00d289a615f79b6f15
     resource: repo://docs/SECURITY.md
   - id: openwiki-source-f905f7f25219079618b8b843
     resource: repo://mcpb/manifest.json
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
   - id: openwiki-source-c171fe32fa91630ca72eff78
     resource: repo://scripts/keychain-store.sh
   - id: openwiki-source-2b68006c6421e01c95988dcc
@@ -45,7 +49,7 @@ sources:
     resource: repo://tests/unit/keychain.test.ts
   - id: openwiki-source-1837295cfa40cea75f040e80
     resource: repo://tests/unit/mcpbManifest.test.ts
-generated: { by: "openwiki/0.7.2", at: "2026-11-30T08:07:29.008Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:30.340Z" }
 ---
 
 # Configuration and credentials
@@ -137,13 +141,19 @@ The manifest deliberately exposes only these five variables. It does not map `AC
 
 ## Agent setup and repository rules
 
-`CLAUDE.md` is the agent-driven setup path for installing the bundle into Claude Desktop. It tells the agent to:
+`CLAUDE.md` is the agent-driven shortcut for installing the Action1 MCP bundle into Claude Desktop. It applies when the checkout owner asks an AI coding agent to set the server up. Development work follows `docs/CONTRIBUTING.md` instead. The agent reads the whole file first, runs the steps in order, and stops to ask the user only at its `ASK USER` points.
 
-- have the user enter the client ID and secret only in the wizard, never in chat, and never to read them from a file;
-- never write credentials to any file in the repository or commit them, and never create or modify a `.env` file;
-- leave "Allow destructive operations" unchecked for a first install.
+**Prerequisites and build.** The agent checks for Node 22.12 or newer, bun 1.3 or newer, git and an installed Claude Desktop. Missing tools are an `ASK USER` stop; the agent does not install Node, bun or Claude Desktop on the user's machine. It then builds from this checkout with `bun install --frozen-lockfile` and `bun run build:mcpb`. The build script (`build:mcpb` in `package.json`) always does a clean build and writes `dist/action1-mcp-<version>.mcpb`. Upstream npm packages and upstream release `.mcpb` files are not to be used, because this fork publishes no release.
 
-For hosts other than Claude Desktop, `CLAUDE.md` points to the `docs/INSTALLATION.md` route: the user runs `scripts/keychain-store.sh` in their own terminal, and the host configuration sets `ACTION1_KEYCHAIN=true`. Credentials therefore reach the process through the Keychain or the MCPB wizard, never through repository files.
+**Credentials (never through the chat).** The install wizard collects the credentials itself; the agent never asks for, reads, stores or repeats the API client ID or client secret, even if the user offers them. The wizard asks for five fields: the Action1 API base URL (the region, with the EU URL as default), the organization ID, the API client ID, the API client secret, and the "Allow destructive operations" checkbox. The agent recommends a credential whose Action1 role has only the permissions the user needs; a read-only role is enough for a first test. If a client ID or secret was ever pasted into a chat, the user is told to treat it as exposed, create a new credential and delete the old one. No credential is written to any file in the repository or committed, and no `.env` file is created or modified.
+
+**Install and verify.** The user installs the `.mcpb` by double-clicking it, dragging it onto Claude Desktop, or choosing Settings > Extensions > Install from file. The checkbox stays unchecked (read-only) for the first install. After a restart, the user asks for the Action1 tool list, expecting `action1_`-prefixed tools, and runs the read-only smoke test `action1_list_organizations`. Failure paths: no tools means the extension is not enabled or did not install; a `401` means the client ID or secret is wrong or the base URL is for another region, and the values are re-entered in the extension's Configure dialog; a `403` means the credential's role lacks that permission, see the permissions reference.
+
+**Updating.** For a newer version the user runs `git pull`, `bun install --frozen-lockfile` and `bun run build:mcpb`, then installs the new `.mcpb` through Settings > Extensions. Stored settings carry over, so the wizard does not ask again.
+
+**Prohibited during setup.** The agent does not edit `claude_desktop_config.json` by hand (that is the power-user path in `docs/INSTALLATION.md`), does not tick the destructive checkbox without the user's explicit decision, does not run state-changing tools (run script, deploy, reboot) while verifying, and does not install or run any npm package of this server.
+
+**Other hosts.** For hosts other than Claude Desktop, `CLAUDE.md` points to `docs/INSTALLATION.md` Option C, which runs `node /absolute/path/to/action1-mcp/dist/index.js`. The user stores the credentials with `scripts/keychain-store.sh` in their own terminal, never in the chat, and the host configuration sets `ACTION1_KEYCHAIN=true`. Credentials therefore reach the process through the Keychain or the MCPB wizard, never through repository files.
 
 ## Change guidance
 

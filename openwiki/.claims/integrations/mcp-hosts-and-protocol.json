@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b5167b31b7e6d7381d3a3fba76b3e19af3d032b909ec39af09101c2171d67a8d",
+  "claims": [
+    {
+      "id": "claim_f47be05830db4c92b694ace3f9e8029d",
+      "statement": "startStdio calls serveStdio with legacy set to serve and builds one shared Action1Client, so 2025-era and 2026-07-28 instances created for a stdio connection share one OAuth token cache; the SDK decides the protocol era from the client's first message (initialize pins a 2025-era instance, server/discover gets a modern instance).",
+      "evidence": [
+        {
+          "resource": "repo://src/index.ts",
+          "version": "repo-file-v1:sha256:5da3febac81bf3e9cc610c7c2f43a0657b4f40278072b1c01230c17bb1353ec6"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e6eb4650d6644edb80bc109e24f362a",
+      "statement": "The HTTP POST /mcp pipeline applies, in order, the rate limit, the Host and Origin check, the bearer token check and the 1 MB JSON body parse before any MCP handling; a rejected request never reaches the protocol layer.",
+      "evidence": [
+        {
+          "resource": "repo://src/http.ts",
+          "version": "repo-file-v1:sha256:80e8a53974a7da71f3362f8e1c0a1c6a5960f1efde5de064c9e35a5c04253bfa"
+        }
+      ]
+    },
+    {
+      "id": "claim_7582d47f3cdc4e97912380df4e05f053",
+      "statement": "On HTTP, requests that isLegacyRequest classifies as 2025-era are served by a new McpServer per request on a stateless NodeStreamableHTTPServerTransport (no session ID, JSON responses), while other requests go to createMcpHandler with legacy set to reject.",
+      "evidence": [
+        {
+          "resource": "repo://src/http.ts",
+          "version": "repo-file-v1:sha256:80e8a53974a7da71f3362f8e1c0a1c6a5960f1efde5de064c9e35a5c04253bfa"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b0514800dda4b53806857ffd4930c9a",
+      "statement": "GET and DELETE on /mcp return 405 with Allow: POST, because the HTTP server is stateless and has no SSE stream or session to open or end.",
+      "evidence": [
+        {
+          "resource": "repo://src/http.ts",
+          "version": "repo-file-v1:sha256:80e8a53974a7da71f3362f8e1c0a1c6a5960f1efde5de064c9e35a5c04253bfa"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1ac6b88926240239630fa6504701b2c",
+      "statement": "Protocol tests verify that initialize returns the requested revision for 2025-06-18 and 2025-11-25 on stdio, and for 2025-11-25 as JSON over HTTP, and that tools/list is served afterwards; the repository tests do not initialize with 2025-03-26, 2024-11-05 or 2024-10-07.",
+      "evidence": [
+        {
+          "resource": "repo://tests/integration/httpEntry.test.ts",
+          "version": "repo-file-v1:sha256:9d073146e2dcd7d39a34142d2d978ffa9b75002d46218437401a7c616833fe51"
+        },
+        {
+          "resource": "repo://tests/integration/protocolVersions.test.ts",
+          "version": "repo-file-v1:sha256:072fc0618ffb4001a8182176b2b473437844baa136394042a21a1c57dd930677"
+        }
+      ]
+    },
+    {
+      "id": "claim_922638a98f574686aaa570c894fd3783",
+      "statement": "A client pinned to protocol revision 2026-07-28 lists tools and runs a dry-run tool call on both stdio and HTTP, and the audit event records the caller transport (and, on HTTP, the user agent).",
+      "evidence": [
+        {
+          "resource": "repo://tests/integration/httpModernProtocol.test.ts",
+          "version": "repo-file-v1:sha256:df91a5acdcb380e22b91f16377b200b2c96433e32ded880673e3dd70dd3048b2"
+        },
+        {
+          "resource": "repo://tests/integration/protocolVersions.test.ts",
+          "version": "repo-file-v1:sha256:072fc0618ffb4001a8182176b2b473437844baa136394042a21a1c57dd930677"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbbc6b6034a94db2983076953fbd5c9e",
+      "statement": "ADR 0001 records that the SDK v2 server negotiates the 2025-era revisions through server.connect, that 2026-07-28 serving was added later through serveStdio and createMcpHandler, and that older revisions must keep working.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0001-mcp-sdk-version.md",
+          "version": "repo-file-v1:sha256:893a184c748bbd8c451789df4b7506f72c776a78eab5950fb5aa73f5d7252530"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5e04586af764d3aa2ef0b514321d1c6",
+      "statement": "buildServer passes serverInstructions(cfg) as the McpServer instructions, so the text is returned to the host in the initialize result; the text has Tool selection, Pagination, Aggregations, Connectivity, Destructive guard and, only when ACTION1_ALLOWED_ORG_IDS is non-empty, Organizations sections.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        }
+      ]
+    },
+    {
+      "id": "claim_171faf0f7b0c4cfaba0617d39d1ac48b",
+      "statement": "The Destructive guard section of the server instructions is rendered by guardInstructions from the same guard policy that enforces the guard, and the contract test checks the instruction sentences against actual guard behaviour for all eight combinations of the three guard flags.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        },
+        {
+          "resource": "repo://tests/unit/serverContract.test.ts",
+          "version": "repo-file-v1:sha256:99062eb96ffb2eec34c75d4051459a743d929bea766b1851fe0b443a40d5d47d"
+        }
+      ]
+    },
+    {
+      "id": "claim_71da167e7e91473c9c3c6a5fa4464ca8",
+      "statement": "The server reports the package.json version in initialize and declares no MCP logging capability; logs go to stderr as JSON lines, and a contract test asserts both.",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        },
+        {
+          "resource": "repo://tests/unit/serverContract.test.ts",
+          "version": "repo-file-v1:sha256:99062eb96ffb2eec34c75d4051459a743d929bea766b1851fe0b443a40d5d47d"
+        }
+      ]
+    },
+    {
+      "id": "claim_97470b79f9394f85aa066316e8bf7836",
+      "statement": "Every object tool input schema is made strict by applyToolPolicy, so unknown or misspelled arguments are rejected with a validation error, and tools/call arguments are capped at MAX_TOOL_INPUT_ELEMENTS (100,000 array elements plus object members).",
+      "evidence": [
+        {
+          "resource": "repo://src/server.ts",
+          "version": "repo-file-v1:sha256:b1e9de066a0d8edc5a190464c99d55208940348f9ae862d3ecf9a60069ea6158"
+        },
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        }
+      ]
+    },
+    {
+      "id": "claim_e95274f26f5e47b583e5af5ff85f022a",
+      "statement": "Every tools/call runs inside a request context and writes one tool_call event with outcome, duration, upstream status and caller; resources/read runs in a request context without writing a tool_call event.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/registry.ts",
+          "version": "repo-file-v1:sha256:9f51fabb45880d9f590ff1f1d96f320eda3872ac32702923859d774d048ee372"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c32a06ab48444f98a5ac60d6d4535c9",
+      "statement": "The server registers four static action1:// resources (me, orgs, templates, reports) and three organization-scoped resource templates (endpoints, vulnerabilities, groups), where the orgId value default or an empty value resolves to ACTION1_ORG_ID and every explicit organization ID is checked against the allowlist.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts",
+          "version": "repo-file-v1:sha256:520bcf95a58a1d898be14020a8223ccf950c0325959a63d48190dc5df5c840c5"
+        },
+        {
+          "resource": "repo://src/resources/index.ts",
+          "version": "repo-file-v1:sha256:226a75c63ea2e206be18582994928dda6fb6991c2494d64f167ad249bf149cd0"
+        }
+      ]
+    },
+    {
+      "id": "claim_96492f79f7044d1184bd4a98a3c4fcdb",
+      "statement": "Resource payloads always remove credential-shaped keys and remove personal data when ACTION1_REDACT_PII is enabled, and list payloads that exceed the cap carry truncated and note fields that point to the paginated tool.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/index.ts",
+          "version": "repo-file-v1:sha256:226a75c63ea2e206be18582994928dda6fb6991c2494d64f167ad249bf149cd0"
+        }
+      ]
+    },
+    {
+      "id": "claim_af10d334c5bd45b4acc18babadb71e2d",
+      "statement": "A failed resource read is never returned as successful content: an upstream 404 becomes ResourceNotFoundError, and any other failure becomes a JSON-RPC InternalError (-32603) whose data carries the upstream status and a hint when available.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/index.ts",
+          "version": "repo-file-v1:sha256:226a75c63ea2e206be18582994928dda6fb6991c2494d64f167ad249bf149cd0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d284833bfcd4cdc87479ad78f7ae475",
+      "statement": "The server registers six prompts (patch-windows-fleet, audit-vulnerabilities, triage-offline-endpoints, run-script-fleetwide, software-inventory-sweep, check-my-permissions); each returns a single user message with the workflow steps before a delimited USER INPUT block.",
+      "evidence": [
+        {
+          "resource": "repo://src/prompts/index.ts",
+          "version": "repo-file-v1:sha256:4ec9454cad589419e1d4ab9f1f986ecd5c877e4917727d67f2312d85f7c28436"
+        },
+        {
+          "resource": "repo://tests/unit/prompts.test.ts",
+          "version": "repo-file-v1:sha256:aa1a93f1225913481b8ad153ed074c67ebe3aff6c385d55cbde3f8b23991ba30"
+        }
+      ]
+    },
+    {
+      "id": "claim_633dacbae5214e2b89db8ebe3e5f9f8c",
+      "statement": "Prompt arguments are length-capped (512 characters for short arguments, 8 KB for script_text) and escaped before interpolation: runs of three or more backticks and the USER INPUT delimiter text are broken with zero-width spaces, and text resembling a prior-instruction override is flagged.",
+      "evidence": [
+        {
+          "resource": "repo://src/prompts/index.ts",
+          "version": "repo-file-v1:sha256:4ec9454cad589419e1d4ab9f1f986ecd5c877e4917727d67f2312d85f7c28436"
+        }
+      ]
+    },
+    {
+      "id": "claim_f58a9a8c99894f0bb121bda780820deb",
+      "statement": "Prompts only instruct the model to preview before executing; they do not enforce that order. The enforcement is the tool guard, which returns a preview unless the call passes dry_run false and, when confirmation is required, confirm YES.",
+      "evidence": [
+        {
+          "resource": "repo://src/prompts/index.ts",
+          "version": "repo-file-v1:sha256:4ec9454cad589419e1d4ab9f1f986ecd5c877e4917727d67f2312d85f7c28436"
+        },
+        {
+          "resource": "repo://src/tools/destructiveGuard.ts",
+          "version": "repo-file-v1:sha256:a838561923374ae684c5855589559c6eae1a44203e44f843f6de16edef4faecb"
+        }
+      ]
+    },
+    {
+      "id": "claim_576273a3ba5b49af9503b6a1c52febd7",
+      "statement": "The MCPB manifest declares a node server started from server/index.js, five user_config fields (base URL, org ID, client ID, client secret, and a boolean allow_destructive that defaults to false), and maps exactly five environment variables, each from a single user_config reference; it exposes no HTTP, Keychain or account-operation settings.",
+      "evidence": [
+        {
+          "resource": "repo://mcpb/manifest.json",
+          "version": "repo-file-v1:sha256:230e67b31f34afcdecc5c3207be3e8ff55f6fac59ff129683e45e59c213d23ae"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebc6bc96215a4fd5b2e1e5a2c1e39b39",
+      "statement": "tests/unit/mcpbManifest.test.ts checks that the bundle sets only env vars the server reads, maps every required env var, uses every user_config field, marks boolean switches as booleans, and declares the same Node range as package.json engines.",
+      "evidence": [
+        {
+          "resource": "repo://tests/unit/mcpbManifest.test.ts",
+          "version": "repo-file-v1:sha256:c2210140ff3763ee157d741066cab14e8ac311968275488100ab020e6b3e6c73"
+        }
+      ]
+    },
+    {
+      "id": "claim_305254c5c26c43f4bc7ee1488aa25125",
+      "statement": "The e2e artifacts test resolves the bundle's mcp_config the way Claude Desktop does and starts the unpacked bundle over stdio with protocol revision 2025-06-18, checking the destructive-guard instructions and the baseline tool list; this is a simulated stdio client, not a run inside Claude Desktop.",
+      "evidence": [
+        {
+          "resource": "repo://tests/e2e/artifacts.test.ts",
+          "version": "repo-file-v1:sha256:b6aad1d11c1eda740600c37d8ea64fccb8eaeba818ec2b9f3a02e979db5b78b7"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc4b3b2bf8c1431aab33036dcb0a8554",
+      "statement": "bun run inspector runs the pinned MCP Inspector 2.12.0 with ACTION1_KEYCHAIN=true against node dist/index.js over stdio; scripts/inspector-smoke.sh is a manual macOS check that runs read-only tools and destructive tools with dry_run=true through the Inspector CLI.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+        },
+        {
+          "resource": "repo://scripts/inspector-smoke.sh",
+          "version": "repo-file-v1:sha256:4db46f1d01cc402b7dc2979677fa16a9088eddbea744f867b8511d0de9d00f7e"
+        }
+      ]
+    },
+    {
+      "id": "claim_eda4920a57a748eea0c4422be5e7df01",
+      "statement": "scripts/tools-list-snapshot.mjs captures the built server's tools, resources, resource templates and prompts over stdio with raw JSON-RPC (default protocol revision 2025-06-18), and toolsListBaseline.test.ts fails on breaking changes against the v0.5.0 baseline while allowing additions.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/tools-list-snapshot.mjs",
+          "version": "repo-file-v1:sha256:ab3ecbc180d9ba6b4bef6d734a5123758644a4281ce4a829cc5946f4bf714a01"
+        },
+        {
+          "resource": "repo://tests/integration/toolsListBaseline.test.ts",
+          "version": "repo-file-v1:sha256:51fb4ac17704fb67fead9ef4e1f4f732ae9783c7e664d245d422552dd0e08992"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0250f1b34ad420cbb7f12c77feda043",
+      "statement": "The repository's tests exercise MCP protocol paths with SDK clients and raw JSON-RPC only; no test runs Claude Desktop, Claude Code, Cursor or Claude.ai, so host-specific behaviour is documented in docs/INSTALLATION.md but not verified by tests.",
+      "evidence": [
+        {
+          "resource": "repo://docs/INSTALLATION.md",
+          "version": "repo-file-v1:sha256:4882725d3cd8d4654a350de6cbeb23dbe7f9d787b40f62972308434641a64144"
+        },
+        {
+          "resource": "repo://tests/integration/protocolVersions.test.ts",
+          "version": "repo-file-v1:sha256:072fc0618ffb4001a8182176b2b473437844baa136394042a21a1c57dd930677"
+        }
+      ]
+    },
+    {
+      "id": "claim_12a8e66db3874ce3a998bb54330c6fdd",
+      "statement": "The HTTP app refuses to start without MCP_HTTP_TOKEN unless MCP_HTTP_ALLOW_NO_AUTH is true on a loopback bind, and refuses a wildcard bind with an empty MCP_HTTP_ALLOWED_HOSTS list.",
+      "evidence": [
+        {
+          "resource": "repo://src/http.ts",
+          "version": "repo-file-v1:sha256:80e8a53974a7da71f3362f8e1c0a1c6a5960f1efde5de064c9e35a5c04253bfa"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-15T00:25:14.572Z"
+  }
+}
