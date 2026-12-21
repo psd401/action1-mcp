@@ -80,7 +80,7 @@ describe("Markdown docs", () => {
         const text = line.replace(/`[^`]*`/g, "");
         for (const m of text.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
           const target = m[1]!;
-          if (/^(https?:|mailto:)/i.test(target)) continue;
+          if (/^(https?:|mailto:|atlas:)/i.test(target)) continue;
           const [pathPart, anchor] = target.split("#") as [string, string | undefined];
           const dest = pathPart === "" ? file : resolve(dirname(file), decodeURI(pathPart));
           if (!existsSync(dest)) {
