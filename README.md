@@ -531,6 +531,12 @@ a private security advisory at
 <https://github.com/psd401/action1-mcp/security/advisories/new>, not in
 a public issue.
 
+## Systems
+
+PSD Atlas, the district's system map, holds the record for what this repo runs:
+
+- [Action1 MCP](atlas:node/2f2e73bb-e4c9-4032-a2c0-8717ff7c9303): this MCP server.
+
 ## License
 
 [MIT](LICENSE) © 2026 mguttmann, with one exception: the vendored Action1
