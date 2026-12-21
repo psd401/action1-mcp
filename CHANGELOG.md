@@ -25,6 +25,8 @@ with bun and publishes nothing.
   `scripts/release-sbom.mjs` are removed. `package.json` is `private`.
   `server.json` names `io.github.psd401/action1-mcp` and lists no
   packages.
+- **Override** for `vite` (8.3.7 or later) patches the critical
+  GHSA-p4f5-76q4-ffq7. Vite is a dev dependency, pulled in by vitest.
 - **Overrides** for `tmp`, `node-forge` and `zod` patch high advisories
   in the dependencies of the MCPB CLI (`@anthropic-ai/mcpb`).
 - **Override** for `cross-spawn` (7.1.1 or later) patches one critical and
