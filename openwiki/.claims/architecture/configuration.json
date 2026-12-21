@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:321ad8ab203f84ca4bc5aa47999552f9d24014f289edc641a5c56f059bd29d40",
+  "pageVersion": "sha256:7068511e0285a7af9c9e8f47baaee16d1592dcd578968154d20dd3b529f09c88",
   "claims": [
     {
       "id": "claim_624abd86f51f46c6a3e1f3ab2215e9e0",
@@ -320,29 +320,33 @@
     },
     {
       "id": "claim_83b7e542e1ee41a9934c66efd06cc968",
-      "statement": "CLAUDE.md is the agent setup path for the Claude Desktop bundle: it requires the client ID and secret to be entered only in the install wizard, never in chat or read from a file, and forbids creating or modifying a .env file in the repository.",
+      "statement": "CLAUDE.md is the agent setup path for the Claude Desktop bundle: the agent never asks for, reads, stores or repeats the Action1 API client ID or client secret, which the user enters only in the install wizard, and the agent must not create or modify a .env file in the repository.",
       "evidence": [
         {
-          "resource": "repo://CLAUDE.md#L184-L190",
-          "version": "repo-lines-v1:sha256:b8e1cddaae8c5bf8a058ec67d93248e8c3b3014442b6ed379c180d2e4be4ad55:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYxNDJhY2I1MDU5ZmMwZjRkYzEyOGUwM2RiMGQwNzc3ZmM4ZjQ1ODhhZjA0ODIzZTgzNjFjZjY2ZmNhZTUxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg3ZmFjYjEyY2E3NDk2NTgyMGUyZTdmNjMwOGYzZTkwZTk5Zjc2OTU2OGMxYzA3Yzk0NzJkMTg2MTY5ZmMxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjkwY2Y4NjJkMzQwMmMzYmRjNjg3YWM0YzkyZGM0YjRlZWJjOWE4M2M2ODViZjZkY2I4NmUxMzZmYzZiOTMxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFiZTk5NmYzMzE0ODY5MmViYzI5YmY2ZjBhMmJhN2JhNTkyZjljZWViZDE5M2EwZmRmZGNmMGJlMDBjZGMwNiJ9"
+          "resource": "repo://CLAUDE.md#L182-L190",
+          "version": "repo-lines-v1:sha256:c3e690d485588e98dddeee57503fa6b4446ae4f2ee336c99655179ae5f4e2fb0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE1YmI4ZjI3ZTZlNWE5OGZhZGU3ZTM2YTYyYTliZTk2YzYwYTQ0NDE1M2YyOTY2Mzg1MWE2YWJmMmUxZmEzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg3ZmFjYjEyY2E3NDk2NTgyMGUyZTdmNjMwOGYzZTkwZTk5Zjc2OTU2OGMxYzA3Yzk0NzJkMTg2MTY5ZmMxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFiZTk5NmYzMzE0ODY5MmViYzI5YmY2ZjBhMmJhN2JhNTkyZjljZWViZDE5M2EwZmRmZGNmMGJlMDBjZGMwNiJ9"
         },
         {
-          "resource": "repo://CLAUDE.md#L92-L99",
-          "version": "repo-lines-v1:sha256:7582ec0ac442624095bd5b11afab548d7386ae82aa0d03368827951a8158969f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYyOWIwNGEzM2VkMTlhMzQ1NDEwZGM0YTdhOTM0ZjUzMTIxNjc2ODEyNzUwODg5ZmQxYmM3YTUxNWMxYmE1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU2NTdjZjY1MmYxNmM5Yjc3YmE1YTAxYzU4ZWE4YjU0NmI4ZDZmYmRmMGEzNjAxYmNjZTVkNmNlMGJhODQwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZlZTUwY2YyMDgxM2JlZGQ3MTUxMjkwNjhiNzFhZWU3NjM0ZDExZWRlNGRhZTgxM2E3ZjA0ZDc2Y2FmNWRiNSJ9"
+          "resource": "repo://CLAUDE.md#L92-L107",
+          "version": "repo-lines-v1:sha256:268f6270a5cdbb15e69fe75e4582c1c0e27fd9c7af380d60e94d25f340177667:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2MjliMDRhMzNlZDE5YTM0NTQxMGRjNGE3YTkzNGY1MzEyMTY3NjgxMjc1MDg4OWZkMWJjN2E1MTVjMWJhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MTU4Y2VlZWYwMzU0OTk2MGQ2MTRjODFhZjgzNTBjMmJiNjBmZmU4ZGY3NzE1OWQ0NjU1MDNkZGNmMmViYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzODQ2YTQxNTM5ZGJkZjc5N2ZlZTgwN2I2NTE5NTI1NWUzNTA5NzM4NmIwMWIyZjU2YWVhZWNjMGZlNzdjZTQifQ"
         }
       ]
     },
     {
       "id": "claim_86e5e612c97e4845ad7d61ca585e6445",
-      "statement": "CLAUDE.md forbids writing credentials to any repository file or committing them, and for hosts other than Claude Desktop it directs the user to store credentials with scripts/keychain-store.sh in their own terminal and set ACTION1_KEYCHAIN=true in the host configuration.",
+      "statement": "CLAUDE.md forbids writing credentials to any repository file or committing them, and for hosts other than Claude Desktop it directs the user to store credentials with scripts/keychain-store.sh in their own terminal and set ACTION1_KEYCHAIN=true in the host configuration, starting the server as node dist/index.js as documented in docs/INSTALLATION.md Option C.",
       "evidence": [
         {
-          "resource": "repo://CLAUDE.md#L115-L121",
-          "version": "repo-lines-v1:sha256:5a3f81e2a6480f2068a9527ceed535caec23bd94d009bdd51a269c1c67f7fa70:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQxNWEwY2Q1NmUyZDI0OTRjN2M4NWZiY2QyZjM5YzBiZjdjYWY0ODNjZDM4NDhlYzRjZjk3NjdmMWUzNzI5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY2YjcwNzY2NGU2ODEwZDYwNmUxMjM1MTIzM2Q2Yzg2OWNmNWU3YmQ4YzhjYzQ2YTczNzhmMDc4NzhmZmI4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJkZWY3NWNmNzM1Mzg3NjIzMWU3YTJiNzJjY2VkODhhODUwMDA4NGRjN2UwZTljMzQ3ZjZjY2U5MDZkNDU5OCJ9"
+          "resource": "repo://CLAUDE.md#L118-L120",
+          "version": "repo-lines-v1:sha256:be23c2dd0916161b9b5d4b152f3359c18a7966b6fba15075275398d1989df95b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q0YTA0YThhZmE5YWE3OWE5OWVlZWM1YTE5N2JhYTgwNWYwODA1ZTk4ZGEzNzQzNDc2MGRlYmJjNzE3MmMzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNiNDczNWMwZjZlY2QwMzBlNmFhN2ExYjFhOWI3MTU1NTViMDMyZGQyZjJiYzkyOGZhMzk0NjkzYzdlOWVlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjM4MTRhZWMwOGM0Mjc1ODcxZGZhNzAwNjc3ZjJhZmViYTMyMTQ3OThkNmQ4MGY0ZDAzNjI1ZjllOTMwYmE5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
         },
         {
-          "resource": "repo://CLAUDE.md#L197-L203",
-          "version": "repo-lines-v1:sha256:961947db6108a3d6e9c187087ea70f87b645fd4dc408d63de36c4a294499c081:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE0ZWE3MmMxZDg3ZTE1YWI4YTRiZGM1OGEwOTM3ZDkxNzkyMjE1NjEzMTYwYzQyNDkyZjgxNjM4ZDhjNzBjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1MGVkNDQyNmMxM2Y0MmY0ZWRjNWQ0MjU3ZjY5YjAzMWVhMDNmMGY0YzU3MzQ4NDYyOTQ0MjMxZDU3YmVlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGY5MWEzOWZjZWQ5Mjg1ODhhYzM2Nzk3NjkxZmJkYjgxOTA2MWQ3ZGY2MDRmYzA1Mjk2NmQ4NTg5Y2E1ZmJmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
+          "resource": "repo://CLAUDE.md#L196-L205",
+          "version": "repo-lines-v1:sha256:e805f5abe5216f4e33ed186c796ab2254d01178a0bf6d7181802d7a1ab606347:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZGI5ZWRhNDMyNmJjZDcwMmMyNGNkNzg5Y2Q2NjQwMzRiOWI2YmM2Y2Q4ODNhMzg0ZjcyZjFlY2UzNDkzN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZGQzNjcxNmExYzNhMWFmNWIzNDBhM2E0N2IwNjJhNzg2NDAwYjc5MjJkMDlkYjkzNzEyN2VhY2FhZmQwMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZWY3Y2Y3MTEwMmMxNmJhZDU2YWM4MTZhYjRjOTcyZTVhOWEyYjgzMzQwZWFmY2QzZGNjNjZjZGJlZDA5MWMifQ"
+        },
+        {
+          "resource": "repo://docs/INSTALLATION.md#L68-L76",
+          "version": "repo-lines-v1:sha256:22ecedd3500ce9fa52cb9bb3e0ece13f0ff4a29227386f1091ef36646a896ff6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM3NTlkMjYyYTQzNTAxMTk3MDFkNzQ0ZjRlOTcwOWIwZWUyYjJhMmUxNDY3YjBlZWE4M2JhMTE4ODk5ZGMzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE1Nzg1NDY0MzZkN2ZiZTFjZWY2YWIwOTlmOTI4ZjFlMzQ3ODg5YmMyMmEyM2U1ZjZmMjJhNTFhNjVmZDRkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA1ZmRjYjA4YzZiZDU5NTI3ODU2ZTBiNjYyYWIyM2RiM2RhMTI1MjMzZGNkYjI2OTllZDAwOTEyYWViY2Q2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRlN2I0OTRmMjc2MjYxYmE0ZWVlMTQzZDAzMzg4Yjk5NzU5OTBmMTAxNjQ0MTI3MmVjZjQ4MWQ2NDNiNGE5OCJ9"
         }
       ]
     },
@@ -359,10 +363,82 @@
           "version": "repo-lines-v1:sha256:6bb8b05e7318501ec67dfcc606ca9fdd6a3087ae0ae29e4b605b2c3fd14bdeb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI1NjJjNzJjNzFjNTJiNDEwNzljMmIxYjQ0OTI2ZTgzYjFmZDYyZTJlMTQyYjIzOTQ2MWUxNDBkZWE1MmQ4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM2NTJhYzcxNWE2MGUzMDE2MDY0YzBkYjBmYzJjNzYyMjNhNWViMGQzMDU3NDI1MTM4NWQ5ZGVhYjU0ZjdjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJhMTE5ZDI0NzExMmY1YjEyNjNhNWMwMWY2MGFjYjUxZjVjNzRjODk2ZTQ1MmQ4MmZlOWUyNWI2NWViYmYzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE5NmMwZWJmMDQ1NjU5OTE1Yjc4Y2JjOTJkNGRiNmU2MTdiYzA1Y2Q5MzM2ODViYWU5N2ZlZTc5ODE1ODFlMCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_cef5d285d6e74e2ebedd55b3e0c177b1",
+      "statement": "Before building, the CLAUDE.md setup checks for Node 22.12 or newer, bun 1.3 or newer, git and an installed Claude Desktop; a missing item is an ASK USER stop, and the agent does not install Node, bun or Claude Desktop on the user's machine.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L42-L66",
+          "version": "repo-lines-v1:sha256:6b470f222d5f1ebcc62271dc2dd343e0468d0d61da9cd70fc2df410938582154:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NmEyMzBjZjMzN2UwODJlNjk3Y2U2YTRmM2I2MjZkYTFmMjMwNmFjMGFlNzIzOWE1MGRkYTZhMjNkZTFlODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMTg4NjY0MjJjNmMyNzc0ZjA1NDdiZGM4YzE3MzY3NDQxNGIyNjExNTI2MWVjYjNiNjYxZWQwN2VkODQ0YTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b792df1f2bb9449180c6ee26aa9aef3b",
+      "statement": "The CLAUDE.md setup builds the bundle from this checkout with bun install --frozen-lockfile and bun run build:mcpb; the build:mcpb script (scripts/build-mcpb.sh) always performs a clean build that writes dist/action1-mcp-<version>.mcpb, and upstream npm packages and upstream release .mcpb files are excluded because the fork publishes no release.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L196-L205",
+          "version": "repo-lines-v1:sha256:e805f5abe5216f4e33ed186c796ab2254d01178a0bf6d7181802d7a1ab606347:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZGI5ZWRhNDMyNmJjZDcwMmMyNGNkNzg5Y2Q2NjQwMzRiOWI2YmM2Y2Q4ODNhMzg0ZjcyZjFlY2UzNDkzN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZGQzNjcxNmExYzNhMWFmNWIzNDBhM2E0N2IwNjJhNzg2NDAwYjc5MjJkMDlkYjkzNzEyN2VhY2FhZmQwMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZWY3Y2Y3MTEwMmMxNmJhZDU2YWM4MTZhYjRjOTcyZTVhOWEyYjgzMzQwZWFmY2QzZGNjNjZjZGJlZDA5MWMifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L69-L90",
+          "version": "repo-lines-v1:sha256:0e627be374504691a81f60fd98cb0db6a56f861c014e09c7d931452f86337088:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzM2ZhOTkyOThiM2MzMmNlNjY1OWY0N2M1MWNiOTNjYTYzYTMwZmM2N2M3NjhjNTk3ODM1NjE4MGQ3NGJiNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkNjVmOWE2NzZiNTM2ZTJiNjc1MjRkZmVhNDVlMWFjMWM0ODZjNjlmZGMwOTI1ZjRkOWIyY2YwZWRlZDAwMTQifQ"
+        },
+        {
+          "resource": "repo://package.json#L33-L34",
+          "version": "repo-lines-v1:sha256:b051894b47de5fba09500d03d0e64a209bb5098bb7836d36416852a977a3a017:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNiYzMxNWZhYmQ3MWZmMGFlZTFhMmJlNjc0ZGFkMTRhOWVmNWNlMTEyZGE2NWY3Y2E1NDBiZDYzOGJkYjljMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc5NDc2NWIyOTMzOWQ2MzNjYjQ1Mzg0MDkwYzc4NDIwZGIzYmE2M2E1YzU5ZTEyMTkyNjc1OTRiY2M5MmRiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RhNzJmNDcxNjViNTY2Y2UyYTgyNWE4NTNjYTVhODZkNzJlY2FlZWVjZmY3ZjhkNjI1N2UwMzMwZGZlOWE4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJjMWQwYWQ2MTdmMTYyMGMwYzYwOWZkMTUxODNjZDA1NzcyYzkxMTFjMTEyMTQwMWNkOWUwZTdiNjA0M2I3OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3345c08dae3453f93dcfd276335d5d0",
+      "statement": "The MCPB install wizard collects five fields (Action1 API base URL with the EU endpoint as default, default organization ID, API client ID, API client secret and the Allow destructive operations checkbox), and CLAUDE.md leaves the checkbox unchecked for a first install; even when checked, state-changing tools still require per-call confirm set to YES and dry_run set to false.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L96-L106",
+          "version": "repo-lines-v1:sha256:df236b08b7735bdca2b0e4810314a1025b051295ac453ddbc133f98e40205844:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiOWJlZDllZTJjOTBlM2JlODA3MGYyMTFmN2EwNDA1MTAxYzg0YzFhYmI3MDFlNDEwOTlhMDBmNWM1M2YwOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNTI0N2I4NzI5NTJjYzEwZjVhYmIwM2ViNDFkYjEwZDQ5ZWZiMjc3YWI2MTk0ZjRhYzc2NTdlMDVhYzI0ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhODc3ZDBjZmRiMWNhNzYyNzdhYzRlNGE3MjM1YmU0YmI2MGIxN2RkYzUwMzkyZDNlYmM5NjA0YTJmNzA3OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OTk3OTFkMmM5YjU0NjE5YTBiZWJiYzM2NjQwNDBlN2Y1M2IwODRiZjBlNmI3YjE2NTNlNzk4NTE0YzIwNDUifQ"
+        },
+        {
+          "resource": "repo://mcpb/manifest.json#L49-L85",
+          "version": "repo-lines-v1:sha256:f8211482c3d19b5caaa892fd0ce294eec879279975c144ed38a4088889f19d73:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNGE4OTYyOWI3NDIzZTA3NTMxNmI2OTE1ZWU0YWJkMjY3YzU5ODYzZjNiMzMwNjFiNTQzMThhODA5Y2Y1ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzZDE5MzFkMWRhZmQxNjRmYTEzZDBkNmIyOTU1NGY4ODkyODc2MWU0YjEzODNmZWRiOTAzOThlNzFiYzQ3ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNzc2M2Q3YThjMThmNDdjZTFlN2FlZjZjM2ZhYzdlMzU5OWY4ZDgxNTlmMmNiN2U2ZWE0ZDY3NWI2YzJhODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_df284aa1b94147dc973c680390ca2e46",
+      "statement": "The CLAUDE.md verification step restarts Claude Desktop, expects a list of action1_-prefixed tools and runs the read-only action1_list_organizations call; a 401 is handled by re-entering the client ID, secret or base URL in the extension's Configure dialog, and a 403 by checking the credential's role permissions.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L141-L166",
+          "version": "repo-lines-v1:sha256:b5c843ea42c9d3612246108392a88dab478d5a70b1bbb03fe300285cc9986ce0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NjI5MmQ2MGQwZTlmNmFlNjI4YzQ5ZTQ0OWViZWU2Yzg4YTFmMGE5MzlhZjhmYzAzM2Y5ZjZjMTk3OTQ2NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhNTA3ZDlmY2UzZTZiZjU4YTY4MjZiYTVlOTg5OGMyNTE3MzkwNDkxZThlMzM5ZTc2YmRmYWM4NmVjODU0M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f37a754c99a401ab22a7d0d1748fc23",
+      "statement": "CLAUDE.md updates an installed bundle by running git pull, bun install --frozen-lockfile and bun run build:mcpb, then re-installing the new .mcpb in Claude Desktop, where stored settings carry over without the wizard asking again.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L167-L180",
+          "version": "repo-lines-v1:sha256:6230a3a35c651d3cac0ba26363067d94c6c2f71797c593f17d4ba8bff40270cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4OGI1MWIwNDE2NWNiNzEwNzMzNDNjNmU0M2ZjZmI3YWMyYTBlZGUzY2Y0ZTRlNWZmZmUyNDc0N2RmMjY0MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MGNmODYyZDM0MDJjM2JkYzY4N2FjNGM5MmRjNGI0ZWViYzlhODNjNjg1YmY2ZGNiODZlMTM2ZmM2YjkzMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31148e25e53840a698dcb23cd9b85c5e",
+      "statement": "During agent-driven setup, CLAUDE.md prohibits hand-editing claude_desktop_config.json, ticking the destructive-operations checkbox without the user's explicit decision, running state-changing tools during verification, and installing or running any npm package of this server.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L182-L206",
+          "version": "repo-lines-v1:sha256:ba7008e4e8f6efd50677fd98a8f51a36ab16e6e96ff11d144a41412d1a46bdf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNWJiOGYyN2U2ZTVhOThmYWRlN2UzNmE2MmE5YmU5NmM2MGE0NDQxNTNmMjk2NjM4NTFhNmFiZjJlMWZhM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0MGEwNjQ4ZGY0MWI4ZWQwYTE0NTZkMThmYTdjYzMyMjA4YzFjZDY3MzdkZDZjY2E4YmU2YzJiNDJlMzk4YjMifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-11-30T08:07:29.008Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-21T08:06:30.340Z"
   }
 }

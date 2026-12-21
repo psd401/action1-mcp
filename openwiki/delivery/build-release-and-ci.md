@@ -12,7 +12,7 @@ openwiki:
   validation_commands: ["bunx vitest run tests/unit/releaseChain.test.ts tests/unit/psdFork.test.ts tests/unit/mcpbManifest.test.ts --reporter=dot"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T00:25:14.572Z
+    at: 2026-12-21T08:06:30.340Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -44,12 +44,18 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-1546dc8b419dc049a778c681
     resource: repo://scripts/build-mcpb.sh
+  - id: openwiki-source-c171fe32fa91630ca72eff78
+    resource: repo://scripts/keychain-store.sh
   - id: openwiki-source-1ba0211e8fa113c35adc97a7
     resource: repo://scripts/reproducible-zip.mjs
   - id: openwiki-source-522bff071b99a64737d88397
     resource: repo://scripts/third-party-notices.mjs
   - id: openwiki-source-1dc440f1c32e4b1aa3404861
     resource: repo://server.json
+  - id: openwiki-source-a48aa494c09f7146771aa4d3
+    resource: repo://src/prompts/index.ts
+  - id: openwiki-source-19a209672808dbc8e8fb9bee
+    resource: repo://src/resources/index.ts
   - id: openwiki-source-bab14b910effc5d94cd79762
     resource: repo://tests/e2e/artifacts.test.ts
   - id: openwiki-source-1837295cfa40cea75f040e80
@@ -66,7 +72,7 @@ sources:
     resource: repo://tsconfig.json
   - id: openwiki-source-fbadcd8591b65031efaaedce
     resource: repo://vitest.config.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-15T00:25:14.572Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:06:30.340Z" }
 ---
 
 # Build, MCPB bundle, release rules and CI
@@ -142,7 +148,7 @@ It rejects an integer-like entry name, which JavaScript object keys would reorde
 - no workflow text contains `npm publish`, `bun publish`, `mcp-publisher`, `softprops/action-gh-release` or `gh release`;
 - `package.json` has `"private": true`, so npm and bun refuse to publish it.
 
-`server.json` is the MCP Registry identity document, kept with the fork's name `io.github.psd401/action1-mcp`, the fork repository URL and the `package.json` version. The test requires that `server.json` has no `packages` entry, so it names no installable package. `package.json` `mcpName` must equal the same name. `glama.json` still lists the upstream maintainer `mguttmann` under the Glama server schema.
+`server.json` is the MCP Registry identity document, kept with the fork's name `io.github.psd401/action1-mcp`, the fork repository URL and the `package.json` version. The test requires that `server.json` has no `packages` entry, so it names no installable package. `package.json` `mcpName` must equal the same name. `glama.json` still lists the upstream maintainer under the Glama server schema.
 
 The documentation follows the same rule. `docs/maintainers/repo-settings.md` says the fork has no release workflow, no npm trusted publishing and no registry entry, and it explains that `glama.json` stays for upstream's listing. `mcpb/README.md` says the fork publishes no bundle, with no GitHub release and no `SHA256SUMS` file. The `npm distribution in the docs` test fails if any Markdown file outside `CHANGELOG.md` and `docs/adr/` tells the reader to run or install this package with `npx`, `bunx`, `npm install` or `bun add`. The fork is installed from its own checkout instead.
 
@@ -221,15 +227,26 @@ The version appears in three files: `package.json`, `mcpb/manifest.json` and `se
 
 ## Agent install flow (CLAUDE.md)
 
-[`CLAUDE.md`](../../CLAUDE.md) is the agent-facing setup script for a user who wants this server in Claude Desktop. It is a build-and-verify flow, not a development guide. Its steps are:
+[`CLAUDE.md`](../../CLAUDE.md) is the agent-facing setup script for a user who asks an AI coding agent to set this server up in Claude Desktop. It is a build-and-verify flow, not a development guide; development work follows [`docs/CONTRIBUTING.md`](../../docs/CONTRIBUTING.md). The agent reads the whole file first, executes the steps in order, and stops to ask the user only at the points marked **`ASK USER`**. Its steps are:
 
-1. **Prerequisites.** Check `node -v` (22.12 or newer), `bun --version` (1.3 or newer) and `git`, and confirm Claude Desktop is installed. The agent asks the user to install anything missing and does not install it.
-2. **Build.** In the repository root, run `bun install --frozen-lockfile` and then `bun run build:mcpb`. The expected output is `dist/action1-mcp-<version>.mcpb`. If the install fails, the agent asks the user to diagnose it rather than retrying.
-3. **Credentials.** The agent never handles the API client ID or secret. The user types them only into the Claude Desktop install wizard, along with the base URL, organization ID and the destructive switch, which stays off for the first install.
-4. **Install.** The user opens the `.mcpb` file, or installs it from Settings > Extensions.
-5. **Verify.** The user restarts Claude Desktop, lists the tools (all prefixed `action1_`) and runs the read-only `action1_list_organizations`. A `401` or `403` points to credentials, region or role permissions.
+1. **Prerequisites.** Check `node -v` (22.12 or newer), `bun --version` (1.3 or newer) and `git`, and confirm Claude Desktop is installed. A Node or bun version below the minimum, or a missing bun, stops the flow. The agent asks the user to install anything missing and does not install Node, bun or Claude Desktop itself. Upstream's GitHub Releases downloads and the upstream npm package are not offered, because the fork publishes no release.
+2. **Build.** In the repository root, run `bun install --frozen-lockfile` and then `bun run build:mcpb`. The expected output is `dist/action1-mcp-<version>.mcpb`, and the script prints its path on its last lines for the install step. `build:mcpb` always does a clean build and needs registry access. If the install fails (offline, behind a proxy or missing build tools), the agent asks the user to diagnose it rather than retrying.
+3. **Credentials.** The agent never asks for, reads, stores or repeats the API client ID or secret, and does not accept them if the user offers them. The user enters five wizard fields directly into the Claude Desktop install dialog: the Action1 API base URL for their region (Europe `https://app.eu.action1.com/api/3.0` is the default; North America, North America 2, United Kingdom and Australia have their own hosts), the organization ID, the API client ID, the API client secret, and the "Allow destructive operations" checkbox. The checkbox stays unchecked for the first install; even when checked, a state-changing call still needs per-call `confirm: "YES"` and `dry_run: false`. Recommend a credential whose Action1 role has only the permissions the user needs; a read-only role is enough for a first test ([`docs/permissions.md`](../../docs/permissions.md) lists them per tool). If a client ID or secret was ever pasted into a chat, the user treats it as exposed: create a new API credential, use it in the wizard and delete the old one.
+4. **Install.** The user opens the `.mcpb` file by double-clicking it, dragging it onto the Claude Desktop window, or choosing Settings > Extensions > Install from file. If Claude Desktop does not recognise `.mcpb` files, the user must update Claude Desktop first.
+5. **Verify.** The user restarts Claude Desktop, asks for the Action1 tools (all prefixed `action1_`) and runs the read-only `action1_list_organizations`. The failure branches are:
+   - no tools listed: the bundle did not install, so the user checks that the Action1 extension is enabled in Settings > Extensions;
+   - `401` or an auth error: the client ID or secret is wrong, or the base URL belongs to another region; the user re-enters the values in Settings > Extensions > the Action1 extension > Configure, in the dialog and not in the chat;
+   - `403`: the credential's role lacks a permission for that call; the user checks [`docs/permissions.md`](../../docs/permissions.md) and the role in the Action1 console, and can read the `action1://me` resource or run the `check-my-permissions` prompt to see the role's permissions.
 
-The file also forbids building or installing upstream npm packages and upstream release bundles, and it tells the agent to rebuild with `git pull`, `bun install --frozen-lockfile` and `bun run build:mcpb` when the user updates.
+Beyond the steps, CLAUDE.md sets these rules for the agent:
+
+- It does not create or modify any `.env` file, and it does not edit `claude_desktop_config.json` by hand; the MCPB path uses Claude Desktop's own storage.
+- It does not install or run any npm package of this server, including the upstream package, and does not download upstream's release `.mcpb` files. For hosts other than Claude Desktop, [`docs/INSTALLATION.md`](../../docs/INSTALLATION.md) Option C runs `node /absolute/path/to/action1-mcp/dist/index.js`; the user stores credentials with `scripts/keychain-store.sh` in their own terminal and sets `ACTION1_KEYCHAIN=true` in the host config.
+- It does not check "Allow destructive operations" without the user's explicit decision, and it does not test state-changing tools (run script, deploy, reboot) during verification.
+
+To update, the agent runs `git pull`, `bun install --frozen-lockfile` and `bun run build:mcpb`; the user then re-installs the new `.mcpb` through Settings > Extensions, and the stored settings carry over without the wizard asking again.
+
+If something goes wrong, the agent captures the exact error with credentials and customer data removed, checks [`docs/TROUBLESHOOTING.md`](../../docs/TROUBLESHOOTING.md), and if still stuck shares the redacted error and asks the user whether to open an issue at the fork's GitHub issues page.
 
 ## Change guidance
 
