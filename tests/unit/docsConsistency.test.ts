@@ -80,7 +80,9 @@ describe("Markdown docs", () => {
         const text = line.replace(/`[^`]*`/g, "");
         for (const m of text.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
           const target = m[1]!;
-          if (/^(https?:|mailto:|atlas:)/i.test(target)) continue;
+          if (/^(https?:|mailto:)/i.test(target)) continue;
+          // PSD Atlas records have no file here, so check the link's form: atlas:node/<uuid>.
+          if (/^atlas:node\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(target)) continue;
           const [pathPart, anchor] = target.split("#") as [string, string | undefined];
           const dest = pathPart === "" ? file : resolve(dirname(file), decodeURI(pathPart));
           if (!existsSync(dest)) {
