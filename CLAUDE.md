@@ -226,3 +226,56 @@ Extensions. Stored settings carry over; the wizard does not ask again.
 | Security and destructive guard | [`docs/SECURITY.md`](docs/SECURITY.md) |
 | Troubleshooting | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) |
 | FAQ | [`docs/FAQ.md`](docs/FAQ.md) |
+
+---
+
+<!-- OPENWIKI:START -->
+
+## OpenWiki
+
+This repository uses OpenWiki for recurring code documentation. Start
+with [`openwiki/quickstart.md`](openwiki/quickstart.md), then follow its
+links to architecture, security, workflows, delivery and testing.
+
+`.github/workflows/openwiki-update.yml` rebuilds `openwiki/` on every
+push to `main` that changes more than `openwiki/`, and every Monday at
+08:00 UTC. A run with changes opens or updates the `docs: update OpenWiki`
+pull request from the `openwiki/update` branch. Do not hand-edit
+`openwiki/`. Change the code or the docs it reads, and the next run
+regenerates the wiki.
+
+<!-- OPENWIKI:END -->
+
+---
+
+## Gotchas (development)
+
+- The PSD401 security scan (`reusable-security-scan.yml`, called from
+  `.github/workflows/security-scan.yml`) pins gitleaks 8.24.0, which
+  ignores `[[allowlists]]` tables. Keep `.gitleaks.toml` on a single
+  top-level `[allowlist]`. A repo `.gitleaks.toml` replaces the org
+  rules, so keep the copied `psd-student-numeric-email` rule.
+  `tests/unit/psdFork.test.ts` checks both. Test changes with gitleaks
+  8.24.0 locally.
+- `tests/unit/releaseChain.test.ts` pins the exact list of workflow
+  files. It also requires a timeout on every job that runs steps and a
+  full commit SHA on every action. Adding or removing a workflow means
+  updating that test in the same PR.
+- After changing `overrides` in `package.json`, run `bun install --force`
+  or a clean `bun install --frozen-lockfile` before trusting tests. A
+  plain `bun install` can leave a stale nested copy under
+  `node_modules/@anthropic-ai/mcpb/node_modules/`.
+- `tests/unit/keychainStore.test.ts` drives `scripts/keychain-store.sh`
+  in a pty with `/usr/bin/expect`, answering each prompt only after it
+  appears. The script refuses input that is not a terminal, and `read -rs`
+  throws away pty input typed before the prompt.
+  `security -i` exits 0 even when a command fails, so the script checks
+  every item afterwards.
+- `ACTION1_KEYCHAIN` stays out of `.env.example`: it is macOS only and a
+  startup error on Linux. `tests/unit/configEnv.test.ts` exempts it.
+  Agent sessions that deny `Read(.env*)` cannot read `.env.example`.
+- Under fnm, `command -v node` returns a per-shell temporary path.
+  Register the server with `"$FNM_DIR/aliases/default/bin/node"` (see
+  [`docs/INSTALLATION.md`](docs/INSTALLATION.md#claude-code-cli)). Check
+  the saved command with `claude mcp get action1`, not by reading
+  `~/.claude.json`.
