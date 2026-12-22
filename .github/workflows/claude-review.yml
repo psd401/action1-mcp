@@ -1,5 +1,5 @@
 # ABOUTME: Calls PSD401's reusable Claude code review on pull requests. The job grants
-# ABOUTME: id-token: write because the reusable workflow exchanges an OIDC token.
+# ABOUTME: pull-requests: write because the reusable workflow posts the review.
 name: Claude Review
 
 on:
@@ -10,13 +10,11 @@ jobs:
   claude-review:
     permissions:
       contents: read
-      pull-requests: read
+      pull-requests: write # the reusable posts the review; caller must grant
       issues: read
-      id-token: write # reusable's claude-code-action OIDC exchange; caller must grant (org default is read-only)
-    # Dependabot-triggered runs cannot grant the called workflow's
-    # id-token: write permission, which fails the run at startup before the
-    # reusable workflow's own Dependabot guard can evaluate. Skip the call.
+    # Dependabot PRs aren't reviewed: they can't read the BEDROCK_API_KEY
+    # Actions secret.
     if: github.actor != 'dependabot[bot]'
-    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@406c3d2a3881c95086e2b92981b95992e78344d8 # v1.21.0
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@599c4f15b9441b76f34bd20a8fbfc427517c3f7c # v1.28.4
     secrets:
       BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
