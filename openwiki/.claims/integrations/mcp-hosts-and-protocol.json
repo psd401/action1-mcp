@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b5167b31b7e6d7381d3a3fba76b3e19af3d032b909ec39af09101c2171d67a8d",
+  "pageVersion": "sha256:aaced29c2782a44d01716d281ec997ccf0717662d0fb2a74e4ad64018c5b8a45",
   "claims": [
     {
       "id": "claim_f47be05830db4c92b694ace3f9e8029d",
@@ -250,7 +250,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+          "version": "repo-file-v1:sha256:b939327619361ab464d618591c01e07ffc0a7ff2242cf18354a873fa9355a612"
         },
         {
           "resource": "repo://scripts/inspector-smoke.sh",
@@ -295,10 +295,52 @@
           "version": "repo-file-v1:sha256:80e8a53974a7da71f3362f8e1c0a1c6a5960f1efde5de064c9e35a5c04253bfa"
         }
       ]
+    },
+    {
+      "id": "claim_f0645600e1db4db995eb0d6acd8cb211",
+      "statement": "The server's runtime dependencies are @modelcontextprotocol/server ^2.4.0, @modelcontextprotocol/node ^2.1.2, zod ^4.6.7 and express ^4.22.3; @modelcontextprotocol/client ^2.4.0 is a dev dependency used by the protocol tests.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adr/0001-mcp-sdk-version.md",
+          "version": "repo-file-v1:sha256:893a184c748bbd8c451789df4b7506f72c776a78eab5950fb5aa73f5d7252530"
+        },
+        {
+          "resource": "repo://package.json#L78-L100",
+          "version": "repo-lines-v1:sha256:e4354ae3df3e6f94ff54ad3e4877a5461fbe83c3e594ac554adf82e1ae9204a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ODMyYjIxZjYxYmMzY2EwYmU0MTUxNjk4M2YyOGUyZTFiMDRjYjlhNzUxMjY5ODBiMmRiZTUwN2MwOTc2ODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlMTI0ZTAzZTY4ZGJkY2Y3ZTk5MjJmZjI5NmU5ZDAxNmJlM2JhZThhMzM2YzJlZTY0MGU2YzdkOTUyYWQzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYWMxNWRlYjc4MGIzMDgxZTBjOGUxYjY4Yjg5YTJhNTI0MjU1YmRlZGE5NWIzMzk4YWEzYzc1Y2U0YjUxYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_497719af054f45b58c8ac66dc439bf83",
+      "statement": "The agent-driven Claude Desktop install path builds the MCPB bundle from the checkout with `bun install --frozen-lockfile` and `bun run build:mcpb`, then has the user install the resulting dist/action1-mcp-<version>.mcpb through Claude Desktop's install wizard; the agent must not install the upstream npm package or download upstream release .mcpb bundles.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:b299f33606b718c442319bbb032e6425a5eefd64e32c10fac50252ce073cd2d6"
+        },
+        {
+          "resource": "repo://package.json#L31-L33",
+          "version": "repo-lines-v1:sha256:67a105e99ec717f291efcd170410d9ff6c879d2891f44fbb775ac77863eabeb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY0ZDhjMDczNDI5ODkzMTAxNTc2ZDg4ZDk5MTI3ZTg5ZDY4OTFkM2IxN2U4OWRmMDJlYzlhZTcwNzA1ZDhiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNiYzMxNWZhYmQ3MWZmMGFlZTFhMmJlNjc0ZGFkMTRhOWVmNWNlMTEyZGE2NWY3Y2E1NDBiZDYzOGJkYjljMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjU5NTc2MTZmODU3MjRmNTdjNDQ0MTRmMDQxYzZkZTRhOWRkNjk5MWY3NDY5MzA4Njk5ZTkyYWQzMDNlYjYwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ5NGY3ZWQzNDlkNmE4ZWUwZjg3OWNiNWJiYTk1YzE5YzM0NGJmOTk2NjZmNGExYmQzN2U4YTVlNDRjZWNmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b34c9cc5cd064d62b3e15be7682f6b8c",
+      "statement": "On the agent-driven MCPB path, Action1 credentials are entered only into Claude Desktop's install wizard; the agent must never ask for, read, store or repeat the API client ID or secret in the chat.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md",
+          "version": "repo-file-v1:sha256:b299f33606b718c442319bbb032e6425a5eefd64e32c10fac50252ce073cd2d6"
+        },
+        {
+          "resource": "repo://mcpb/manifest.json#L60-L75",
+          "version": "repo-lines-v1:sha256:d97f344b66dcdc23662184801ba211c2fa392542995b5e2ea15a775ca3510cd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NTBkYjBjMGVlNmMwZTY5OWQxYzJlY2M0M2Y3Y2Q5NzJiY2I2MjVjNDcyNTUzNmRlOTc0MWNlNjkyZDZjNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZTc5NTllY2RjM2M3MWJhNjM5MDEwYjNhYjIzZTY2NmY0YmQ3MmE0YTEwMGM1NTMyNTFhODg2OWMxM2UwZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwM2RjOGEzZjU1MTYyNTA0ZGRmZTNlM2FlN2NhNGVkYjMyNWE4M2E2ZjI1NzM0N2I0NzhhYWEyNzE1MjQwMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYmUwMjBjMWE1ZTIwNGRkZjY3ZGM0OTg1OTcwYWE4OTgxZTcwNmUyMDkyNTk3NWZiNTA1M2FmNzk2ZWRiNzAifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-15T00:25:14.572Z"
+    "at": "2026-12-28T08:06:28.275Z"
   }
 }

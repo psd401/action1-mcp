@@ -13,7 +13,7 @@ openwiki:
   validation_commands: ["bun run codegen && git diff --exit-code src/tools/generated src/spec", "bunx vitest run tests/unit/specSha.test.ts tests/integration/generatedTools.test.ts tests/unit/specContract.test.ts --reporter=dot"]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T00:25:14.572Z
+    at: 2026-12-28T08:06:28.275Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -21,8 +21,12 @@ sources:
     resource: repo://.github/workflows/spec-drift.yml
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
+  - id: openwiki-source-1546dc8b419dc049a778c681
+    resource: repo://scripts/build-mcpb.sh
   - id: openwiki-source-b92d10f5d8a203c18b046f9f
     resource: repo://scripts/fetch-spec.mjs
+  - id: openwiki-source-1fe12dda086dfe7200d49432
+    resource: repo://scripts/live-shape-check.mjs
   - id: openwiki-source-48b301e8506d048c06713b9b
     resource: repo://src/codegen/curated-overrides.ts
   - id: openwiki-source-afe159ca18bc45b761ba9ae1
@@ -67,7 +71,7 @@ sources:
     resource: repo://tests/unit/specContract.test.ts
   - id: openwiki-source-0f6c2d3f869d103fcec24c55
     resource: repo://tests/unit/specSha.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-15T00:25:14.572Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:28.275Z" }
 ---
 
 # Codegen and pinned spec
@@ -100,6 +104,20 @@ flowchart LR
 - The generator checks the pin before doing anything else. `checkSha()` in `generate.ts` compares `openapi.sha256` with the actual hash of `openapi.json` and throws on mismatch, with the message that the spec changed and the pin must be updated explicitly and never auto-updated.
 - The SHA is embedded in the header of both generated files. `specSha.test.ts` asserts that `src/tools/generated/index.ts` contains the pinned value, so a SHA bump without regeneration fails the unit suite.
 - Other tests read the same file directly, so a refresh affects them too: the PII key derivation in `tests/security/pii.test.ts`, the account-path checks in `tests/security/orgAllowlist.test.ts`, and the `tests/integration/toolsListBaseline.test.ts` compatibility guard.
+
+## Package scripts
+
+The workflow runs through these `package.json` scripts (re-read from the `scripts` block):
+
+| Script | Command | Role |
+|---|---|---|
+| `codegen` | `tsx src/codegen/generate.ts` | Regenerates `src/tools/generated/index.ts` and `src/spec/generated.ts` from the pinned spec. |
+| `spec:fetch` | `node scripts/fetch-spec.mjs --fetch` | Writes the live spec to the git-ignored `openapi.candidate.json`. Never touches the pin. |
+| `spec:check` | `node scripts/fetch-spec.mjs --check` | Read-only drift check. This is the command the weekly workflow runs. |
+| `live:shapes` | `node scripts/live-shape-check.mjs` | Owner-only check of the record shapes a real tenant returns. It is not part of the refresh procedure and CI does not run it. |
+| `test` | `vitest run` | Full test suite, run in step 5 of the refresh procedure. |
+
+`live:shapes` sends one token request and GET requests only, each with a small `limit`, and writes an anonymised report (key paths, enum-like values and timestamp formats, never record values) to the git-ignored `live-shape-report.json`. It exists to answer whether a live tenant returns the shape the spec describes. It does not change the pin or the generated files.
 
 ## Drift detection (weekly, read-only)
 
@@ -180,7 +198,7 @@ A name that collides with a curated tool is not an abort. Those operations are s
 
 ## Licence and packaging
 
-The vendored spec is Action1's work and is not covered by the project's MIT licence (see `NOTICE`). `SOURCE.md` states that it is vendored unchanged and that the project is unofficial. The codegen directory is excluded from the published package by `"!dist/codegen"` in `package.json` `files`, so `bun run build:mcpb` does not need to be run for codegen-only changes.
+The vendored spec is Action1's work and is not covered by the project's MIT licence (see `NOTICE`). `SOURCE.md` states that it is vendored unchanged and that the project is unofficial. The codegen directory is excluded from the published package by `"!dist/codegen"` in `package.json` `files`. The MCPB bundle script (`scripts/build-mcpb.sh`) also leaves `dist/codegen/` out of the server it stages, so a codegen-only change does not alter the bundled runtime and `bun run build:mcpb` is not needed to validate it.
 
 ## Failure modes to expect
 
