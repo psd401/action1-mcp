@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:40f51fbaa5b407fa93fb9cbd06f947a790a472ae68d6faf548d5eaacc41ffedb",
+  "pageVersion": "sha256:1c0db7aa9a7784fd92ae8b2f3f45ff4da33731618a75f104ffb66501a117835c",
   "claims": [
     {
       "id": "claim_170e632ef776488598f046eda432cca0",
@@ -286,7 +286,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+          "version": "repo-file-v1:sha256:b939327619361ab464d618591c01e07ffc0a7ff2242cf18354a873fa9355a612"
         },
         {
           "resource": "repo://src/codegen/spec/SOURCE.md",
@@ -332,17 +332,65 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:06dba647f59b5b39e78e8b2032282f2ddbae640376e7c07b76ba3bc0f8459f8f"
+          "version": "repo-file-v1:sha256:b939327619361ab464d618591c01e07ffc0a7ff2242cf18354a873fa9355a612"
         },
         {
           "resource": "repo://src/codegen/spec/SOURCE.md",
           "version": "repo-file-v1:sha256:f222188b967c3ea9faa074db07bae805a1adcca63ea780a11edf6015130b6f8e"
         }
       ]
+    },
+    {
+      "id": "claim_72fdefa003a5499fb2e315ead07faeab",
+      "statement": "The package.json scripts codegen, spec:fetch and spec:check map to 'tsx src/codegen/generate.ts', 'node scripts/fetch-spec.mjs --fetch' and 'node scripts/fetch-spec.mjs --check'; the live:shapes script maps to 'node scripts/live-shape-check.mjs'; and the test script is 'vitest run'.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L28-L52",
+          "version": "repo-lines-v1:sha256:808536c19a2c8f283ffca6c8b1f7a1e78c44e17ce780e0b131e6ae4670fa15bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNTQ3YmFkYmViZDZkZDAzOGFiYjBkNjg1MTA2YjM1OTJjM2YwM2UxYThhYmQ0ZDRjMTk3MTBjOTUwNDI2MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNGQ2ZTlhNmQwYjE4NDk1YmJhMzY5NmIzNGE3ZjllM2U0YjlhZjI3NTA1MTI3OTI3ZDc2NDY5ZmI4ZTc5MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMWEyZDA3ZjQ0ODZmMzYxOGViNDE0MmQzYTAyMTA3YzkyNjIzYzBmYmFmYmQ2NmQyZjc3ZWE5ZmE5OTM4YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMWFlMDg0YTRlYTRmZWVjNTZiNzNlOWQ5MzYxYzgyZWJhZjQwMTZkNWFkZGViYzNjMmYzMTMyYWNhYzNhYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_257093c5c5c74502a51c0832c5190e31",
+      "statement": "The live:shapes script is an owner-only, read-only check of the record shapes a live Action1 tenant returns: it sends one token request and GET requests only, writes an anonymised report of key paths and enum-like values (never record values) to a git-ignored file, and is not run by CI or by the spec refresh procedure.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L198-L225",
+          "version": "repo-lines-v1:sha256:541e805b41760cf37c7fda477df6ecf65573751c4ab2ebeb65c780ad5155d418:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwN2FjMDBhYjYwMTY5ZWFhYzJmMjhiMzM4NmNlODU5YmFhNWQ5NWRiYjYyNGNhODdkOTQ4NDc2N2I1YTkxNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYzlhNmVmODIxNDI2Y2I3N2M4MDA4MjdmOTFmN2M5MDFjNzQzZGZkOGM3M2U5YTM5MWI3ZDNiYjg4NmZmMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZGQ2MDMwOTYxYzY2ZWRhNmQ0NjE5MzJiOGFmNjEyNTZhZTI4M2ViNDNlZjZiOTkyZDQ1YWY4NDc5MmEwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMWFhYjhiMTcwMjgwZjEyMTM5Yjc1MzIwMGMxMGFiMDBkMGE4ZWFhMzgxYmM5ZjRmYzdjYzU2OTc3MmE4OWYifQ"
+        },
+        {
+          "resource": "repo://scripts/live-shape-check.mjs#L1-L40",
+          "version": "repo-lines-v1:sha256:96f57fd33b131d2926ac2d6e121770d309c9a316de0446b749f225b4beca7499:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5YTAzNDk0NDk2NzIzNzkzMDY5NzQwYWE5ZDVhYjRhNTc5NTZiNDA0ZTI5MDJlMWQ5YzhlMGQxZWI0N2U4MTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48604396e7c1452bb0c6d1959e3db253",
+      "statement": "The generator's main() calls checkSha() first, resolves the contract against the spec and formats both outputs in memory, and only then writes src/tools/generated/index.ts and src/spec/generated.ts, so any abort leaves both files unwritten.",
+      "evidence": [
+        {
+          "resource": "repo://src/codegen/generate.ts#L1181-L1206",
+          "version": "repo-lines-v1:sha256:d31ec318d350a02845fe2f27d64b327cb6dcc220b5900d74413769e185a3db20:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxODQ0NjU1OThkZTI4ZTU3ZTVmMmFhNjNhYTg2YzYwZDVlMWZmZTFjZDAzMDY3ZDlhMTE5YzYzZTBiYmIwOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNjBmZGQ1YWYyMDBhOGM5ZjY5ZGNhNTZkODhhNGI0OTA3ZGYxNTU5NmI0YTc1MGZkNGU4YTk2YmI4OWQ3YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMTBkMWVjNTRiN2ExMDY4MThlMWI2YzRjZjg1ZjVmMTIyNTM4MGJiOGY0NmQ5YTExMTc2NWIyZDY5YjdmYzkifQ"
+        },
+        {
+          "resource": "repo://src/codegen/generate.ts#L363-L375",
+          "version": "repo-lines-v1:sha256:e6a2cbf8d27c1bc7e5da43304d7b38ab4456377f58aa0b2b15f3e311530688ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MTNjN2RmODRhM2I0OWE2OTdkMDk0NTZmOGZkOTI0M2I2MDBiYjgzNTZmMWY1YWQ1NWQwZWExNWJhNjU1MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NzMyZjc0Nzk4YTNiNmM0ZGJkYjc1ZmRmZDlhZjI3ZDQ0NGI0NDljNTc4NTMxZGUwNjExODQxNzRjMWQwNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MWNmZGYwYjQ2YzVmNmE4NzZkNjMzY2I0MTc4NDEwNmZhOTM2YTY4ZGEyZTBmMzkxNzJmMGY2MjY3YzZkMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NDFiNTQ3ZTk1OWVlMmNhNzU4MGYyODc1ZjU2OGZiMmMzODI5ZDdiMWI4MTAwN2JkZDBkMmUyNzYwMjM5N2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b42c8284d01468ab025298f6f7d5cf5",
+      "statement": "The MCPB bundle script stages only the compiled dist JavaScript while excluding dist/codegen, so codegen tooling is not shipped inside the bundled server.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-mcpb.sh#L58-L62",
+          "version": "repo-lines-v1:sha256:c281ce5db4c175431634228e5f2f50d2a936d5dea8377e2d814eabbaac8f08d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZjYmU0MjUxMDNmMWY4NzhlZmQwYmUxNTQyOTMwNTAxNTk1MjNmNDhjNDg5YmRhZTVlNWMzZmRiZGEzMjg5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRhZjdkZTljOWI2Yjc3MTUwYTU2MTkyYzcxZDUyMmVhODhlYTQzZTYwNDE4NmZkZmVkMjA0MWRkNDI2NGI5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZmOWFlM2QwZjQ3OTJhOWFlODg4ZTJhZGM1MWEzMDRkMTY4NDg5YzgwN2VkNDg0ZmIyNTNkMzViYzFiOWYzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDYzYmRlODlmNWVjZTFkZDJkZjY2MzhjMTRjMDBjMGE4OTgzMTE2ZTg0MzFiYmQ3ZDE1ZGU3NDljNmFiYTJkZiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-15T00:25:14.572Z"
+    "at": "2026-12-28T08:06:28.275Z"
   }
 }

@@ -5,8 +5,10 @@ description: How MCP hosts reach the Action1 server over the MCPB bundle, stdio 
 tags: [mcp, protocol, mcpb, claude-desktop, stdio, streamable-http, initialize, resources, prompts, inspector]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-15T00:25:14.572Z
+    at: 2026-12-28T08:06:28.275Z
 sources:
+  - id: openwiki-source-a2371d6362e5db4bc834ad03
+    resource: repo://CLAUDE.md
   - id: openwiki-source-7c12a98c532a43a9f1cbf745
     resource: repo://docs/adr/0001-mcp-sdk-version.md
   - id: openwiki-source-bb241754e70259fd67d23952
@@ -51,7 +53,7 @@ sources:
     resource: repo://tests/unit/prompts.test.ts
   - id: openwiki-source-21e0395d38c4276a1d8937c6
     resource: repo://tests/unit/serverContract.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-15T00:25:14.572Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:06:28.275Z" }
 ---
 
 # MCP hosts and protocol compatibility
@@ -80,6 +82,18 @@ For the transports themselves, see [Runtime and transports](../architecture/runt
 
 The documentation in `docs/INSTALLATION.md` also describes Claude Code, Cursor and Claude.ai (through a custom connector that points at the HTTP endpoint). Those are documented setup routes. The repository has no test that runs any of those host applications, so this page does not claim host-specific behaviour beyond the protocol paths listed above.
 
+## SDK packages and dependency ranges
+
+The runtime and test packages are declared in `package.json` and are the current source for these ranges:
+
+- `@modelcontextprotocol/server` `^2.4.0`: `McpServer`, `serveStdio` and `createMcpHandler`, which serve both protocol eras (see below).
+- `@modelcontextprotocol/node` `^2.1.2`: the Node Streamable HTTP transport used by `src/http.ts`.
+- `zod` `^4.6.7`: tool, resource and prompt input schemas. `overrides` pins the same range.
+- `express` `^4.22.3`: the HTTP application. It stays on Express 4 with `@types/express` 4, as ADR 0001 records.
+- `@modelcontextprotocol/client` `^2.4.0` (dev dependency): the SDK client that the protocol tests use.
+
+These packages replace `@modelcontextprotocol/sdk` 1.x, which v0.5.0 pinned. ADR 0001 records that migration. The `engines.node` floor is `>=22.12`, and the MCPB manifest declares the same range.
+
 ## MCPB bundle for Claude Desktop
 
 `mcpb/manifest.json` is the contract between Claude Desktop's install wizard and the server. The manifest declares:
@@ -92,6 +106,19 @@ The documentation in `docs/INSTALLATION.md` also describes Claude Code, Cursor a
 The manifest does not expose the HTTP settings, the Keychain switch, or the account and enterprise switches. The manifest description says account operations stay disabled in this bundle. `tests/unit/mcpbManifest.test.ts` checks that every env var the bundle sets is one the server reads, that every required env var is mapped, that every `user_config` field is used, and that the Node range matches `package.json`.
 
 `tests/e2e/artifacts.test.ts` resolves `mcp_config` the way Claude Desktop does, substitutes `${__dirname}` and the wizard answers, starts the unpacked bundle over stdio, and checks that the instructions include the destructive-guard text and that `tools/list` contains every baseline tool. This is a simulation with a stdio client on protocol revision 2025-06-18. It is not a run inside Claude Desktop.
+
+### Agent-driven install from a checkout
+
+`CLAUDE.md` is the setup route for an AI coding agent that the owner of a checkout asks to install the server into Claude Desktop. The MCPB path it defines is:
+
+1. Check the prerequisites: Node 22.12 or newer, bun 1.3 or newer, and Claude Desktop already installed. Anything missing is raised with the user, not installed by the agent.
+2. Build the bundle from this checkout with `bun install --frozen-lockfile` and `bun run build:mcpb`. The build writes `dist/action1-mcp-<version>.mcpb`.
+3. The user installs that file through Claude Desktop's install wizard: double-click it, drag it onto the Claude Desktop window, or pick it in Settings > Extensions > Install from file. The wizard asks for the `user_config` fields above.
+4. After a restart, the user verifies the install with a read-only call.
+
+Two sources are out of bounds for this path. The agent does not install the upstream npm package, and it does not download upstream release `.mcpb` bundles, because neither is vetted for this deployment. Credentials go into the wizard only, never into the chat, and the agent does not read, store or repeat them.
+
+The agent does not edit `claude_desktop_config.json` for this path. The manual host-config route is documented separately in `docs/INSTALLATION.md`.
 
 ## Inspector and generic clients
 
